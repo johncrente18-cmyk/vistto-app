@@ -1,0 +1,495 @@
+{
+ "versao": 1,
+ "origem": {
+  "sistema": "Axyma Forms",
+  "modelo": "INSPEÇÃO DE AREA DE VIVENCIA ( SMS )",
+  "versao": 4,
+  "id": "-Op-XsMJyGlSNeAScNjm",
+  "lido_em": "2026-11-28"
+ },
+ "itens": [
+  {
+   "id": "1",
+   "nome": "Informações Iniciais",
+   "subitens": [
+    {
+     "id": "1.1",
+     "nome": "CLIENTE",
+     "tipo": "texto",
+     "longo": false,
+     "obrigatorio": true,
+     "permite": {
+      "foto": false,
+      "arquivo": false,
+      "galeria": false
+     }
+    },
+    {
+     "id": "1.2",
+     "nome": "LOCALIZAÇÃO (PARQUE/CAMPO)",
+     "tipo": "texto",
+     "longo": false,
+     "obrigatorio": true,
+     "permite": {
+      "foto": true,
+      "arquivo": true,
+      "galeria": true
+     }
+    },
+    {
+     "id": "1.3",
+     "nome": "RESPONSÁVEL PELA ÁREA",
+     "tipo": "texto",
+     "longo": false,
+     "obrigatorio": true,
+     "permite": {
+      "foto": true,
+      "arquivo": true,
+      "galeria": true
+     }
+    },
+    {
+     "id": "1.4",
+     "nome": "ATIVIDADE",
+     "tipo": "texto",
+     "longo": false,
+     "obrigatorio": true,
+     "permite": {
+      "foto": true,
+      "arquivo": true,
+      "galeria": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "nome": "ITENS DE VERIFICAÇÃO",
+   "subitens": [
+    {
+     "id": "2.1",
+     "nome": "A TENDA ENCONTRASE EM PERFEITO ESTADO (ESTRUTURA E LONA)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.2",
+     "nome": "EXISTE CADEIRAS E MESAS NA TENDA (NO MÍNIMO 1 MESA E 4 CADEIRAS)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.3",
+     "nome": "A TENDA ENCONTRASSE DEVIDAMENTE ESTAIADA COM AS 4 EXTREMIDADES AMARRADAS E FIXADAS?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.4",
+     "nome": "EXISTE COLETA SELETIVA COMPLETA?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.5",
+     "nome": "A TENDA ESTÁ DEVIDAMENTE ATERRADA?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.6",
+     "nome": "EXTINTOR DE INCÊNDIO DISPONÍVEL E VALIDO?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.7",
+     "nome": "KIT MITIGAÇÃO DISPONÍVEL?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.8",
+     "nome": "PORTA FERRAMENTA?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.9",
+     "nome": "PORTA MOCHILA?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.10",
+     "nome": "EXISTE ÁGUA POTÁVEL FRIA E DISPONÍVEL?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     }
+    },
+    {
+     "id": "2.11",
+     "nome": "SUPORTE PARA GARRAFA TÉRMICA?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     }
+    },
+    {
+     "id": "2.12",
+     "nome": "SUPORTE PARA GARRAFA DE ÁGUA POTÁVEL?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {},
+      "na": {}
+     }
+    },
+    {
+     "id": "2.13",
+     "nome": "EXISTE ESTACIONAMENTO COM PLACA DE SINALIZAÇÃO ( ESTACIONE DE RÉ )?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": true,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true,
+       "comentario": true
+      },
+      "na": {}
+     }
+    },
+    {
+     "id": "2.14",
+     "nome": "EXISTE 1 BANHEIRO DISPONÍVEL A CADA 20 PESSOAS? (MASCULINO E FEMININO )",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": true,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true,
+       "comentario": true
+      },
+      "na": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "nome": "OBSERVAÇÕES GERAIS",
+   "subitens": [
+    {
+     "id": "3.1",
+     "nome": "Observações",
+     "tipo": "texto",
+     "longo": true,
+     "permite": {
+      "foto": true,
+      "galeria": true
+     }
+    }
+   ]
+  }
+ ]
+}
