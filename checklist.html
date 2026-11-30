@@ -732,7 +732,7 @@
     const main = document.getElementById('main');
     main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 4px">💡 Sugestões da equipe</h1><p class="hint" style="margin:0 0 14px">Enviadas pelo app (💡 na pergunta do checklist ou Mais › Sugestões). Ao responder, quem sugeriu recebe um aviso no app.</p><div id="sgbox"><p class="hint">Carregando…</p></div>`;
     try {
-      const [a, b, R] = await Promise.all([S.sb.from('sugestoes').select('*').order('criado_em', { ascending: false }).limit(2000), S.sb.from('sugestao_apoios').select('sugestao_id,user_id,ativo').limit(20000), refHist()]);
+      const [a, b, R] = await Promise.all([S.sb.from('sugestoes').select('*').order('criado_em', { ascending: false }).limit(2000), S.sb.from('sugestao_apoios').select('*').limit(20000), refHist()]);
       if (a.error) throw a.error;
       SG.rows = a.data || []; SG.ap = (b.data || []).filter(x => x.ativo !== false); SG.people = R.people || [];
       drawSugestoes();
@@ -741,7 +741,7 @@
   function drawSugestoes() {
     const box = document.getElementById('sgbox'); if (!box || S.tab !== 'sugestoes') return;
     const nome = id => { const p = SG.people.find(x => x.id === id); return p ? (p.nome || p.email || '—') : '—'; };
-    const nAp = id => SG.ap.filter(x => x.sugestao_id === id).length;
+    const nAp = id => SG.ap.filter(x => x.sugestao_id === id && (x.voto || 1) === 1).length, nDis = id => SG.ap.filter(x => x.sugestao_id === id && x.voto === -1).length;
     const ini = new Date(); ini.setDate(1); ini.setHours(0, 0, 0, 0);
     const kp = [[SG.rows.filter(x => x.status === 'nova').length, 'novas', 'var(--accent)', 'nova'], [SG.rows.filter(x => x.status === 'analise').length, 'em análise', 'var(--warn)', 'analise'], [SG.rows.filter(x => x.status === 'feita' && x.respondido_em && new Date(x.respondido_em) >= ini).length, 'feitas no mês', 'var(--ok)', 'feita'], [SG.rows.filter(x => x.status === 'recusada').length, 'não serão feitas', 'var(--bad)', 'recusada']];
     const FL = [['abertas', 'Em aberto'], ['todas', 'Todas'], ['nova', 'Novas'], ['analise', 'Em análise'], ['feita', 'Feitas'], ['recusada', 'Não serão feitas']];
@@ -756,7 +756,7 @@
           return `<tr><td><b>${esc(String(nome(x.autor_id)).split(' ').slice(0, 2).join(' '))}</b><br><span class="hint" style="margin:0">${new Date(x.criado_em).toLocaleDateString('pt-BR')}</span></td>
             <td>${esc(SG_T[x.tipo] || x.tipo)}</td><td>${x.tipo_nome || x.pergunta ? `${esc(x.tipo_nome || '')}${x.pergunta ? `<br><span class="hint" style="margin:0">${esc(x.pergunta)}</span>` : ''}` : '—'}</td>
             <td style="max-width:340px;white-space:pre-wrap">${esc(x.texto)}${x.foto_id ? `<br><button class="ghost" data-foto="${esc(x.foto_id)}" style="margin-top:6px;padding:3px 9px;font-size:12px">📷 Ver foto</button>` : ''}${x.resposta ? `<div class="hint" style="margin:6px 0 0;border-left:3px solid var(--line);padding-left:8px;white-space:pre-wrap"><b>${esc(nome(x.respondido_por) === '—' ? 'Resposta' : String(nome(x.respondido_por)).split(' ')[0])}:</b> ${esc(x.resposta)}</div>` : ''}</td>
-            <td>👍 ${nAp(x.id)}</td><td><span class="xs ${st[0]}">${st[1]}</span>${x.respondido_em ? `<br><span class="hint" style="margin:0;font-size:11.5px">${new Date(x.respondido_em).toLocaleDateString('pt-BR')}${x.visto_autor === false ? ' · ainda não viu' : ''}</span>` : ''}</td>
+            <td style="white-space:nowrap">👍 ${nAp(x.id)} · 👎 ${nDis(x.id)}</td><td><span class="xs ${st[0]}">${st[1]}</span>${x.respondido_em ? `<br><span class="hint" style="margin:0;font-size:11.5px">${new Date(x.respondido_em).toLocaleDateString('pt-BR')}${x.visto_autor === false ? ' · ainda não viu' : ''}</span>` : ''}</td>
             <td style="white-space:nowrap"><button class="primary" data-resp="${esc(x.id)}" style="padding:6px 11px;font-size:13px">Responder</button>${tp ? `<br><button class="ghost" data-tipo="${esc(x.tipo_inspecao)}" style="margin-top:6px;padding:5px 10px;font-size:12.5px">Abrir checklist</button>` : ''}</td></tr>`; }).join('')}
       </tbody></table></div>` : `<p class="hint">${SG.rows.length ? 'Nenhuma sugestão neste filtro.' : 'Nenhuma sugestão ainda. Elas chegam pelo app: na inspeção, o 💡 de cada pergunta; ou Mais › Sugestões.'}</p>`}`;
     box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { SG.f = b.dataset.f; drawSugestoes(); });
