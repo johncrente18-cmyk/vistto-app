@@ -293,6 +293,55 @@
     .acts { justify-content: flex-end; }
     .ativ .row { grid-template-columns: 1fr; }
   }
+
+  /* ---------- construtor de formulários ---------- */
+  .fb { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .fb { grid-template-columns: 1fr; } .fb-side { position: static !important; } }
+  .fb-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 18px 0 6px; }
+  .fb-top h1 { font-size: 22px; margin: 0; flex: 1; min-width: 200px; }
+  .fb-st { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .fb-st.rasc { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
+  .fb-st.pub { background: color-mix(in srgb, var(--ok) 22%, transparent); color: var(--ok); }
+  .fb-sec { background: var(--surface); border-radius: var(--r); margin: 0 0 14px; overflow: hidden; border: 1px solid transparent; }
+  .fb-sh { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .fb-sh .sn { color: var(--muted); font-weight: 700; font-size: 13px; }
+  .fb-sh input { flex: 1; font-weight: 700; font-size: 15px; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px 8px; color: var(--text); }
+  .fb-sh input:hover, .fb-sh input:focus { border-color: var(--line); background: var(--bg); outline: none; }
+  .fb-q { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .fb-q.sel { background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+  .fb-q .n { color: var(--muted); font-weight: 700; font-size: 13px; padding-top: 8px; }
+  .fb-q textarea { width: 100%; resize: none; overflow: hidden; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; color: var(--text); font: inherit; font-size: 14px; }
+  .fb-q textarea:focus { outline: none; border-color: var(--accent); }
+  .fb-q textarea.vazio { border-color: color-mix(in srgb, var(--warn) 70%, transparent); }
+  .fb-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .fb-tag { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .fb-tag.k { background: color-mix(in srgb, #6aa8ff 20%, transparent); color: #a9cbff; }
+  .fb-tag.o { background: color-mix(in srgb, var(--bad) 20%, transparent); color: #ffb3b3; }
+  .fb-tag.f { background: color-mix(in srgb, var(--warn) 20%, transparent); color: #f3d58f; }
+  .fb-add { padding: 9px 12px; display: flex; gap: 8px; }
+  .fb-add button, .fb-nsec { color: var(--accent); font-weight: 600; background: transparent; border: 0; padding: 4px 2px; cursor: pointer; }
+  .fb-nsec { width: 100%; border: 1px dashed var(--line); border-radius: var(--r); padding: 12px; }
+  .fb-side { position: sticky; top: 76px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--r); padding: 14px; display: grid; gap: 10px; }
+  .fb-side h4 { margin: 0; font-size: 15px; }
+  .fb-side .lbl { font-size: 12px; color: var(--muted); }
+  .fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fb-chip { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+  .fb-chip.on { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
+  .fb-tg { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; cursor: pointer; }
+  .fb-tg input { width: 18px; height: 18px; accent-color: var(--ok); }
+  .fb-side textarea { width: 100%; min-height: 96px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; color: var(--text); font: inherit; font-size: 13.5px; }
+  .fb-bar { position: sticky; bottom: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 0; background: var(--bg); border-top: 1px solid var(--line); margin-top: 6px; z-index: 3; }
+  .fb-off { margin-top: 4px; }
+  .fb-off summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 8px 12px; }
+  .fb-prev { width: 340px; max-width: 100%; margin: 0 auto; border-radius: 26px; border: 1px solid rgba(145,132,217,.35); background: radial-gradient(100% 45% at 12% 0%, rgba(145,132,217,.22), transparent 62%), #0f1120; padding: 14px 12px; }
+  .fb-pc { background: rgba(26,29,46,.85); border: 1px solid rgba(145,132,217,.22); border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 13px; }
+  .fb-pb { display: flex; gap: 5px; margin-top: 7px; } .fb-pb span { flex: 1; text-align: center; font-size: 11px; padding: 7px 2px; border-radius: 8px; border: 1px solid rgba(145,132,217,.35); color: #c9c4f2; }
+  .fb-pi { margin-top: 7px; border: 1px solid rgba(145,132,217,.3); border-radius: 8px; padding: 8px; color: #8b8fa8; font-size: 12px; }
+  .fb-ps { font-size: 11px; color: #9aa0bd; letter-spacing: .05em; text-transform: uppercase; margin: 12px 0 6px; }
+  .mbox .opt { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; display: flex; gap: 10px; cursor: pointer; align-items: flex-start; }
+  .mbox .opt:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .mbox .opt input { margin-top: 3px; accent-color: var(--accent); }
+  .mbox .opt b { display: block; font-size: 14px; color: var(--text); } .mbox .opt span { font-size: 12.5px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -309,7 +358,7 @@
   const grupoDe = t => t.grupo || (t.id === 'caminhada' || t.id === 'vivencia' ? 'gerencia' : 'campo');
   const tipoDe = id => (S.tipos || []).find(t => t.id === id) || TIPOS_PADRAO.find(t => t.id === id) || { id, nome: id, usa_atividade: false };
   const ehForm = id => { const t = tipoDe(id); return t.modo === 'formulario' && t.estrutura && Array.isArray(t.estrutura.itens); };
-  const nCampos = id => ehForm(id) ? tipoDe(id).estrutura.itens.reduce((a, it) => a + (it.subitens || []).length, 0) : 0;
+  const nCampos = id => ehForm(id) ? tipoDe(id).estrutura.itens.reduce((a, it) => a + (it.subitens || []).filter(f => !f.removido && String(f.nome || '').trim()).length, 0) : 0;
   const usaAtiv = id => !ehForm(id) && !!tipoDe(id).usa_atividade;
   const $app = document.getElementById('app');
   const S = { sb: null, user: null, papel: null, itens: [], ativ: [], tipos: null, semTabelaTipos: false, tab: 'inicio', status: 'ok', pend: 0, err: '', novoMod: '' };
@@ -466,6 +515,7 @@
     const mb = document.getElementById('menuBtn'); if (mb) mb.onclick = () => document.body.classList.toggle('menu-aberto');
     setStatus(); arqPill();
     document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'sugestoes'].includes(S.tab));
+    if (S.fe && S.fe.id !== S.tab) S.fe = null;
     if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
   }
 
@@ -530,7 +580,11 @@
     }
     if (usaAtiv(tipo)) h += `<section class="group"><div class="ghead"><h2>Novo risco</h2><span class="uses">Cria um grupo de itens para um risco novo (ex.: trabalho em altura)</span></div>
       <div class="add"><input type="text" id="nm" placeholder="Nome do risco" style="max-width:280px"><button class="ghost" id="nmb">Criar</button></div></section>`;
+    if (!S.itens.some(i => i.tipo === tipo)) h = `<div class="group" style="padding:14px 16px;border:1px solid var(--accent)"><b>Este checklist está em branco.</b> <span class="hint" style="margin:0">Quer montar como <b>formulário completo</b> (seções, campos de texto, foto obrigatória na NC…)?</span>
+      <div style="margin-top:10px"><button class="primary" id="virarForm">Montar como formulário completo</button></div></div>` + h;
     main.innerHTML = h;
+    const vf = document.getElementById('virarForm');
+    if (vf) vf.onclick = async () => { const t = tipoDe(tipo), est = estruturaNova(); try { await run(S.sb.from('tipos_inspecao').update({ modo: 'formulario', estrutura: est }).eq('id', tipo)); t.modo = 'formulario'; t.estrutura = est; render(); toast('Pronto: agora monte as perguntas.'); } catch (e) {} };
 
     main.querySelectorAll('textarea').forEach(autosize);
     main.querySelectorAll('.item [data-f]').forEach(el => {
@@ -1029,7 +1083,7 @@
     } catch (e) { ov.querySelector('.rep-box').innerHTML = `<div class="rep-bar"><h3>Não foi possível abrir</h3><button class="ghost" data-x>Fechar</button></div><p class="err" style="padding:16px">${esc(e.message || String(e))}</p>`; ov.querySelector('[data-x]').onclick = fechar; }
   }
   const ST_NC = { aberta: 'Enviada ao líder', vista: 'Vista pelo líder', corrigida: 'Corrigida (aguardando validação)', encerrada: 'Encerrada' };
-  function camposForm(T) { return (T.estrutura && T.estrutura.itens || []).map(it => ({ nome: it.nome, campos: it.subitens || [] })); }
+  function camposForm(T, resp) { return (T.estrutura && T.estrutura.itens || []).map(it => ({ nome: it.nome, campos: (it.subitens || []).filter(f => !f.removido || (resp && resp[f.id])) })).filter(x => x.campos.length); }
   function respTexto(f, r) {
     if (!r) return ''; if (f.tipo === 'assinatura') return r.assinatura ? 'Assinado' : '';
     if (Array.isArray(r.v)) return r.v.join(', ');
@@ -1044,9 +1098,9 @@
       ${n.comentario_correcao ? `<div class="com">Correção: ${esc(n.comentario_correcao)}</div>` : ''}<div class="imgs">${img(n.foto_id)}${img(n.foto_correcao_id)}</div></div>` : '';
     let corpo = '';
     if (T.modo === 'formulario' && T.estrutura) {
-      corpo = camposForm(T).map(sec => `<h2>${esc(sec.nome)}</h2>` + sec.campos.map(f => { const r = resp[f.id]; const tx = respTexto(f, r);
+      corpo = camposForm(T, resp).map(sec => `<h2>${esc(sec.nome)}</h2>` + sec.campos.map(f => { const r = resp[f.id]; const tx = respTexto(f, r);
         const cls = f.tipo === 'avaliacao' && r ? (r.nc ? 'nc' : r.na ? 'na' : 'ok') : '';
-        return `<div class="q"><div class="t">${esc(f.id ? f.id + ' - ' : '')}${esc(f.nome)}</div><div class="ans ${cls}">${cls === 'ok' ? '✔ ' : cls === 'nc' ? '✖ ' : ''}${tx ? esc(tx) : '<span class="muted">Não respondido</span>'}</div>
+        return `<div class="q"><div class="t">${esc((f.num || f.id) ? (f.num || f.id) + ' - ' : '')}${esc(f.nome)}</div><div class="ans ${cls}">${cls === 'ok' ? '✔ ' : cls === 'nc' ? '✖ ' : ''}${tx ? esc(tx) : '<span class="muted">Não respondido</span>'}</div>
           ${r && r.c ? `<div class="com">Comentário: ${esc(r.c)}</div>` : ''}${r && r.assinatura && fotos[r.assinatura] ? `<img class="sig" src="${fotos[r.assinatura]}" alt="Assinatura">` : ''}
           ${r && (r.f || []).length ? `<div class="imgs">${r.f.map(img).join('')}</div>` : ''}${r && r.nc ? ncBox(ncDo(T.id + ':' + f.id)) : ''}</div>`; }).join('')).join('');
     } else {
@@ -1070,7 +1124,7 @@
   }
   function linhasRelatorio(I, N, T) {
     const resp = I.respostas || {}, out = [['Seção', 'Pergunta', 'Resposta', 'Comentário', 'NC']];
-    if (T.modo === 'formulario' && T.estrutura) camposForm(T).forEach(sec => sec.campos.forEach(f => { const r = resp[f.id]; out.push([sec.nome, (f.id ? f.id + ' - ' : '') + f.nome, respTexto(f, r), r && r.c || '', r && r.nc ? 'Sim' : '']); }));
+    if (T.modo === 'formulario' && T.estrutura) camposForm(T, resp).forEach(sec => sec.campos.forEach(f => { const r = resp[f.id]; out.push([sec.nome, ((f.num || f.id) ? (f.num || f.id) + ' - ' : '') + f.nome, respTexto(f, r), r && r.c || '', r && r.nc ? 'Sim' : '']); }));
     else S.itens.filter(i => i.tipo === I.tipo && resp[i.id] != null).sort((a, b) => a.ordem - b.ordem).forEach(i => { const v = resp[i.id], n = N.find(x => x.item_id === i.id);
       out.push([i.secao || '', i.pergunta, v === 'C' ? 'Conforme' : v === 'NC' ? 'Não conforme' : 'Não se aplica', n && n.descricao || '', v === 'NC' ? 'Sim' : '']); });
     return [['Inspeção', T.nome]].concat(I.equipamento ? [['Máquina', I.equipamento]] : []).concat([['Data', fDT(I.criado_em)], ['Usuário', nomeP(I.autor_id)], ['Subfrente', (H.fr[I.frente_id] || {}).nome || ''], ['Líder', I.lider_nome || ''], ['Score', I.conformidade == null ? '' : I.conformidade + '%'], []]).concat(out);
@@ -1150,11 +1204,11 @@
   const curto = n => { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p[0] + ' ' + p[p.length - 1] : p[0] || 'Sem nome'; };
   function linhasPDF(I, N, T) {
     const resp = I.respostas || {}, rows = [];
-    if (T.modo === 'formulario' && T.estrutura) camposForm(T).forEach(sec => { rows.push({ sec: true, nome: sec.nome }); sec.campos.forEach(f => {
+    if (T.modo === 'formulario' && T.estrutura) camposForm(T, resp).forEach(sec => { rows.push({ sec: true, nome: sec.nome }); sec.campos.forEach(f => {
       const r = resp[f.id], tx = respTexto(f, r), kind = f.tipo === 'avaliacao' ? (r ? (r.nc ? 'nc' : r.na ? 'na' : 'c') : 'none') : (tx ? 'txt' : 'none');
       const n = r && r.nc ? N.find(x => x.item_id === T.id + ':' + f.id) : null, ids = r ? (r.f || []).concat(r.assinatura ? [r.assinatura] : []) : [];
       if (n && n.foto_correcao_id) ids.push(n.foto_correcao_id);
-      rows.push({ q: true, kind, nome: (f.id ? f.id + ' · ' : '') + f.nome, ans: tx || 'Não respondido', com: r && r.c || '', ncObj: n, ids }); }); });
+      rows.push({ q: true, kind, nome: ((f.num || f.id) ? (f.num || f.id) + ' · ' : '') + f.nome, ans: tx || 'Não respondido', com: r && r.c || '', ncObj: n, ids }); }); });
     else { const its = S.itens.filter(i => i.tipo === I.tipo && resp[i.id] != null).sort((a, b) => a.ordem - b.ordem); let sec = null;
       its.forEach(i => { if ((i.secao || 'Itens') !== sec) { sec = i.secao || 'Itens'; rows.push({ sec: true, nome: sec }); } const v = resp[i.id], n = v === 'NC' ? N.find(x => x.item_id === i.id) : null;
         rows.push({ q: true, kind: v === 'C' ? 'c' : v === 'NC' ? 'nc' : 'na', nome: i.pergunta, ans: '', com: '', ncObj: n, ids: (n ? [n.foto_id, n.foto_correcao_id].filter(Boolean) : []).concat(v === 'C' ? ((I.fotos_itens || {})[i.id] || []) : []) }); }); }
@@ -1253,21 +1307,164 @@
 
   // ---------- formulários (somente leitura) ----------
   const TIPO_CAMPO = { texto: 'Texto', selecao: 'Seleção', avaliacao: 'Avaliação', data: 'Data', hora: 'Hora', numero: 'Número', assinatura: 'Assinatura', email: 'E-mail', telefone: 'Telefone', cpfcnpj: 'CPF/CNPJ', cep: 'CEP', placa: 'Placa', valorMedida: 'Valor/medida', lista: 'Lista de textos' };
-  function renderForm(id) {
-    const t = tipoDe(id), E = t.estrutura, o = E.origem || {};
-    const det = f => { const p = f.permite || {}, x = [];
-      if (f.tipo === 'texto' && f.longo) x.push('texto longo');
-      if (f.tipo === 'selecao') x.push(`${(f.opcoes || []).length} opções${f.multipla ? ', várias respostas' : ''}`);
-      if (f.tipo === 'avaliacao') x.push((f.opcoes || []).map(q => `${q.rotulo} (${q.valor})`).join(' / ') + (f.na ? ' / ' + f.na : '') + ' · NÃO CONFORME abre NC');
-      const perm = ['foto', 'galeria', 'arquivo', 'comentario'].filter(k => p[k]); if (perm.length) x.push('permite ' + perm.join(', ').replace('comentario', 'comentário'));
-      return x.join(' · '); };
-    document.getElementById('main').innerHTML = `<h1 style="font-size:22px;margin:22px 0 0">${esc(t.nome)}</h1>
-      <p class="hint">Formulário com ${nCampos(id)} campos${o.sistema ? ` · importado do ${esc(o.sistema)} (versão ${esc(o.versao)}, lido em ${esc(o.lido_em || '')})` : ''}. Para mudar campos ou opções, peça ao Claude. Os campos com * são obrigatórios.</p>
-      ${E.itens.map(it => `<section class="group"><div class="ghead"><h2>${esc(it.nome)}</h2></div>${(it.subitens || []).map(f => `
-        <div class="item" style="grid-template-columns:44px 1fr"><div class="num">${esc(f.id || '')}</div>
-          <div class="fields"><div><b>${esc(f.nome)}</b>${f.obrigatorio ? ' <span style="color:var(--bad)">*</span>' : ''} <span class="badge" style="margin-left:6px">${esc(TIPO_CAMPO[f.tipo] || f.tipo)}</span></div>
-          <div class="hint" style="margin:0">${esc(det(f))}</div>
-          ${f.tipo === 'selecao' && (f.opcoes || []).length ? `<details><summary class="hint" style="margin:0;cursor:pointer">Ver opções</summary><div class="chips" style="margin-top:6px">${f.opcoes.map(x => `<span class="chip" style="cursor:default">${esc(x)}</span>`).join('')}</div></details>` : ''}</div></div>`).join('')}</section>`).join('')}`;
+  // ---------- construtor de formulários ----------
+  const FB_TIPOS = [['avaliacao', 'Conforme / NC'], ['texto', 'Texto'], ['longo', 'Texto longo'], ['selecao', 'Lista de opções'], ['data', 'Data'], ['hora', 'Hora'], ['numero', 'Número'], ['assinatura', 'Assinatura']];
+  const novaPergunta = id => ({ id, nome: '', tipo: 'avaliacao', opcoes: [{ rotulo: 'CONFORME', valor: 100 }, { rotulo: 'NÃO CONFORME', valor: 0 }], na: 'Não se Aplica', peso: 1,
+    permite: { foto: true, comentario: true, galeria: true, arquivo: false }, obriga_resp: { c: {}, nc: { foto: true }, na: {} }, obrigatorio: true });
+  const estruturaNova = () => ({ versao: 1, origem: { sistema: 'Painel Vistto', criado_em: new Date().toISOString().slice(0, 10) }, itens: [{ id: '1', nome: 'Itens verificados', subitens: [novaPergunta('1.1')] }] });
+  const tipoFB = f => f.tipo === 'texto' && f.longo ? 'longo' : f.tipo;
+  // numeração de exibição; se o checklist ainda não tem inspeções, o id acompanha o número
+  function fbNumerar(E, livre) {
+    let si = 0;
+    E.itens.forEach(sec => { const vis = (sec.subitens || []).filter(f => !f.removido);
+      if (sec.removido || !vis.length && (sec.subitens || []).length) { return; }
+      si++; if (livre) sec.id = String(si);
+      vis.forEach((f, k) => { f.num = `${si}.${k + 1}`; if (livre) f.id = f.num; }); });
+    if (livre) E.itens = E.itens.filter(sec => !sec.removido).map(sec => ({ ...sec, subitens: (sec.subitens || []).filter(f => !f.removido) }));
+  }
+  // o que vai para o banco: sem perguntas em branco (o rascunho delas fica só aqui na tela)
+  function fbParaBanco(E) {
+    const out = JSON.parse(JSON.stringify(E)); out.editado_em = new Date().toISOString();
+    out.itens = out.itens.map(sec => ({ ...sec, nome: String(sec.nome || '').trim() || 'Seção', subitens: (sec.subitens || []).filter(f => String(f.nome || '').trim()).map(f => {
+      const x = { ...f, nome: String(f.nome).trim() };
+      if (x.tipo === 'selecao') x.opcoes = (x.opcoes || []).map(o => String(o).trim()).filter(Boolean);
+      return x; }) }));
+    return out;
+  }
+  async function renderForm(id) {
+    const t = tipoDe(id);
+    if (!S.fe || S.fe.id !== id) {
+      S.fe = { id, E: JSON.parse(JSON.stringify(t.estrutura)), sel: null, nInsp: null };
+      const r = await S.sb.from('inspecoes').select('id', { count: 'exact', head: true }).eq('tipo', id);
+      if (S.tab !== id) return; S.fe.nInsp = r.count || 0;
+      fbNumerar(S.fe.E, S.fe.nInsp === 0);
+    }
+    drawForm();
+  }
+  function fbSalvar(imediato) {
+    const F = S.fe; if (!F) return; clearTimeout(timers.fb);
+    const go = async () => { const t = tipoDe(F.id); fbNumerar(F.E, F.nInsp === 0); const est = fbParaBanco(F.E);
+      try { await run(S.sb.from('tipos_inspecao').update({ estrutura: est, modo: 'formulario' }).eq('id', F.id)); t.estrutura = est; t.modo = 'formulario'; const c = document.getElementById('fbCnt'); if (c) c.textContent = fbResumo(); } catch (e) {} };
+    if (imediato) return go(); timers.fb = setTimeout(go, 700);
+  }
+  function fbResumo() {
+    const E = S.fe.E, secs = E.itens.filter(x => !x.removido && (x.subitens || []).some(f => !f.removido)).length, n = E.itens.reduce((a, x) => a + (x.subitens || []).filter(f => !f.removido && String(f.nome || '').trim()).length, 0);
+    const vz = E.itens.reduce((a, x) => a + (x.removido ? 0 : (x.subitens || []).filter(f => !f.removido && !String(f.nome || '').trim()).length), 0);
+    return `${secs} seç${secs === 1 ? 'ão' : 'ões'} · ${n} pergunta${n === 1 ? '' : 's'}${vz ? ` · ${vz} sem texto (não vai para o app)` : ''}`;
+  }
+  function fbTags(f) {
+    const tg = [], tp = tipoFB(f), nm = (FB_TIPOS.find(x => x[0] === tp) || [, tp])[1];
+    if (tp === 'avaliacao') tg.push(['k', 'Conforme / NC' + (f.na ? ' / N/A' : '')]);
+    else if (tp === 'selecao') tg.push(['k', `Lista: ${(f.opcoes || []).filter(Boolean).slice(0, 4).join(' · ') || 'sem opções'}${(f.opcoes || []).length > 4 ? ' …' : ''}${f.multipla ? ' (várias)' : ''}`]);
+    else tg.push(['k', nm]);
+    if (f.obrigatorio) tg.push(['o', 'Obrigatória']);
+    const nc = (f.obriga_resp && f.obriga_resp.nc) || {};
+    if (tp === 'avaliacao' && nc.foto) tg.push(['f', '📷 Foto obrigatória na NC']);
+    if (tp === 'avaliacao' && nc.comentario) tg.push(['f', '💬 Comentário obrigatório na NC']);
+    if (f.permite && f.permite.arquivo) tg.push(['', '📎 Anexo']);
+    return tg.map(([c, l]) => `<span class="fb-tag ${c}">${esc(l)}</span>`).join('');
+  }
+  function drawForm() {
+    const F = S.fe, E = F.E, t = tipoDe(F.id), o = E.origem || {}, main = document.getElementById('main'), pub = t.ativo !== false;
+    const ativas = E.itens.map((sec, si) => ({ sec, si })).filter(x => !x.sec.removido);
+    const retiradas = []; E.itens.forEach((sec, si) => (sec.subitens || []).forEach((f, fi) => { if (f.removido || sec.removido) retiradas.push({ f, si, fi, sec }); }));
+    let sn = 0;
+    main.innerHTML = `<div class="fb-top"><h1>${esc(t.nome)}</h1><span class="fb-st ${pub ? 'pub' : 'rasc'}">${pub ? 'PUBLICADO · aparece no app' : 'RASCUNHO · oculto no app'}</span></div>
+      <p class="hint" style="margin:0 0 14px">${o.sistema && o.sistema !== 'Painel Vistto' ? `Importado do ${esc(o.sistema)}${o.lido_em ? ` em ${esc(o.lido_em)}` : ''}. ` : ''}Clique numa pergunta para ver as opções. Tudo salva sozinho${pub ? ' e chega aos celulares em até 30 segundos' : ''}.${F.nInsp ? ` Este checklist já tem <b>${F.nInsp} inspeç${F.nInsp === 1 ? 'ão' : 'ões'}</b>: perguntas retiradas continuam nos relatórios antigos.` : ''}</p>
+      <div class="fb"><div>
+        ${ativas.map(({ sec, si }) => { const vis = (sec.subitens || []).map((f, fi) => ({ f, fi })).filter(x => !x.f.removido); sn++;
+          return `<section class="fb-sec" data-si="${si}"><div class="fb-sh"><span class="sn">${sn}</span><input data-sn value="${esc(sec.nome)}" placeholder="Nome da seção" aria-label="Nome da seção">
+            <button class="icon" data-smv="-1" title="Subir seção" ${sn === 1 ? 'disabled' : ''}>↑</button><button class="icon" data-smv="1" title="Descer seção" ${sn === ativas.length ? 'disabled' : ''}>↓</button><button class="icon del" data-sdel title="Excluir seção">✕</button></div>
+            ${vis.map(({ f, fi }, k) => `<div class="fb-q ${F.sel && F.sel[0] === si && F.sel[1] === fi ? 'sel' : ''}" data-fi="${fi}"><span class="n">${sn}.${k + 1}</span>
+              <div><textarea rows="1" data-qn placeholder="Escreva a pergunta" class="${String(f.nome || '').trim() ? '' : 'vazio'}">${esc(f.nome)}</textarea><div class="fb-tags">${fbTags(f)}</div></div>
+              <div class="acts"><button class="icon" data-mv="-1" title="Subir" ${k === 0 ? 'disabled' : ''}>↑</button><button class="icon" data-mv="1" title="Descer" ${k === vis.length - 1 ? 'disabled' : ''}>↓</button><button class="icon" data-dup title="Duplicar">⧉</button><button class="icon del" data-del title="Excluir pergunta">✕</button></div></div>`).join('')}
+            <div class="fb-add"><button data-addq>+ Pergunta</button></div></section>`; }).join('')}
+        <button class="fb-nsec" id="fbNovaSec">+ Nova seção</button>
+        ${retiradas.length ? `<details class="fb-off group"><summary>Perguntas retiradas (${retiradas.length}) · somem do app, mas continuam nos relatórios antigos</summary>${retiradas.map(r => `<div class="offrow" data-rsi="${r.si}" data-rfi="${r.fi}"><span>${esc(r.f.nome)}${r.sec.removido ? ` <span class="hint">(seção “${esc(r.sec.nome)}”)</span>` : ''}</span><button class="ghost" data-volta>Voltar ao checklist</button></div>`).join('')}</details>` : ''}
+      </div><aside class="fb-side" id="fbSide"></aside></div>
+      <div class="fb-bar"><span class="hint" style="margin:0" id="fbCnt">${fbResumo()}</span><span style="flex:1"></span>
+        <button class="ghost" id="fbPrev">👁 Ver como no app</button>
+        ${pub ? '<button class="ghost" id="fbOcultar">Ocultar do app</button>' : '<button class="primary" id="fbPub">Publicar no app</button>'}</div>`;
+    drawSide();
+    const secDe = el => +el.closest('[data-si]').dataset.si, fiDe = el => +el.closest('[data-fi]').dataset.fi;
+    const ordemVis = (arr, i, d) => { const vis = arr.map((x, k) => ({ x, k })).filter(z => !z.x.removido), pos = vis.findIndex(z => z.k === i), alvo = vis[pos + d]; if (!alvo) return; [arr[i], arr[alvo.k]] = [arr[alvo.k], arr[i]]; return alvo.k; };
+    const mudou = () => { fbSalvar(); drawForm(); };
+    main.querySelectorAll('[data-qn]').forEach(ta => { autosize(ta);
+      ta.oninput = () => { autosize(ta); const f = E.itens[secDe(ta)].subitens[fiDe(ta)]; f.nome = ta.value; ta.classList.toggle('vazio', !ta.value.trim()); fbSalvar(); };
+      ta.onfocus = () => { const si = secDe(ta), fi = fiDe(ta); if (!F.sel || F.sel[0] !== si || F.sel[1] !== fi) { F.sel = [si, fi]; main.querySelectorAll('.fb-q').forEach(q => q.classList.toggle('sel', q === ta.closest('.fb-q'))); drawSide(); } }; });
+    main.querySelectorAll('.fb-q').forEach(q => q.onclick = e => { if (e.target.closest('button,textarea')) return; F.sel = [secDe(q), fiDe(q)]; main.querySelectorAll('.fb-q').forEach(x => x.classList.toggle('sel', x === q)); drawSide(); });
+    main.querySelectorAll('[data-sn]').forEach(inp => inp.oninput = () => { E.itens[secDe(inp)].nome = inp.value; fbSalvar(); });
+    main.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const si = secDe(b), fi = fiDe(b), n = ordemVis(E.itens[si].subitens, fi, +b.dataset.mv); if (n == null) return; if (F.sel && F.sel[0] === si && F.sel[1] === fi) F.sel = [si, n]; mudou(); });
+    main.querySelectorAll('[data-smv]').forEach(b => b.onclick = () => { const si = secDe(b), n = ordemVis(E.itens, si, +b.dataset.smv); if (n == null) return; F.sel = null; mudou(); });
+    main.querySelectorAll('[data-dup]').forEach(b => b.onclick = () => { const si = secDe(b), fi = fiDe(b), f = E.itens[si].subitens[fi], c = JSON.parse(JSON.stringify(f)); c.id = novoId('c'); delete c.num; E.itens[si].subitens.splice(fi + 1, 0, c); F.sel = [si, fi + 1]; mudou(); });
+    main.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const si = secDe(b), fi = fiDe(b), arr = E.itens[si].subitens, f = arr[fi];
+      if (F.nInsp && String(f.nome || '').trim()) f.removido = true; else arr.splice(fi, 1);
+      F.sel = null; mudou(); if (F.nInsp && f.removido) toast('Pergunta retirada. Ela continua nos relatórios antigos e pode voltar pela lista "Perguntas retiradas".'); });
+    main.querySelectorAll('[data-addq]').forEach(b => b.onclick = () => { const si = secDe(b), arr = E.itens[si].subitens = E.itens[si].subitens || []; arr.push(novaPergunta(novoId('c'))); F.sel = [si, arr.length - 1]; fbNumerar(E, F.nInsp === 0); drawForm(); const ta = main.querySelector('.fb-q.sel textarea'); if (ta) ta.focus(); });
+    main.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => { const si = secDe(b), sec = E.itens[si], n = (sec.subitens || []).filter(f => !f.removido && String(f.nome || '').trim()).length;
+      const faz = () => { if (F.nInsp && n) { sec.removido = true; } else E.itens.splice(si, 1); F.sel = null; mudou(); };
+      if (!n) return faz();
+      modal(`<h3>Excluir a seção “${esc(sec.nome || 'Seção')}”?</h3><p style="margin:0">Ela tem <b>${n} pergunta${n === 1 ? '' : 's'}</b>, que saem do app junto.${F.nInsp ? ' Nos relatórios antigos elas continuam aparecendo.' : ''}</p><div class="acts2"><button class="ghost" id="m_x">Cancelar</button><button class="primary" id="m_ok" style="background:var(--bad)">Excluir seção</button></div>`,
+        (box, fechar) => { box.querySelector('#m_x').onclick = fechar; box.querySelector('#m_ok').onclick = () => { fechar(); faz(); }; }); });
+    main.querySelectorAll('[data-volta]').forEach(b => b.onclick = () => { const r = b.closest('[data-rsi]'), sec = E.itens[+r.dataset.rsi], f = sec.subitens[+r.dataset.rfi]; delete f.removido; delete sec.removido; mudou(); });
+    document.getElementById('fbNovaSec').onclick = () => { E.itens.push({ id: novoId('s'), nome: '', subitens: [novaPergunta(novoId('c'))] }); F.sel = [E.itens.length - 1, 0]; fbNumerar(E, F.nInsp === 0); drawForm(); const ins = main.querySelectorAll('[data-sn]'); if (ins.length) ins[ins.length - 1].focus(); };
+    document.getElementById('fbPrev').onclick = () => fbPreview();
+    const pb = document.getElementById('fbPub'); if (pb) pb.onclick = async () => {
+      const vz = E.itens.some(x => !x.removido && (x.subitens || []).some(f => !f.removido && !String(f.nome || '').trim())), semOp = E.itens.some(x => !x.removido && (x.subitens || []).some(f => !f.removido && f.tipo === 'selecao' && !(f.opcoes || []).some(o => String(o).trim())));
+      if (!nCamposLocal()) return toast('Escreva pelo menos uma pergunta antes de publicar.');
+      if (semOp) return toast('Há uma pergunta do tipo "Lista de opções" sem opções. Preencha antes de publicar.');
+      const pub = async () => { await fbSalvar(true); t.ativo = true; await salvarTipo(t, { ativo: true, modo: 'formulario', estrutura: t.estrutura }); drawForm(); toast('✅ Publicado. Aparece no app na próxima sincronização.'); };
+      if (vz) return modal(`<h3>Publicar mesmo assim?</h3><p style="margin:0">Há pergunta sem texto. Ela <b>não vai</b> para o app.</p><div class="acts2"><button class="ghost" id="m_x">Voltar</button><button class="primary" id="m_ok">Publicar</button></div>`, (box, fechar) => { box.querySelector('#m_x').onclick = fechar; box.querySelector('#m_ok').onclick = () => { fechar(); pub(); }; });
+      pub(); };
+    const oc = document.getElementById('fbOcultar'); if (oc) oc.onclick = async () => { t.ativo = false; await salvarTipo(t, { ativo: false }); drawForm(); toast('Oculto no app. Os dados continuam salvos.'); };
+  }
+  const nCamposLocal = () => S.fe.E.itens.reduce((a, x) => a + (x.removido ? 0 : (x.subitens || []).filter(f => !f.removido && String(f.nome || '').trim()).length), 0);
+  function drawSide() {
+    const F = S.fe, side = document.getElementById('fbSide'); if (!side) return;
+    const f = F.sel && F.E.itens[F.sel[0]] && (F.E.itens[F.sel[0]].subitens || [])[F.sel[1]];
+    if (!f || f.removido) { side.innerHTML = `<h4>Opções da pergunta</h4><p class="hint" style="margin:0">Clique numa pergunta para escolher o tipo de resposta, se é obrigatória, se tem N/A e se exige foto na NC.</p><p class="hint" style="margin:0">Foto e galeria nas respostas conformes continuam liberadas em todas.</p>`; return; }
+    const tp = tipoFB(f), nc = (f.obriga_resp && f.obriga_resp.nc) || {}, pm = f.permite || {};
+    const tg = (k, l, on) => `<label class="fb-tg">${l}<input type="checkbox" data-tg="${k}" ${on ? 'checked' : ''}></label>`;
+    side.innerHTML = `<h4>Pergunta ${esc(f.num || '')}</h4><div class="lbl">Tipo de resposta</div>
+      <div class="fb-chips">${FB_TIPOS.map(([k, l]) => `<button class="fb-chip ${tp === k ? 'on' : ''}" data-tp="${k}">${l}</button>`).join('')}</div>
+      ${tp === 'selecao' ? `<div class="lbl">Opções (uma por linha)</div><textarea id="fbOps" placeholder="Ex.:&#10;Fachadeiro&#10;Tubular&#10;Suspenso">${esc((f.opcoes || []).join('\n'))}</textarea>${tg('multipla', 'Pode marcar várias', f.multipla)}` : ''}
+      <div>${tg('obrigatorio', 'Obrigatória', f.obrigatorio)}
+      ${tp === 'avaliacao' ? tg('na', 'Tem “Não se aplica”', !!f.na) + tg('ncfoto', 'Foto obrigatória na NC', nc.foto) + tg('nccom', 'Comentário obrigatório na NC', nc.comentario) : ''}
+      ${tp !== 'assinatura' ? tg('foto', 'Permite foto e galeria', pm.foto !== false || pm.galeria) + tg('arquivo', 'Permite anexo', pm.arquivo) : ''}
+      ${tp === 'avaliacao' ? '' : tp !== 'assinatura' ? tg('comentario', 'Permite comentário', pm.comentario) : ''}</div>
+      ${tp === 'avaliacao' ? '<p class="hint" style="margin:0">“NÃO CONFORME” abre uma NC para o responsável, como nos outros checklists.</p>' : ''}`;
+    const redesenha = () => { fbSalvar(); drawForm(); };
+    side.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { const k = b.dataset.tp; if (k === tp) return;
+      delete f.longo; delete f.multipla; delete f.na; delete f.obriga_resp; delete f.opcoes; delete f.peso;
+      if (k === 'avaliacao') { const n = novaPergunta(f.id); Object.assign(f, { tipo: 'avaliacao', opcoes: n.opcoes, na: n.na, peso: 1, obriga_resp: n.obriga_resp, permite: { ...n.permite } }); }
+      else if (k === 'longo') Object.assign(f, { tipo: 'texto', longo: true });
+      else if (k === 'selecao') Object.assign(f, { tipo: 'selecao', opcoes: [] });
+      else f.tipo = k;
+      if (k !== 'avaliacao') f.permite = { foto: k !== 'assinatura', galeria: k !== 'assinatura', arquivo: false, comentario: false };
+      redesenha(); if (k === 'selecao') { const o = document.getElementById('fbOps'); if (o) o.focus(); } });
+    const ops = document.getElementById('fbOps'); if (ops) { ops.oninput = () => { f.opcoes = ops.value.split('\n'); fbSalvar(); const q = document.querySelector('.fb-q.sel .fb-tags'); if (q) q.innerHTML = fbTags(f); }; ops.onblur = () => { f.opcoes = (f.opcoes || []).map(o => o.trim()).filter(Boolean); redesenha(); }; }
+    side.querySelectorAll('[data-tg]').forEach(c => c.onchange = () => { const k = c.dataset.tg, v = c.checked; f.permite = f.permite || {};
+      if (k === 'obrigatorio') f.obrigatorio = v;
+      else if (k === 'multipla') f.multipla = v;
+      else if (k === 'na') { if (v) f.na = 'Não se Aplica'; else delete f.na; }
+      else if (k === 'ncfoto' || k === 'nccom') { f.obriga_resp = f.obriga_resp || { c: {}, nc: {}, na: {} }; f.obriga_resp.nc = f.obriga_resp.nc || {}; const kk = k === 'ncfoto' ? 'foto' : 'comentario'; if (v) f.obriga_resp.nc[kk] = true; else delete f.obriga_resp.nc[kk]; if (v && kk === 'foto') { f.permite.foto = true; f.permite.galeria = true; } if (v && kk === 'comentario') f.permite.comentario = true; }
+      else if (k === 'foto') { f.permite.foto = v; f.permite.galeria = v; }
+      else f.permite[k] = v;
+      redesenha(); });
+  }
+  function fbPreview() {
+    const t = tipoDe(S.fe.id), E = fbParaBanco(S.fe.E);
+    const campo = f => { const tp = tipoFB(f);
+      const corpo = tp === 'avaliacao' ? `<div class="fb-pb">${(f.opcoes || []).map(o => `<span>${esc(o.rotulo)}</span>`).join('')}${f.na ? `<span>N/A</span>` : ''}</div>`
+        : tp === 'selecao' ? `<div class="fb-pi">Selecionar… <span style="float:right">▾</span></div><div class="hint" style="margin:4px 0 0;font-size:11px;color:#8b8fa8">${esc((f.opcoes || []).join(' · '))}</div>`
+        : tp === 'assinatura' ? '<div class="fb-pi" style="height:54px">✍️ Assinar</div>'
+        : `<div class="fb-pi" ${tp === 'longo' ? 'style="height:54px"' : ''}>${{ data: 'dd/mm/aaaa', hora: '--:--', numero: '0' }[tp] || ''}</div>`;
+      return `<div class="fb-pc">${esc(f.num || f.id)} · ${esc(f.nome)}${f.obrigatorio ? ' *' : ''}${corpo}</div>`; };
+    const secs = E.itens.filter(x => !x.removido).map(x => ({ ...x, subitens: (x.subitens || []).filter(f => !f.removido) })).filter(x => x.subitens.length);
+    modal(`<h3>👁 Como fica no app</h3>
+      <div class="fb-prev"><div style="font-size:11px;color:#9aa0bd">${esc((Object.fromEntries(GRUPOS))[grupoDe(t)] || '')}</div><div style="font-size:17px;font-weight:600;margin:2px 0 4px;color:#e8e9f3">${esc(t.nome)}</div>
+        ${secs.length ? secs.map(x => `<div class="fb-ps">${esc(x.nome)}</div>${x.subitens.map(campo).join('')}`).join('') : '<p class="hint">Ainda não há perguntas.</p>'}</div>
+      <div class="acts2"><button class="primary" id="m_x">Fechar</button></div>`, (box, fechar) => { box.querySelector('#m_x').onclick = fechar; });
   }
 
   // ---------- tipos de inspeção ----------
@@ -1336,20 +1533,27 @@
       <label class="lb">Nome *<input type="text" id="m_nome" value="${esc(t ? t.nome : '')}" placeholder="Ex.: Inspeção de andaime"></label>
       <label class="lb">Descrição curta (aparece na pesquisa do app)<input type="text" id="m_desc" value="${esc(t ? t.descricao || '' : '')}"></label>
       <label class="lb">Botão no app<select id="m_grupo">${GRUPOS.map(([v, l]) => `<option value="${v}" ${(t ? grupoDe(t) : (S.tg.aba !== 'todos' ? S.tg.aba : 'campo')) === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
-      ${fm ? '<div class="hint" style="margin:0">Modelo: <b>Formulário</b> (campos importados).</div>' : `<label class="check"><input type="checkbox" id="m_ativ" ${t && t.usa_atividade ? 'checked' : ''}> Soma os itens de risco da atividade do dia</label>`}
+      ${novo ? `<div class="lbl" style="font-size:12px;color:var(--muted)">Modelo</div>
+        <label class="opt"><input type="radio" name="m_mod" value="checklist"><div><b>Checklist simples</b><span>Só perguntas Conforme / Não conforme / N/A, numa lista.</span></div></label>
+        <label class="opt"><input type="radio" name="m_mod" value="formulario" checked><div><b>Formulário completo</b><span>Seções, campos de texto, listas de opções, foto obrigatória na NC, N/A opcional. Nasce como rascunho, oculto no app.</span></div></label>
+        <label class="check" id="m_ativ_l" style="display:none"><input type="checkbox" id="m_ativ"> Soma os itens de risco da atividade do dia</label>`
+      : fm ? '<div class="hint" style="margin:0">Modelo: <b>Formulário completo</b>.</div>' : `<label class="check"><input type="checkbox" id="m_ativ" ${t && t.usa_atividade ? 'checked' : ''}> Soma os itens de risco da atividade do dia</label>`}
       <div class="acts2">${novo ? '' : `<button class="ghost" id="m_itens">${fm ? 'Ver formulário →' : 'Abrir itens do checklist →'}</button>`}<button class="ghost" id="m_x">Cancelar</button><button class="primary" id="m_ok">${novo ? 'Criar e montar o checklist' : 'Salvar'}</button></div>`,
     (box, fechar) => {
       box.querySelector('#m_x').onclick = fechar;
       if (!novo) box.querySelector('#m_itens').onclick = () => { fechar(); S.tab = t.id; render(); window.scrollTo(0, 0); };
+      if (novo) box.querySelectorAll('[name=m_mod]').forEach(r => r.onchange = () => { box.querySelector('#m_ativ_l').style.display = box.querySelector('[name=m_mod]:checked').value === 'checklist' ? '' : 'none'; });
       box.querySelector('#m_ok').onclick = async () => {
         const nome = box.querySelector('#m_nome').value.trim(); if (!nome) return toast('Preencha o nome.');
         const desc = box.querySelector('#m_desc').value.trim() || null, grupo = box.querySelector('#m_grupo').value, ua = box.querySelector('#m_ativ');
         if (novo) {
           if (S.semTabelaTipos) return toast('Rode a migração 04 no Supabase antes de criar tipos novos.');
           let id = slug(nome) || novoId('t'); if (RESERVADOS.includes(id) || S.tipos.some(x => x.id === id)) id += '-' + Date.now().toString(36).slice(-4);
-          const row = { id, nome, descricao: desc, usa_atividade: !!(ua && ua.checked), grupo, ordem: S.tipos.length ? Math.max(...S.tipos.map(x => x.ordem || 0)) + 1 : 1, ativo: true };
+          const form = box.querySelector('[name=m_mod]:checked').value === 'formulario';
+          const row = { id, nome, descricao: desc, usa_atividade: !form && !!(ua && ua.checked), grupo, ordem: S.tipos.length ? Math.max(...S.tipos.map(x => x.ordem || 0)) + 1 : 1, ativo: !form,
+            ...(form ? { modo: 'formulario', estrutura: estruturaNova() } : {}) };
           fechar(); S.tipos.push(row); S.tab = id; render(); window.scrollTo(0, 0);
-          await run(S.sb.from('tipos_inspecao').insert(row)).then(() => toast('Tipo criado. Agora adicione os itens do checklist.')).catch(() => { S.tipos = S.tipos.filter(x => x !== row); S.tab = 'tipos'; render(); });
+          await run(S.sb.from('tipos_inspecao').insert(row)).then(() => toast(form ? 'Rascunho criado (oculto no app). Monte as perguntas e clique em Publicar.' : 'Tipo criado. Agora adicione os itens do checklist.')).catch(() => { S.tipos = S.tipos.filter(x => x !== row); S.tab = 'tipos'; render(); });
         } else {
           const patch = { nome, descricao: desc, grupo }; if (ua) patch.usa_atividade = ua.checked;
           Object.assign(t, patch); fechar(); render(); await salvarTipo(t, patch); toast('Tipo salvo.');
