@@ -1010,6 +1010,7 @@
       const I = ir.data, N = nr.data || [], T = tipoDe(I.tipo), resp = I.respostas || {};
       const ids = new Set([I.foto_local_id, ...N.map(n => n.foto_id), ...N.map(n => n.foto_correcao_id)]);
       Object.values(resp).forEach(r => { if (r && typeof r === 'object') { (r.f || []).forEach(x => ids.add(x)); if (r.assinatura) ids.add(r.assinatura); } });
+      Object.values(I.fotos_itens || {}).forEach(L => (L || []).forEach(x => ids.add(x)));
       const lista = [...ids].filter(Boolean), fotos = {};
       for (let k = 0; k < lista.length; k += 30) { const fr = await S.sb.from('fotos').select('id,dados').in('id', lista.slice(k, k + 30)); (fr.data || []).forEach(f => { fotos[f.id] = f.dados; }); }
       const html = relatorioHTML(I, N, T, fotos, R);
@@ -1053,7 +1054,7 @@
       its.forEach(i => { let g = grupos.find(x => x.n === (i.secao || 'Itens')); if (!g) { g = { n: i.secao || 'Itens', l: [] }; grupos.push(g); } g.l.push(i); });
       const orf = Object.keys(resp).filter(k => !its.some(i => i.id === k));
       corpo = grupos.map(g => `<h2>${esc(g.n)}</h2>` + g.l.map(i => { const v = resp[i.id];
-        return `<div class="q"><div class="t">${esc(i.pergunta)}</div><div class="ans ${v === 'C' ? 'ok' : v === 'NC' ? 'nc' : 'na'}">${v === 'C' ? '✔ Conforme' : v === 'NC' ? '✖ Não conforme' : 'Não se aplica'}</div>${v === 'NC' ? ncBox(ncDo(i.id)) : ''}</div>`; }).join('')).join('')
+        return `<div class="q"><div class="t">${esc(i.pergunta)}</div><div class="ans ${v === 'C' ? 'ok' : v === 'NC' ? 'nc' : 'na'}">${v === 'C' ? '✔ Conforme' : v === 'NC' ? '✖ Não conforme' : 'Não se aplica'}</div>${((I.fotos_itens || {})[i.id] || []).length ? `<div class="imgs">${I.fotos_itens[i.id].map(img).join('')}</div>` : ''}${v === 'NC' ? ncBox(ncDo(i.id)) : ''}</div>`; }).join('')).join('')
         + (orf.length ? `<h2>Itens retirados do checklist</h2>` + orf.map(k => `<div class="q"><div class="t muted">${esc((N.find(n => n.item_id === k) || {}).pergunta || k)}</div><div class="ans">${esc(resp[k])}</div></div>`).join('') : '');
     }
     return `<div class="band">${esc(R.obra.nome)}</div>
@@ -1156,7 +1157,7 @@
       rows.push({ q: true, kind, nome: (f.id ? f.id + ' · ' : '') + f.nome, ans: tx || 'Não respondido', com: r && r.c || '', ncObj: n, ids }); }); });
     else { const its = S.itens.filter(i => i.tipo === I.tipo && resp[i.id] != null).sort((a, b) => a.ordem - b.ordem); let sec = null;
       its.forEach(i => { if ((i.secao || 'Itens') !== sec) { sec = i.secao || 'Itens'; rows.push({ sec: true, nome: sec }); } const v = resp[i.id], n = v === 'NC' ? N.find(x => x.item_id === i.id) : null;
-        rows.push({ q: true, kind: v === 'C' ? 'c' : v === 'NC' ? 'nc' : 'na', nome: i.pergunta, ans: '', com: '', ncObj: n, ids: n ? [n.foto_id, n.foto_correcao_id].filter(Boolean) : [] }); }); }
+        rows.push({ q: true, kind: v === 'C' ? 'c' : v === 'NC' ? 'nc' : 'na', nome: i.pergunta, ans: '', com: '', ncObj: n, ids: (n ? [n.foto_id, n.foto_correcao_id].filter(Boolean) : []).concat(v === 'C' ? ((I.fotos_itens || {})[i.id] || []) : []) }); }); }
     return rows;
   }
   async function arquivarMes(ym) {
