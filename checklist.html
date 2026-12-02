@@ -353,7 +353,7 @@
   const MOD_NOMES = { base: 'Itens de todas as inspeções', escavacao: 'Escavação', eletrica: 'Eletricidade', icamento: 'Içamento', carga: 'Movimentação de carga' };
   const TIPOS_PADRAO = [{ id: 'caminhada', nome: 'Caminhada de segurança', descricao: 'Ferramentas, EPI, documentação e os riscos da atividade do dia', usa_atividade: true, ordem: 1, ativo: true },
     { id: 'vivencia', nome: 'Área de vivência (Meta 01)', descricao: 'Documentação e estrutura da área de vivência', usa_atividade: false, ordem: 2, ativo: true }];
-  const RESERVADOS = ['tipos', 'atividades', 'pessoas', 'historico', 'arquivo', 'extintores', 'acessorios', 'sugestoes'];
+  const RESERVADOS = ['tipos', 'atividades', 'pessoas', 'historico', 'arquivo', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao'];
   const GRUPOS = [['veiculos', 'Inspeções de Veículos-Máquinas-Equipamentos'], ['gerencia', 'Inspeção Gerência'], ['campo', 'Inspeções de Campo TSTs'], ['auditoria', 'Auditorias · Listas de Verificação']];
   const grupoDe = t => t.grupo || (t.id === 'caminhada' || t.id === 'vivencia' ? 'gerencia' : 'campo');
   const tipoDe = id => (S.tipos || []).find(t => t.id === id) || TIPOS_PADRAO.find(t => t.id === id) || { id, nome: id, usa_atividade: false };
@@ -483,12 +483,13 @@
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>',
     fire: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="8" height="13" rx="3"/><path d="M10 8V5h4v3M14 5h3l2 2M12 12v4"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+    wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>',
     up: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>' };
 
   function render() {
     const tps = [...S.tipos].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
     const navT = t => [t.id, t.nome + (t.ativo === false ? ' (desativado)' : ''), t.id === 'caminhada' ? 'walk' : t.id === 'vivencia' ? 'tent' : 'clip'];
-    const nav = [['', [['inicio', 'Início', 'home']]], ['Relatórios', [['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
+    const nav = [['', [['inicio', 'Início', 'home']]], ['Relatórios', [['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['sincronizacao', 'Sincronização da equipe', 'wifi'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
     const grupos = GRUPOS.slice().reverse().map(([g, l]) => ({ g, nome: l.replace('Inspeções de ', '').replace('Inspeção ', ''), its: tps.filter(t => grupoDe(t) === g).map(navT) })).filter(x => x.its.length);
     if (!S.navAberto) { try { S.navAberto = JSON.parse(localStorage.getItem('vistto_painel_menu')) || {}; } catch (e) { S.navAberto = {}; } }
     grupos.forEach(x => { if (x.its.some(([k]) => k === S.tab)) S.navAberto[x.g] = true; });
@@ -515,9 +516,9 @@
     $app.querySelectorAll('[data-busca]').forEach(inp => inp.oninput = () => { const q = semAc(inp.value).trim(); inp.parentElement.querySelectorAll('.nav').forEach(b => { b.style.display = !q || q.split(/\s+/).every(w => semAc(b.textContent).includes(w)) ? '' : 'none'; }); });
     const mb = document.getElementById('menuBtn'); if (mb) mb.onclick = () => document.body.classList.toggle('menu-aberto');
     setStatus(); arqPill();
-    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes'].includes(S.tab));
+    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao'].includes(S.tab));
     if (S.fe && S.fe.id !== S.tab) S.fe = null;
-    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
+    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sincronizacao') renderSincronizacao(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
   }
 
 
@@ -528,7 +529,10 @@
     const atalhos = [['historico', 'chart', 'Histórico de inspeções', 'Filtrar, ver relatórios e exportar'], ['tipos', 'list', 'Tipos de inspeção', 'Criar, editar e duplicar checklists'], ['atividades', 'bolt', 'Atividades e riscos', 'O que entra na caminhada'], ['pessoas', 'users', 'Cadastro de pessoas', 'Perfis, acessos e liberação']];
     main.innerHTML = `<section class="hero">${logoVistto(150)}<div class="vname">VISTTO</div><div class="sub">Inspeções de segurança · UFV Paraíso</div><div class="hi">${saud}${nome ? ', ' + esc(nome) : ''}.</div></section>
       <div class="kpis" id="kpis">${['Inspeções nos últimos 7 dias', 'NCs abertas', 'Tipos de inspeção ativos', 'Pessoas aguardando liberação'].map(l => `<div class="kpi"><b>…</b><span>${l}</span></div>`).join('')}</div>
-      <div class="atalhos">${atalhos.map(([k, ic, t, d]) => `<button class="atalho" data-ir="${k}"><span class="ic">${ICON[ic]}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`;
+      <div id="syalerta"></div><div class="atalhos">${atalhos.map(([k, ic, t, d]) => `<button class="atalho" data-ir="${k}"><span class="ic">${ICON[ic]}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`;
+    lerSync().then(L => { const pr = L.filter(r => r.sit === 'parado'), b = document.getElementById('syalerta'); if (!b || S.tab !== 'inicio' || !pr.length) return;
+      b.innerHTML = `<div class="err" style="cursor:pointer;margin:0 0 14px;padding:12px 14px;border-radius:12px">⚠️ <b>${pr.length} ${pr.length === 1 ? 'pessoa sem sincronizar' : 'pessoas sem sincronizar'}</b>: ${pr.map(r => esc(String(r.p.nome || '').split(' ')[0]) + (r.x.fila_inspecoes ? ` (${r.x.fila_inspecoes} inspeç${r.x.fila_inspecoes === 1 ? 'ão' : 'ões'} no celular)` : r.x.falhas ? ' (registro recusado)' : '')).join(', ')}. Clique para ver.</div>`;
+      b.firstChild.onclick = () => { S.tab = 'sincronizacao'; render(); }; }).catch(() => {});
     main.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { S.tab = b.dataset.ir; render(); window.scrollTo(0, 0); });
     const desde = new Date(Date.now() - 7 * 864e5).toISOString();
     const [i7, nab, esp] = await Promise.all([S.sb.from('inspecoes').select('id', { count: 'exact', head: true }).gte('criado_em', desde), S.sb.from('ncs').select('id', { count: 'exact', head: true }).in('status', ['aberta', 'vista']), S.sb.from('profiles').select('id', { count: 'exact', head: true }).eq('papel', 'usuario')]);
@@ -941,6 +945,34 @@
         Object.assign(e, patch); fechar(); toast('Ficha do extintor salva.'); drawExtintores();
       };
     });
+  }
+  // ---------- sincronização da equipe (o que cada celular ainda tem guardado) ----------
+  const syAparelho = ua => { ua = String(ua || ''); const nav = /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /EdgA?\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox/.test(ua) ? 'Firefox' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Navegador'; const so = (/Android [\d.]+/.exec(ua) || [])[0] || (/iPhone OS ([\d_]+)/.test(ua) ? 'iPhone ' + /iPhone OS ([\d_]+)/.exec(ua)[1].replace(/_/g, '.') : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : ''); return [nav, so].filter(Boolean).join(' · '); };
+  const sySit = (x, agora) => { const hh = d => d ? (agora - new Date(d)) / 3600e3 : 0; if (x.falhas > 0) return 'parado'; if (x.fila_total > 0) { const ida = hh(x.fila_desde || x.contato_em); return ida > 24 ? 'parado' : ida > 6 ? 'atrasado' : 'dia'; } return 'dia'; };
+  const syQuando = d => { if (!d) return '—'; const m = (Date.now() - new Date(d)) / 60000; return m < 2 ? 'agora' : m < 60 ? `há ${Math.round(m)} min` : m < 48 * 60 ? `há ${Math.round(m / 60)} h` : `há ${Math.round(m / 1440)} dias`; };
+  async function lerSync() {
+    const [a, b] = await Promise.all([S.sb.from('sync_status').select('*'), S.sb.from('profiles').select('id,nome,email,papel,ativo,telefone')]);
+    if (a.error) throw a.error; const P = new Map((b.data || []).map(p => [p.id, p])), agora = new Date();
+    return (a.data || []).map(x => ({ x, p: P.get(x.user_id) || {}, sit: sySit(x, agora) })).filter(r => r.p.id && r.p.ativo !== false && !['usuario', 'lider'].includes(r.p.papel));
+  }
+  async function renderSincronizacao() {
+    const main = document.getElementById('main');
+    main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 4px">📶 Sincronização da equipe</h1><p class="hint" style="margin:0 0 14px">O que cada celular ainda tem guardado sem subir para o servidor. <b>Atrasado</b>: inspeção há mais de 6 h no celular. <b>Parado</b>: mais de 24 h, ou registro recusado pelo servidor. Cada aparelho atualiza esta lista quando tenta sincronizar.</p><div id="sybox"><p class="hint">Carregando…</p></div>`;
+    try {
+      const L = await lerSync(), box = document.getElementById('sybox'); if (!box || S.tab !== 'sincronizacao') return;
+      const ord = { parado: 0, atrasado: 1, dia: 2 }; L.sort((a, b) => ord[a.sit] - ord[b.sit] || String(a.p.nome || '').localeCompare(b.p.nome || ''));
+      const n = k => L.filter(r => r.sit === k).length, CH = { parado: '<span class="xs bd">Parado</span>', atrasado: '<span class="xs wa">Atrasado</span>', dia: '<span class="xs ok">Em dia</span>' };
+      const tel = t => { const d = String(t || '').replace(/\D/g, ''); return d ? (d.length <= 11 ? '55' + d : d) : ''; };
+      box.innerHTML = `<div class="kpis"><div class="kpi"><b style="color:var(--ok)">${n('dia')}</b><span>em dia</span></div><div class="kpi"><b style="color:${n('atrasado') ? 'var(--warn)' : 'inherit'}">${n('atrasado')}</b><span>atrasados (mais de 6 h)</span></div><div class="kpi"><b style="color:${n('parado') ? 'var(--bad)' : 'inherit'}">${n('parado')}</b><span>parados (mais de 24 h ou recusado)</span></div></div>
+        ${L.length ? `<div class="xt-wrap"><table class="xt"><thead><tr><th>Pessoa</th><th>Situação</th><th>Último contato</th><th>Guardado no celular</th><th>Tudo enviado</th><th>Aparelho · versão</th><th>Erro</th><th></th></tr></thead><tbody>
+        ${L.map(({ x, p, sit }) => { const t = tel(p.telefone), msg = `Olá ${String(p.nome || '').split(' ')[0]}! O Vistto mostra que o seu celular tem ${x.fila_inspecoes} inspeção(ões) ainda não enviadas. Abra o app com internet (de preferência Wi-Fi) e toque em sincronizar. Se aparecer algum erro, me mande um print.`;
+          return `<tr><td><b>${esc(p.nome || p.email)}</b></td><td>${CH[sit]}</td><td>${syQuando(x.contato_em)}<div class="hint" style="margin:0">${x.contato_em ? fDT(x.contato_em) : ''}</div></td>
+            <td>${x.fila_total ? `${x.fila_inspecoes} inspeç${x.fila_inspecoes === 1 ? 'ão' : 'ões'} · ${x.fila_fotos} foto${x.fila_fotos === 1 ? '' : 's'}${x.fila_desde ? `<div class="hint" style="margin:0">desde ${fDT(x.fila_desde)}</div>` : ''}` : '—'}</td>
+            <td>${syQuando(x.ok_em)}</td><td>${esc(syAparelho(x.aparelho))}<div class="hint" style="margin:0">${esc(String(x.versao || '').replace('vistto-', ''))}</div></td>
+            <td style="max-width:260px">${x.falhas ? `<b style="color:var(--bad)">${x.falhas} recusado(s)</b><br>` : ''}${sit !== 'dia' || x.falhas ? esc(x.erro || '') : ''}</td>
+            <td>${sit !== 'dia' && t ? `<a class="ghost" style="padding:5px 10px;font-size:12.5px;text-decoration:none;white-space:nowrap;color:var(--text);border:1px solid var(--line);border-radius:8px;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/${t}?text=${encodeURIComponent(msg)}">💬 Avisar</a>` : ''}</td></tr>`; }).join('')}
+        </tbody></table></div>` : '<p class="hint">Ainda não há informações. Elas aparecem conforme cada celular sincroniza com a versão nova do app.</p>'}`;
+    } catch (e) { const b = document.getElementById('sybox'); if (b) b.innerHTML = `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; }
   }
   // ---------- acessórios de içamento (manilhas, cintas, cabos de aço) ----------
   const AC = { rows: [], reg: [], people: [], f: 'uso', q: '' }, ACT = { manilha: 'Manilha', cinta: 'Cinta', cabo: 'Cabo de aço' }, ACI = { manilha: '⛓️', cinta: '🎗️', cabo: '🪢' };
