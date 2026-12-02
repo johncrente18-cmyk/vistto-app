@@ -1137,7 +1137,7 @@
       const [ir, nr] = await Promise.all([S.sb.from('inspecoes').select('*').eq('id', id).maybeSingle(), S.sb.from('ncs').select('*').eq('inspecao_id', id)]);
       if (ir.error || !ir.data) throw new Error(ir.error ? ir.error.message : 'Inspeção não encontrada.');
       const I = ir.data, N = nr.data || [], T = tipoDe(I.tipo), resp = I.respostas || {};
-      const ids = new Set([I.foto_local_id, ...N.map(n => n.foto_id), ...N.map(n => n.foto_correcao_id)]);
+      const ids = new Set([I.foto_local_id, ...N.flatMap(n => ncIds(n)), ...N.map(n => n.foto_correcao_id)]);
       Object.values(resp).forEach(r => { if (r && typeof r === 'object') { (r.f || []).forEach(x => ids.add(x)); if (r.assinatura) ids.add(r.assinatura); } });
       Object.values(I.fotos_itens || {}).forEach(L => (L || []).forEach(x => ids.add(x)));
       const lista = [...ids].filter(Boolean), fotos = {};
@@ -1170,7 +1170,7 @@
     const img = id => fotos[id] ? `<img src="${fotos[id]}" alt="">` : '';
     const ncDo = key => N.find(n => n.item_id === key);
     const ncBox = n => n ? `<div class="ncbox"><b>NC:</b> ${esc(ST_NC[n.status] || n.status)} · responsável ${esc(n.responsavel_nome || '—')} · prazo ${n.prazo ? fDT(n.prazo) : '—'}${n.descricao ? `<div>${esc(n.descricao)}</div>` : ''}
-      ${n.comentario_correcao ? `<div class="com">Correção: ${esc(n.comentario_correcao)}</div>` : ''}<div class="imgs">${img(n.foto_id)}${img(n.foto_correcao_id)}</div></div>` : '';
+      ${n.comentario_correcao ? `<div class="com">Correção: ${esc(n.comentario_correcao)}</div>` : ''}<div class="imgs">${(T.modo === 'formulario' ? [n.foto_id] : ncIds(n)).map(img).join('')}${img(n.foto_correcao_id)}</div></div>` : '';
     let corpo = '';
     if (T.modo === 'formulario' && T.estrutura) {
       corpo = camposForm(T, resp).map(sec => `<h2>${esc(sec.nome)}</h2>` + sec.campos.map(f => { const r = resp[f.id]; const tx = respTexto(f, r);
@@ -1286,7 +1286,7 @@
       rows.push({ q: true, kind, nome: ((f.num || f.id) ? (f.num || f.id) + ' · ' : '') + f.nome, ans: tx || 'Não respondido', com: r && r.c || '', ncObj: n, ids }); }); });
     else { const its = S.itens.filter(i => i.tipo === I.tipo && resp[i.id] != null).sort((a, b) => a.ordem - b.ordem); let sec = null;
       its.forEach(i => { if ((i.secao || 'Itens') !== sec) { sec = i.secao || 'Itens'; rows.push({ sec: true, nome: sec }); } const v = resp[i.id], n = v === 'NC' ? N.find(x => x.item_id === i.id) : null;
-        rows.push({ q: true, kind: v === 'C' ? 'c' : v === 'NC' ? 'nc' : 'na', nome: i.pergunta, ans: '', com: '', ncObj: n, ids: (n ? [n.foto_id, n.foto_correcao_id].filter(Boolean) : []).concat(v === 'C' ? ((I.fotos_itens || {})[i.id] || []) : []) }); }); }
+        rows.push({ q: true, kind: v === 'C' ? 'c' : v === 'NC' ? 'nc' : 'na', nome: i.pergunta, ans: '', com: '', ncObj: n, ids: (n ? [...ncIds(n), n.foto_correcao_id].filter(Boolean) : []).concat(v === 'C' ? ((I.fotos_itens || {})[i.id] || []) : []) }); }); }
     return rows;
   }
   async function arquivarMes(ym) {
@@ -1383,6 +1383,7 @@
   // ---------- formulários (somente leitura) ----------
   const TIPO_CAMPO = { texto: 'Texto', selecao: 'Seleção', avaliacao: 'Avaliação', data: 'Data', hora: 'Hora', numero: 'Número', assinatura: 'Assinatura', email: 'E-mail', telefone: 'Telefone', cpfcnpj: 'CPF/CNPJ', cep: 'CEP', placa: 'Placa', valorMedida: 'Valor/medida', lista: 'Lista de textos' };
   // ---------- construtor de formulários ----------
+  const ncIds = n => n ? (Array.isArray(n.fotos_ids) && n.fotos_ids.length ? n.fotos_ids : [n.foto_id]).filter(Boolean) : [];
   const FB_TIPOS = [['avaliacao', 'Conforme / NC'], ['texto', 'Texto'], ['longo', 'Texto longo'], ['selecao', 'Lista de opções'], ['data', 'Data'], ['hora', 'Hora'], ['numero', 'Número'], ['assinatura', 'Assinatura']];
   const novaPergunta = id => ({ id, nome: '', tipo: 'avaliacao', opcoes: [{ rotulo: 'CONFORME', valor: 100 }, { rotulo: 'NÃO CONFORME', valor: 0 }], na: 'Não se Aplica', peso: 1,
     permite: { foto: true, comentario: true, galeria: true, arquivo: false }, obriga_resp: { c: {}, nc: { foto: true }, na: {} }, obrigatorio: true });
