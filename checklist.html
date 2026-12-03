@@ -353,7 +353,7 @@
   const MOD_NOMES = { base: 'Itens de todas as inspeções', escavacao: 'Escavação', eletrica: 'Eletricidade', icamento: 'Içamento', carga: 'Movimentação de carga' };
   const TIPOS_PADRAO = [{ id: 'caminhada', nome: 'Caminhada de segurança', descricao: 'Ferramentas, EPI, documentação e os riscos da atividade do dia', usa_atividade: true, ordem: 1, ativo: true },
     { id: 'vivencia', nome: 'Área de vivência (Meta 01)', descricao: 'Documentação e estrutura da área de vivência', usa_atividade: false, ordem: 2, ativo: true }];
-  const RESERVADOS = ['tipos', 'atividades', 'pessoas', 'historico', 'arquivo', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao'];
+  const RESERVADOS = ['tipos', 'atividades', 'pessoas', 'historico', 'arquivo', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos'];
   const GRUPOS = [['veiculos', 'Inspeções de Veículos-Máquinas-Equipamentos'], ['gerencia', 'Inspeção Gerência'], ['campo', 'Inspeções de Campo TSTs'], ['auditoria', 'Auditorias · Listas de Verificação']];
   const grupoDe = t => t.grupo || (t.id === 'caminhada' || t.id === 'vivencia' ? 'gerencia' : 'campo');
   const tipoDe = id => (S.tipos || []).find(t => t.id === id) || TIPOS_PADRAO.find(t => t.id === id) || { id, nome: id, usa_atividade: false };
@@ -489,7 +489,7 @@
   function render() {
     const tps = [...S.tipos].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
     const navT = t => [t.id, t.nome + (t.ativo === false ? ' (desativado)' : ''), t.id === 'caminhada' ? 'walk' : t.id === 'vivencia' ? 'tent' : 'clip'];
-    const nav = [['', [['inicio', 'Início', 'home']]], ['Relatórios', [['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['sincronizacao', 'Sincronização da equipe', 'wifi'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
+    const nav = [['', [['inicio', 'Início', 'home']]], ['Relatórios', [['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['sincronizacao', 'Sincronização da equipe', 'wifi'], ['alojamentos', 'Alojamentos', 'home'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
     const grupos = GRUPOS.slice().reverse().map(([g, l]) => ({ g, nome: l.replace('Inspeções de ', '').replace('Inspeção ', ''), its: tps.filter(t => grupoDe(t) === g).map(navT) })).filter(x => x.its.length);
     if (!S.navAberto) { try { S.navAberto = JSON.parse(localStorage.getItem('vistto_painel_menu')) || {}; } catch (e) { S.navAberto = {}; } }
     grupos.forEach(x => { if (x.its.some(([k]) => k === S.tab)) S.navAberto[x.g] = true; });
@@ -516,9 +516,9 @@
     $app.querySelectorAll('[data-busca]').forEach(inp => inp.oninput = () => { const q = semAc(inp.value).trim(); inp.parentElement.querySelectorAll('.nav').forEach(b => { b.style.display = !q || q.split(/\s+/).every(w => semAc(b.textContent).includes(w)) ? '' : 'none'; }); });
     const mb = document.getElementById('menuBtn'); if (mb) mb.onclick = () => document.body.classList.toggle('menu-aberto');
     setStatus(); arqPill();
-    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao'].includes(S.tab));
+    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos'].includes(S.tab));
     if (S.fe && S.fe.id !== S.tab) S.fe = null;
-    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sincronizacao') renderSincronizacao(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
+    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sincronizacao') renderSincronizacao(); else if (S.tab === 'alojamentos') renderAlojamentos(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
   }
 
 
@@ -945,6 +945,37 @@
         Object.assign(e, patch); fechar(); toast('Ficha do extintor salva.'); drawExtintores();
       };
     });
+  }
+  // ---------- alojamentos (cadastro de homologação + inspeções "Alojamento") ----------
+  const ALOJ_G = { vila: 'Vila Solar Paraíso', republica: 'Repúblicas · Paraíso das Águas', gerencia: 'Kit Verde · Gerência', terceirizado: 'Terceirizados', conferir: 'A conferir' };
+  const alojCodigo = s => { const m = /CSP[\s-]*SPGA[\s-]*0*(\d{1,3})/i.exec(String(s || '')); return m ? 'CSP-SPGA-' + m[1].padStart(3, '0') : null; };
+  async function renderAlojamentos() {
+    const main = document.getElementById('main');
+    main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 4px">🏠 Alojamentos</h1><p class="hint" style="margin:0 0 14px">Cadastro das casas homologadas e o histórico das inspeções "Alojamento" de cada uma. Verde: inspecionado no mês · Laranja: NC aberta · Cinza: falta inspecionar.</p><div id="albox"><p class="hint">Carregando…</p></div>`;
+    try {
+      const [a, b, c, d] = await Promise.all([S.sb.from('alojamentos').select('*').order('ordem').order('id'), S.sb.from('inspecoes').select('id,criado_em,autor_id,conformidade,equipamento_id,respostas').eq('tipo', 'aud-alojamento').order('criado_em', { ascending: false }),
+        S.sb.from('ncs').select('id,inspecao_id,status,pergunta,criado_em').neq('status', 'encerrada'), S.sb.from('profiles').select('id,nome,email')]);
+      if (a.error) throw a.error; const box = document.getElementById('albox'); if (!box || S.tab !== 'alojamentos') return;
+      const AL = a.data || [], INS = b.data || [], vinc = {}; AL.forEach(x => (x.inspecoes_vinculadas || []).forEach(i => { vinc[i] = x.id; }));
+      const cod = x => String(x.equipamento_id || '').startsWith('aloj:') ? x.equipamento_id.slice(5) : vinc[x.id] || alojCodigo(((x.respostas || {})['1.2'] || {}).v || (x.respostas || {})['1.2']);
+      const insDe = {}; INS.forEach(x => { const k = cod(x); if (k) (insDe[k] = insDe[k] || []).push(x); }); const insId = Object.fromEntries(INS.map(x => [x.id, cod(x)]));
+      const ncDe = {}; (c.data || []).forEach(n => { const k = insId[n.inspecao_id]; if (k) (ncDe[k] = ncDe[k] || []).push(n); });
+      const P = new Map((d.data || []).map(p => [p.id, p.nome || p.email])), ini = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      const L = AL.map(x => { const h = insDe[x.id] || [], u = h[0], nc = (ncDe[x.id] || []).length; return { x, h, u, nc, mes: !!(u && new Date(u.criado_em) >= ini) }; });
+      const n = f => L.filter(f).length, sit = r => r.nc ? '<span class="xs wa">NC aberta</span>' : r.mes ? '<span class="xs ok">No mês</span>' : r.u ? '<span class="xs">Pendente</span>' : '<span class="xs bd">Nunca</span>';
+      box.innerHTML = `<div class="kpis"><div class="kpi"><b>${L.length}</b><span>alojamentos (${n(r => r.x.homologado)} homologados)</span></div><div class="kpi"><b style="color:var(--ok)">${n(r => r.mes)}</b><span>inspecionados no mês</span></div><div class="kpi"><b style="color:${n(r => r.nc) ? 'var(--warn)' : 'inherit'}">${n(r => r.nc)}</b><span>com NC aberta</span></div><div class="kpi"><b>${n(r => !r.u)}</b><span>nunca inspecionados</span></div></div>
+        <div style="margin:0 0 10px"><button class="ghost" id="alcsv">⬇ Exportar para Excel</button></div>
+        ${Object.keys(ALOJ_G).filter(g => L.some(r => r.x.grupo === g)).map(g => `<h3 style="margin:16px 0 6px">${ALOJ_G[g]} · ${L.filter(r => r.x.grupo === g).length}</h3><div class="xt-wrap"><table class="xt"><thead><tr><th>Código</th><th>Nome / responsável</th><th>Endereço</th><th>Público</th><th>Situação</th><th>Última inspeção</th><th>Inspeções</th><th>NCs abertas</th></tr></thead><tbody>
+          ${L.filter(r => r.x.grupo === g).map(r => `<tr><td><b>${esc(r.x.id)}</b>${r.x.homologado ? '' : '<div class="hint" style="margin:0;color:var(--warn)">não homologado</div>'}</td><td>${esc(r.x.nome)}</td><td>${esc(r.x.endereco || '')}</td><td>${esc(r.x.publico || '')}</td><td>${sit(r)}</td>
+            <td>${r.u ? fDT(r.u.criado_em) + `<div class="hint" style="margin:0">${esc(P.get(r.u.autor_id) || '')}${r.u.conformidade != null ? ' · ' + r.u.conformidade + '%' : ''}</div>` : '—'}</td><td>${r.h.length}</td><td>${(ncDe[r.x.id] || []).map(q => esc(String(q.pergunta || '').replace(/^.*? · /, '').replace(/\s*\(.*$/, ''))).join('<br>') || '—'}</td></tr>`).join('')}
+          </tbody></table></div>`).join('')}`;
+      document.getElementById('alcsv').onclick = () => {
+        const lin = [['Código', 'Grupo', 'Nome / responsável', 'Endereço', 'Cidade', 'Público', 'Homologado', 'Situação no mês', 'Última inspeção', 'Inspecionado por', 'Conformidade', 'Total de inspeções', 'NCs abertas', 'Observação']]
+          .concat(L.map(r => [r.x.id, ALOJ_G[r.x.grupo] || r.x.grupo, r.x.nome, r.x.endereco || '', r.x.cidade || '', r.x.publico || '', r.x.homologado ? 'sim' : 'não', r.nc ? 'NC aberta' : r.mes ? 'inspecionado' : r.u ? 'pendente' : 'nunca inspecionado',
+            r.u ? new Date(r.u.criado_em).toLocaleDateString('pt-BR') : '', r.u ? P.get(r.u.autor_id) || '' : '', r.u && r.u.conformidade != null ? r.u.conformidade + '%' : '', r.h.length, (ncDe[r.x.id] || []).length, r.x.obs || '']));
+        const csv = '\ufeff' + lin.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+        const el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); el.download = `alojamentos-${new Date().toISOString().slice(0, 10)}.csv`; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 4000); };
+    } catch (e) { const bx = document.getElementById('albox'); if (bx) bx.innerHTML = `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; }
   }
   // ---------- sincronização da equipe (o que cada celular ainda tem guardado) ----------
   const syAparelho = ua => { ua = String(ua || ''); const nav = /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /EdgA?\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox/.test(ua) ? 'Firefox' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Navegador'; const so = (/Android [\d.]+/.exec(ua) || [])[0] || (/iPhone OS ([\d_]+)/.test(ua) ? 'iPhone ' + /iPhone OS ([\d_]+)/.exec(ua)[1].replace(/_/g, '.') : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : ''); return [nav, so].filter(Boolean).join(' · '); };
