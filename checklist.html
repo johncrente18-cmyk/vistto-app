@@ -1235,7 +1235,7 @@
     const img = id => fotos[id] ? `<img src="${fotos[id]}" alt="">` : '';
     const ncDo = key => N.find(n => n.item_id === key);
     const ncBox = n => n ? `<div class="ncbox"><b>NC:</b> ${esc(ST_NC[n.status] || n.status)} · responsável ${esc(n.responsavel_nome || '—')} · prazo ${n.prazo ? fDT(n.prazo) : '—'}${n.descricao ? `<div>${esc(n.descricao)}</div>` : ''}
-      ${n.comentario_correcao ? `<div class="com">Correção: ${esc(n.comentario_correcao)}</div>` : ''}<div class="imgs">${(T.modo === 'formulario' ? [n.foto_id] : ncIds(n)).map(img).join('')}${img(n.foto_correcao_id)}</div></div>` : '';
+      ${n.comentario_correcao ? `<div class="com">Correção: ${esc(n.comentario_correcao)}</div>` : ''}<div class="imgs">${(T.modo === 'formulario' ? [n.foto_id] : ncIds(n)).map(img).join('')}${img(n.foto_correcao_id)}</div>${(n.anexos_correcao || []).length ? `<div class="com">Anexos: ${(n.anexos_correcao || []).map(a => `<a href="#" onclick="vsAnexo('${esc(a.fid)}', this.dataset.n); return false" data-n="${esc(a.nome || 'anexo')}">📎 ${esc(a.nome || 'anexo')}</a>`).join(' · ')}</div>` : ''}</div>` : '';
     let corpo = '';
     if (T.modo === 'formulario' && T.estrutura) {
       corpo = camposForm(T, resp).map(sec => `<h2>${esc(sec.nome)}</h2>` + sec.campos.map(f => { const r = resp[f.id]; const tx = respTexto(f, r);
@@ -1448,6 +1448,10 @@
   // ---------- formulários (somente leitura) ----------
   const TIPO_CAMPO = { texto: 'Texto', selecao: 'Seleção', avaliacao: 'Avaliação', data: 'Data', hora: 'Hora', numero: 'Número', assinatura: 'Assinatura', email: 'E-mail', telefone: 'Telefone', cpfcnpj: 'CPF/CNPJ', cep: 'CEP', placa: 'Placa', valorMedida: 'Valor/medida', lista: 'Lista de textos' };
   // ---------- construtor de formulários ----------
+  window.vsAnexo = async (fid, nome) => { try { const r = await S.sb.from('fotos').select('dados').eq('id', fid).maybeSingle(); if (r.error || !r.data) throw r.error || new Error('não encontrado');
+      const bl = await (await fetch(r.data.dados)).blob(), url = URL.createObjectURL(bl), el = document.createElement('a'); el.href = url;
+      if (/pdf|image/.test(bl.type)) el.target = '_blank'; else el.download = nome || 'anexo'; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (e) { alert('Não foi possível abrir o anexo: ' + (e.message || e)); } };
   const ncIds = n => n ? (Array.isArray(n.fotos_ids) && n.fotos_ids.length ? n.fotos_ids : [n.foto_id]).filter(Boolean) : [];
   const FB_TIPOS = [['avaliacao', 'Conforme / NC'], ['texto', 'Texto'], ['longo', 'Texto longo'], ['selecao', 'Lista de opções'], ['data', 'Data'], ['hora', 'Hora'], ['numero', 'Número'], ['assinatura', 'Assinatura']];
   const novaPergunta = id => ({ id, nome: '', tipo: 'avaliacao', opcoes: [{ rotulo: 'CONFORME', valor: 100 }, { rotulo: 'NÃO CONFORME', valor: 0 }], na: 'Não se Aplica', peso: 1,
