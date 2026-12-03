@@ -953,11 +953,13 @@
     const main = document.getElementById('main');
     main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 4px">🏠 Alojamentos</h1><p class="hint" style="margin:0 0 14px">Cadastro das casas homologadas e o histórico das inspeções "Alojamento" de cada uma. Verde: inspecionado no mês · Laranja: NC aberta · Cinza: falta inspecionar.</p><div id="albox"><p class="hint">Carregando…</p></div>`;
     try {
-      const [a, b, c, d] = await Promise.all([S.sb.from('alojamentos').select('*').order('ordem').order('id'), S.sb.from('inspecoes').select('id,criado_em,autor_id,conformidade,equipamento_id,respostas').eq('tipo', 'aud-alojamento').order('criado_em', { ascending: false }),
+      const [a, b, c, d] = await Promise.all([S.sb.from('alojamentos').select('*').order('ordem').order('id'), S.sb.from('inspecoes').select('id,criado_em,autor_id,conformidade,equipamento_id,frente_id,respostas').eq('tipo', 'aud-alojamento').order('criado_em', { ascending: false }),
         S.sb.from('ncs').select('id,inspecao_id,status,pergunta,criado_em').neq('status', 'encerrada'), S.sb.from('profiles').select('id,nome,email')]);
+      const fr = await S.sb.from('frentes').select('id,parent_id,codigo'), FR = fr.data || [];
       if (a.error) throw a.error; const box = document.getElementById('albox'); if (!box || S.tab !== 'alojamentos') return;
       const AL = a.data || [], INS = b.data || [], vinc = {}; AL.forEach(x => (x.inspecoes_vinculadas || []).forEach(i => { vinc[i] = x.id; }));
-      const cod = x => String(x.equipamento_id || '').startsWith('aloj:') ? x.equipamento_id.slice(5) : vinc[x.id] || alojCodigo(((x.respostas || {})['1.2'] || {}).v || (x.respostas || {})['1.2']);
+      const unA = {}; AL.forEach(x => { if (x.frente_id) FR.filter(f => f.parent_id === x.frente_id).forEach(f => { unA[f.id] = x.id; }); });
+      const cod = x => String(x.equipamento_id || '').startsWith('aloj:') ? x.equipamento_id.slice(5) : vinc[x.id] || alojCodigo(((x.respostas || {})['1.2'] || {}).v || (x.respostas || {})['1.2']) || unA[x.frente_id];
       const insDe = {}; INS.forEach(x => { const k = cod(x); if (k) (insDe[k] = insDe[k] || []).push(x); }); const insId = Object.fromEntries(INS.map(x => [x.id, cod(x)]));
       const ncDe = {}; (c.data || []).forEach(n => { const k = insId[n.inspecao_id]; if (k) (ncDe[k] = ncDe[k] || []).push(n); });
       const P = new Map((d.data || []).map(p => [p.id, p.nome || p.email])), ini = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
