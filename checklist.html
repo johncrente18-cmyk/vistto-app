@@ -202,6 +202,12 @@
   .bi-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); color: var(--text); font-weight: 600; }
   .bi-chips select, .bi-dt input { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 13px; max-width: 220px; }
   .bi-dt { font-size: 12px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+  .bi-ms { position: relative; } .bi-msb { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 13px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bi-msb.on { border-color: var(--accent); }
+  .bi-pop { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: 320px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.4); display: grid; gap: 8px; }
+  .bi-pop[hidden] { display: none; } .bi-pop input[type=search] { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .bi-pop-acts { display: flex; gap: 6px; align-items: center; } .bi-pop-ls { max-height: 320px; overflow: auto; display: grid; }
+  .bi-opt { display: flex; gap: 8px; align-items: center; padding: 6px 4px; border-radius: 6px; font-size: 13.5px; cursor: pointer; } .bi-opt:hover { background: var(--surface-2); } .bi-opt input { accent-color: var(--accent); width: 16px; height: 16px; }
   .bi-resumo { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
   .bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .bi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; break-inside: avoid; }
@@ -1007,7 +1013,7 @@
     } catch (e) { const bx = document.getElementById('albox'); if (bx) bx.innerHTML = `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; }
   }
   // ---------- BI · gráficos (mesma lógica do Mais › BI do app, com gráficos extras da tela grande) ----------
-  S.bi = { per: '30', setor: 'campo', tec: '', frente: '', tipo: '' }; const BIc = { key: '', ins: [], ncs: [] };
+  S.bi = { per: '30', setor: 'campo', tecs: [], frente: '', tipo: '' }; const BIc = { key: '', ins: [], ncs: [] };
   async function renderBI() {
     const main = document.getElementById('main'), B = S.bi, agora = new Date(), DAYb = 864e5;
     const sod = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }, eod = d => { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; };
@@ -1024,7 +1030,7 @@
         <div class="bi-chips">${PERS.map(([k, l]) => `<button class="bi-chip" data-per="${k}" aria-pressed="${B.per === k}">${l}</button>`).join('')}
           <label class="bi-dt">de <input type="date" id="bide" value="${isoD(de)}"></label><label class="bi-dt">até <input type="date" id="biate" value="${isoD(ate)}"></label></div>
         <div class="bi-chips">${SETS.map(([k, l]) => `<button class="bi-chip" data-set="${k}" aria-pressed="${B.setor === k}">${l}</button>`).join('')}
-          <select id="bitec"><option value="">Técnicos: todos</option></select><select id="bifr"><option value="">Frente: todas</option></select><select id="bitp"><option value="">Tipo: todos</option></select>
+          <span class="bi-ms"><button class="bi-msb" id="bitecb" type="button">Técnicos: todos ▾</button><div class="bi-pop" id="bitecp" hidden></div></span><select id="bifr"><option value="">Frente: todas</option></select><select id="bitp"><option value="">Tipo: todos</option></select>
           <button class="ghost" id="bilimpa">Limpar</button><span style="flex:1"></span><button class="ghost" id="bicsv">⬇ Excel</button><button class="primary" id="bipdf">⬇ PDF</button></div>
       </div><div id="bibox"><p class="hint">Carregando…</p></div>`;
     const setB = p => { Object.assign(S.bi, p); renderBI(); };
@@ -1052,7 +1058,7 @@
       const frOk = fid => { if (!B.frente) return true; const f = FR[fid]; return !!f && (f.id === B.frente || f.parent_id === B.frente); };
       const tipoIns = {}; BIc.ins.forEach(x => { tipoIns[x.id] = x.tipo; });
       const temNC = x => Object.values(x.respostas || {}).some(v => v === 'NC' || (v && v.nc)) || (x.conformidade != null && x.conformidade < 100);
-      const tOk = id => !B.tec || id === B.tec;
+      const tSel = (B.tecs || []), tOk = id => !tSel.length || tSel.includes(id);
       const fI = BIc.ins.filter(x => setorOk(x.tipo) && frOk(x.frente_id) && tOk(x.autor_id) && (!B.tipo || x.tipo === B.tipo));
       const fN = BIc.ncs.filter(n => setorOk(tipoIns[n.inspecao_id]) && frOk(n.frente_id) && tOk(n.autor_id) && (!B.tipo || tipoIns[n.inspecao_id] === B.tipo));
       // opções dos filtros
@@ -1061,8 +1067,21 @@
       const mars = R.frentes.filter(f => !f.parent_id), frOpts = []; mars.forEach(m => { frOpts.push([m.id, `${m.nome} (todas)`]); R.frentes.filter(f => f.parent_id === m.id).forEach(f => frOpts.push([f.id, '  ' + f.nome])); });
       const tpOpts = (S.tipos || []).filter(t => (t.ativo !== false || t.id === B.tipo) && setorOk(t.id)).map(t => [t.id, t.nome]).sort((a, b) => a[1].localeCompare(b[1]));
       const fill = (id, ops, v) => { const s = document.getElementById(id); s.innerHTML = s.options[0].outerHTML + ops.map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join(''); };
-      fill('bitec', tecOpts, B.tec); fill('bifr', frOpts, B.frente); fill('bitp', tpOpts, B.tipo);
-      document.getElementById('bitec').onchange = e => setB({ tec: e.target.value }); document.getElementById('bifr').onchange = e => setB({ frente: e.target.value }); document.getElementById('bitp').onchange = e => setB({ tipo: e.target.value });
+      fill('bifr', frOpts, B.frente);
+      { const btn = document.getElementById('bitecb'), pop = document.getElementById('bitecp'); let sel = new Set(tSel), q = '';
+        btn.textContent = (!tSel.length ? 'Técnicos: todos' : tSel.length === 1 ? 'Técnico: ' + curto(nomeP(tSel[0])) : `Técnicos: ${tSel.length} selecionados`) + ' ▾'; btn.classList.toggle('on', !!tSel.length);
+        const lista = () => { const w = semAc(q).trim(); pop.querySelector('[data-ls]').innerHTML = tecOpts.filter(([, l]) => !w || semAc(l).includes(w)).map(([k, l]) => `<label class="bi-opt"><input type="checkbox" value="${esc(k)}"${sel.has(k) ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('') || '<p class="hint" style="margin:6px">Ninguém encontrado.</p>';
+          pop.querySelectorAll('[data-ls] input').forEach(c => c.onchange = () => { c.checked ? sel.add(c.value) : sel.delete(c.value); pop.querySelector('[data-n]').textContent = sel.size ? `${sel.size} selecionado${sel.size > 1 ? 's' : ''}` : 'Todos'; }); };
+        pop.innerHTML = `<input type="search" data-q placeholder="Pesquisar…"><div class="bi-pop-acts"><button class="ghost" data-all type="button">Marcar todos</button><button class="ghost" data-none type="button">Limpar</button><span data-n class="hint" style="margin:0 0 0 auto">${sel.size ? sel.size + ' selecionado' + (sel.size > 1 ? 's' : '') : 'Todos'}</span></div><div data-ls class="bi-pop-ls"></div><div class="bi-pop-acts"><span style="flex:1"></span><button class="ghost" data-x type="button">Cancelar</button><button class="primary" data-ok type="button">Aplicar</button></div>`;
+        lista();
+        const fecha = () => { pop.hidden = true; document.removeEventListener('mousedown', fora); }, fora = e => { if (!pop.contains(e.target) && e.target !== btn) fecha(); };
+        btn.onclick = () => { if (!pop.hidden) return fecha(); sel = new Set(tSel); q = ''; pop.querySelector('[data-q]').value = ''; lista(); pop.hidden = false; pop.querySelector('[data-q]').focus(); setTimeout(() => document.addEventListener('mousedown', fora), 0); };
+        pop.querySelector('[data-q]').oninput = e => { q = e.target.value; lista(); };
+        pop.querySelector('[data-all]').onclick = () => { tecOpts.filter(([, l]) => !q || semAc(l).includes(semAc(q).trim())).forEach(([k]) => sel.add(k)); lista(); pop.querySelector('[data-n]').textContent = `${sel.size} selecionado${sel.size > 1 ? 's' : ''}`; };
+        pop.querySelector('[data-none]').onclick = () => { sel.clear(); lista(); pop.querySelector('[data-n]').textContent = 'Todos'; };
+        pop.querySelector('[data-x]').onclick = fecha;
+        pop.querySelector('[data-ok]').onclick = () => { fecha(); setB({ tecs: sel.size === tecOpts.length ? [] : [...sel] }); }; } fill('bitp', tpOpts, B.tipo);
+      document.getElementById('bifr').onchange = e => setB({ frente: e.target.value }); document.getElementById('bitp').onchange = e => setB({ tipo: e.target.value });
       // números
       const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
       const nNc = fI.filter(temNC).length, nOk = fI.length - nNc;
@@ -1072,7 +1091,7 @@
         return `<div class="bi-rosca"><div class="bi-pie" style="background:${tot ? `conic-gradient(${parts.join(',')})` : 'var(--surface-2)'}"><div><b>${tot.toLocaleString('pt-BR')}</b><span>${unid}</span></div></div>
           <div class="bi-leg">${segs.map(x => `<div><i style="background:${x.c}"></i>${x.l}<b>${x.v.toLocaleString('pt-BR')}</b><span>${pct(x.v, tot)}%</span></div>`).join('')}</div></div>`; };
       const barrasH = (L, cor, vazio) => { const mx = Math.max(1, ...L.map(x => x.v)); return L.length ? `<div class="bi-hb">${L.map(x => `<div class="bi-hr" title="${esc(x.t || '')}"><span>${esc(x.l)}</span><div><i style="width:${Math.max(x.v ? 2 : 0, 100 * x.v / mx)}%;background:${cor}"></i></div><b>${x.v}</b></div>`).join('')}</div>` : `<p class="hint">${vazio}</p>`; };
-      const autI = [...new Set((B.tec ? [B.tec] : tecIds).concat(fI.map(x => x.autor_id)))].filter(Boolean);
+      const autI = [...new Set((tSel.length ? tSel : tecIds).concat(fI.map(x => x.autor_id)))].filter(Boolean);
       const porT = autI.map(id => ({ l: curto(nomeP(id)), t: nomeP(id), v: fI.filter(x => x.autor_id === id).length })).sort((a, b) => b.v - a.v || a.l.localeCompare(b.l));
       const autN = [...new Set(fN.map(n => n.autor_id))].filter(Boolean);
       const ncT = autN.map(id => { const m = fN.filter(n => n.autor_id === id), f = m.filter(fin).length, g = m.filter(agu).length; return { l: curto(nomeP(id)), t: nomeP(id), f, g, p: m.length - f - g }; }).sort((a, b) => b.p - a.p || b.g - a.g || b.f - a.f);
@@ -1100,7 +1119,7 @@
       const pq = {}; fN.forEach(n => { const k = limpaP(n.pergunta); if (k) pq[k] = (pq[k] || 0) + 1; });
       const pqL = Object.entries(pq).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([l, v]) => ({ l, t: l, v }));
       const legNC = `<div class="bi-leg bi-leg-h"><div><i style="background:${FIN}"></i>Finalizada</div><div><i style="background:${AGU}"></i>Aguardando validação</div><div><i style="background:${PEN}"></i>Pendente</div></div>`;
-      const filtros = [B.tec ? 'Técnico: ' + nomeP(B.tec) : '', B.frente && FR[B.frente] ? 'Frente: ' + FR[B.frente].nome : '', B.tipo ? 'Tipo: ' + tipoDe(B.tipo).nome : ''].filter(Boolean).join(' · ');
+      const filtros = [tSel.length ? (tSel.length <= 3 ? 'Técnicos: ' + tSel.map(id => curto(nomeP(id))).join(', ') : `${tSel.length} técnicos`) : '', B.frente && FR[B.frente] ? 'Frente: ' + FR[B.frente].nome : '', B.tipo ? 'Tipo: ' + tipoDe(B.tipo).nome : ''].filter(Boolean).join(' · ');
       box.innerHTML = `<p class="bi-resumo">${esc(R.obra.nome || 'UFV Paraíso')} · ${fDc(de)} a ${fDc(ate)} · ${(SETS.find(s => s[0] === B.setor) || SETS[0])[1]}${filtros ? ' · ' + esc(filtros) : ''}</p>
         <div class="kpis"><div class="kpi"><b>${fI.length.toLocaleString('pt-BR')}</b><span>inspeções</span></div><div class="kpi"><b style="color:var(--ok)">${pct(nOk, fI.length)}%</b><span>inspeções sem NC</span></div>
           <div class="kpi"><b style="color:${nPen ? 'var(--warn)' : 'inherit'}">${nPen}</b><span>NCs pendentes</span></div><div class="kpi"><b>${pct(nFin, fN.length)}%</b><span>NCs finalizadas (${nFin} de ${fN.length})</span></div></div>
