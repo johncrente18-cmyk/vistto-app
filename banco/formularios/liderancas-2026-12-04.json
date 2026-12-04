@@ -1,0 +1,1130 @@
+[
+ {
+  "id": "lid-adailton-jose-da-silva",
+  "nome": "Adailton Jose da Silva",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Adailton Jose da Silva · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-adao-goncalo-de-morais",
+  "nome": "Adao Goncalo de Morais",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Adao Goncalo de Morais · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-ailton-martins-de-franca",
+  "nome": "Ailton Martins de Franca",
+  "cargo": "Gerente de Tráfego",
+  "setor": "Frotas",
+  "alocacao": "Manutenção de Onibus",
+  "rotulo": "Ailton Martins de Franca · Gerente de Tráfego · Frotas"
+ },
+ {
+  "id": "lid-ailton-ribeiro-da-silva",
+  "nome": "Ailton Ribeiro da Silva",
+  "cargo": "Engenheiro Eletricista",
+  "setor": "Elétrica",
+  "alocacao": "Eletrica",
+  "rotulo": "Ailton Ribeiro da Silva · Engenheiro Eletricista · Elétrica"
+ },
+ {
+  "id": "lid-airton-de-araujo-quintino",
+  "nome": "Airton de Araujo Quintino",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Airton de Araujo Quintino · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-alberico-viana-costa",
+  "nome": "Alberico Viana Costa",
+  "cargo": "Encarregado de Logística",
+  "setor": "Logística",
+  "alocacao": "Apoio El Test",
+  "rotulo": "Alberico Viana Costa · Encarregado de Logística · Logística"
+ },
+ {
+  "id": "lid-aldenir-oliveira-da-silva",
+  "nome": "Aldenir Oliveira da Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Aldenir Oliveira da Silva · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-aldir-marcelino-de-sousa",
+  "nome": "Aldir Marcelino de Sousa",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Aldir Marcelino de Sousa · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-alessandro-fonseca-de-pinho",
+  "nome": "Alessandro Fonseca de Pinho",
+  "cargo": "Encarregado de Serviços Gerais",
+  "setor": "Administração",
+  "alocacao": "Prefeitura",
+  "rotulo": "Alessandro Fonseca de Pinho · Encarregado de Serviços Gerais · Administração"
+ },
+ {
+  "id": "lid-alessandro-dos-santos",
+  "nome": "Alessandro dos Santos",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Bases dos Eletrocentros",
+  "rotulo": "Alessandro dos Santos · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-anderson-fabiano-da-fonseca",
+  "nome": "Anderson Fabiano da Fonseca",
+  "cargo": "Supervisor de Suprimentos",
+  "setor": "Suprimentos",
+  "alocacao": "Suprimentos",
+  "rotulo": "Anderson Fabiano da Fonseca · Supervisor de Suprimentos · Suprimentos"
+ },
+ {
+  "id": "lid-andre-marcos-dantas-dos-santos-silva",
+  "nome": "Andre Marcos Dantas dos Santos Silva",
+  "cargo": "Encarregado de Usina de Concreto",
+  "setor": "Civil",
+  "alocacao": "Usina de Concreto",
+  "rotulo": "Andre Marcos Dantas dos Santos Silva · Encarregado de Usina de Concreto · Civil"
+ },
+ {
+  "id": "lid-andre-de-castro-antunes",
+  "nome": "Andre de Castro Antunes",
+  "cargo": "Engenheiro Civil",
+  "setor": "Civil",
+  "alocacao": "Produção Civil",
+  "rotulo": "Andre de Castro Antunes · Engenheiro Civil · Civil"
+ },
+ {
+  "id": "lid-antonio-carlos-moraes-aragao",
+  "nome": "Antonio Carlos Moraes Aragao",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Canteiros de Obras",
+  "rotulo": "Antonio Carlos Moraes Aragao · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-antonio-chaves-felix",
+  "nome": "Antonio Chaves Felix",
+  "cargo": "Supervisor de Manutenção",
+  "setor": "Manutenção",
+  "alocacao": "Supervisão de Campo",
+  "rotulo": "Antonio Chaves Felix · Supervisor de Manutenção · Manutenção"
+ },
+ {
+  "id": "lid-antonio-jose-de-souza-junior",
+  "nome": "Antonio Jose de Souza Junior",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Antonio Jose de Souza Junior · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-armstrong-teixeira-de-souza",
+  "nome": "Armstrong Teixeira de Souza",
+  "cargo": "Supervisor de Segurança do Trabalho",
+  "setor": "Segurança",
+  "alocacao": "Segurança",
+  "rotulo": "Armstrong Teixeira de Souza · Supervisor de Segurança do Trabalho · Segurança"
+ },
+ {
+  "id": "lid-bismael-silva-sa",
+  "nome": "Bismael Silva Sa",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Bismael Silva Sa · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-breno-freitas-de-souza-gomes",
+  "nome": "Breno Freitas de Souza Gomes",
+  "cargo": "Engenheiro de Projetos Civil",
+  "setor": "Sala Técnica",
+  "alocacao": "Projetos",
+  "rotulo": "Breno Freitas de Souza Gomes · Engenheiro de Projetos Civil · Sala Técnica"
+ },
+ {
+  "id": "lid-bruno-anderson-de-jesus-sousa",
+  "nome": "Bruno Anderson de Jesus Sousa",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Lançamento | Cabos BTCA",
+  "rotulo": "Bruno Anderson de Jesus Sousa · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-caio-barboza-camelo",
+  "nome": "Caio Barboza Camelo",
+  "cargo": "Engenheiro de Custos",
+  "setor": "Sala Técnica",
+  "alocacao": "Custo",
+  "rotulo": "Caio Barboza Camelo · Engenheiro de Custos · Sala Técnica"
+ },
+ {
+  "id": "lid-carlinhos-freitas-da-silva-junior",
+  "nome": "Carlinhos Freitas da Silva Junior",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Carlinhos Freitas da Silva Junior · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-carlos-miranda-da-silva-malaquias",
+  "nome": "Carlos Miranda da Silva Malaquias",
+  "cargo": "Supervisor de Departamento Pessoal",
+  "setor": "Gente & Gestão",
+  "alocacao": "RH/DP",
+  "rotulo": "Carlos Miranda da Silva Malaquias · Supervisor de Departamento Pessoal · Gente & Gestão"
+ },
+ {
+  "id": "lid-cauan-dias-alves",
+  "nome": "Cauan Dias Alves",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Canteiros de Obras",
+  "rotulo": "Cauan Dias Alves · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-charles-henrique-barbosa-araujo",
+  "nome": "Charles Henrique Barbosa Araujo",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Cravação | Estacas",
+  "rotulo": "Charles Henrique Barbosa Araujo · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-clenilson-laurentino-da-cunha",
+  "nome": "Clenilson Laurentino da Cunha",
+  "cargo": "Supervisor de Obras",
+  "setor": "Civil",
+  "alocacao": "Supervisão de Campo",
+  "rotulo": "Clenilson Laurentino da Cunha · Supervisor de Obras · Civil"
+ },
+ {
+  "id": "lid-cleonice-figueiredo-ferreira",
+  "nome": "Cleonice Figueiredo Ferreira",
+  "cargo": "Líder de Logística",
+  "setor": "Logística",
+  "alocacao": "Apoio Área de Armazenamento",
+  "rotulo": "Cleonice Figueiredo Ferreira · Líder de Logística · Logística"
+ },
+ {
+  "id": "lid-cleriston-silva-de-sousa",
+  "nome": "Cleriston Silva de Sousa",
+  "cargo": "Supervisor de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Supervisão de Campo",
+  "rotulo": "Cleriston Silva de Sousa · Supervisor de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-creuso-alves-mateus",
+  "nome": "Creuso Alves Mateus",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Alojamento",
+  "rotulo": "Creuso Alves Mateus · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-damiao-henrique-da-silva",
+  "nome": "Damiao Henrique da Silva",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "Execução de Cercas",
+  "rotulo": "Damiao Henrique da Silva · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-daniela-da-silva-monteiro",
+  "nome": "Daniela da Silva Monteiro",
+  "cargo": "Enfermeira do Trabalho",
+  "setor": "Saúde",
+  "alocacao": "Saúde",
+  "rotulo": "Daniela da Silva Monteiro · Enfermeira do Trabalho · Saúde"
+ },
+ {
+  "id": "lid-diogo-ferreira-do-nascimento",
+  "nome": "Diogo Ferreira do Nascimento",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Valas e Travessias | Cabos BTCA",
+  "rotulo": "Diogo Ferreira do Nascimento · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-diogo-teixeira-de-sousa",
+  "nome": "Diogo Teixeira de Sousa",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Cravação | Estacas",
+  "rotulo": "Diogo Teixeira de Sousa · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-djanildo-francisco-de-oliveira",
+  "nome": "Djanildo Francisco de Oliveira",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Djanildo Francisco de Oliveira · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-edson-gonzaga-dos-santos",
+  "nome": "Edson Gonzaga dos Santos",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Aterramento | Lançamento de Cabos",
+  "rotulo": "Edson Gonzaga dos Santos · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-eliel-amancio-de-lima",
+  "nome": "Eliel Amancio de Lima",
+  "cargo": "Encarregado de Logística",
+  "setor": "Logística",
+  "alocacao": "Recebimento de Materiais Diversos",
+  "rotulo": "Eliel Amancio de Lima · Encarregado de Logística · Logística"
+ },
+ {
+  "id": "lid-eliziel-jose-da-silva",
+  "nome": "Eliziel Jose da Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Eliziel Jose da Silva · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-elyestevson-fernandes-de-lima",
+  "nome": "Elyestevson Fernandes de Lima",
+  "cargo": "Supervisor de Segurança do Trabalho",
+  "setor": "Segurança",
+  "alocacao": "Segurança",
+  "rotulo": "Elyestevson Fernandes de Lima · Supervisor de Segurança do Trabalho · Segurança"
+ },
+ {
+  "id": "lid-emanoel-camilo-costa-bezerra",
+  "nome": "Emanoel Camilo Costa Bezerra",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Escavação Estacas",
+  "rotulo": "Emanoel Camilo Costa Bezerra · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-emerson-medeiros-de-lima",
+  "nome": "Emerson Medeiros de Lima",
+  "cargo": "Supervisor de Geodésia e Cartografia",
+  "setor": "Sala Técnica",
+  "alocacao": "Geodesia e Cartografia",
+  "rotulo": "Emerson Medeiros de Lima · Supervisor de Geodésia e Cartografia · Sala Técnica"
+ },
+ {
+  "id": "lid-erinaldo-roberto-da-silva",
+  "nome": "Erinaldo Roberto da Silva",
+  "cargo": "Supervisor de Almoxarifado",
+  "setor": "Almoxarifado",
+  "alocacao": "Almoxarifado",
+  "rotulo": "Erinaldo Roberto da Silva · Supervisor de Almoxarifado · Almoxarifado"
+ },
+ {
+  "id": "lid-fabio-daniel-dos-santos-silva",
+  "nome": "Fabio Daniel dos Santos Silva",
+  "cargo": "Engenheiro de Planejamento",
+  "setor": "Sala Técnica",
+  "alocacao": "Planejamento e Custo",
+  "rotulo": "Fabio Daniel dos Santos Silva · Engenheiro de Planejamento · Sala Técnica"
+ },
+ {
+  "id": "lid-fabio-neves-goncalves-santos",
+  "nome": "Fabio Neves Goncalves Santos",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Canteiros de Obras",
+  "rotulo": "Fabio Neves Goncalves Santos · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-felipe-jose-travasso-oliveira",
+  "nome": "Felipe Jose Travasso Oliveira",
+  "cargo": "Engenheiro de Segurança do Trabalho",
+  "setor": "Segurança",
+  "alocacao": "Segurança",
+  "rotulo": "Felipe Jose Travasso Oliveira · Engenheiro de Segurança do Trabalho · Segurança"
+ },
+ {
+  "id": "lid-fernando-braz-de-oliveira-barreto",
+  "nome": "Fernando Braz de Oliveira Barreto",
+  "cargo": "Gerente de Contratos",
+  "setor": "Gerência",
+  "alocacao": "Gerente de Contratos",
+  "rotulo": "Fernando Braz de Oliveira Barreto · Gerente de Contratos · Gerência"
+ },
+ {
+  "id": "lid-fernando-de-sa-rodrigues",
+  "nome": "Fernando de Sa Rodrigues",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Alojamento",
+  "rotulo": "Fernando de Sa Rodrigues · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-flaudnei-valbner-santos-de-santana",
+  "nome": "Flaudnei Valbner Santos de Santana",
+  "cargo": "Gerente de Eletromecânica",
+  "setor": "Gerência",
+  "alocacao": "Eletrica, Mecanica e Logistica",
+  "rotulo": "Flaudnei Valbner Santos de Santana · Gerente de Eletromecânica · Gerência"
+ },
+ {
+  "id": "lid-flavio-fernandes-ribeiro",
+  "nome": "Flavio Fernandes Ribeiro",
+  "cargo": "Encarregado de Logística",
+  "setor": "Logística",
+  "alocacao": "Distribuição de Trackers",
+  "rotulo": "Flavio Fernandes Ribeiro · Encarregado de Logística · Logística"
+ },
+ {
+  "id": "lid-flavio-rodrigues-freire",
+  "nome": "Flavio Rodrigues Freire",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Canteiros de Obras",
+  "rotulo": "Flavio Rodrigues Freire · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-florisvaldo-teixeira-de-santana",
+  "nome": "Florisvaldo Teixeira de Santana",
+  "cargo": "Encarregado de Comissionamento",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Florisvaldo Teixeira de Santana · Encarregado de Comissionamento · Elétrica"
+ },
+ {
+  "id": "lid-francielton-pereira-da-silva",
+  "nome": "Francielton Pereira da Silva",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "Supressão Vegetal | Roçagem",
+  "rotulo": "Francielton Pereira da Silva · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-francisco-alberto-de-oliveira-lima",
+  "nome": "Francisco Alberto de Oliveira Lima",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Francisco Alberto de Oliveira Lima · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-francisco-johnatan-soares-de-souza",
+  "nome": "Francisco Johnatan Soares de Souza",
+  "cargo": "Supervisor de Qualidade",
+  "setor": "Qualidade",
+  "alocacao": "Qualidade",
+  "rotulo": "Francisco Johnatan Soares de Souza · Supervisor de Qualidade · Qualidade"
+ },
+ {
+  "id": "lid-francisco-lucas-alves-belarmino",
+  "nome": "Francisco Lucas Alves Belarmino",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Francisco Lucas Alves Belarmino · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-francisco-wellington-lima-da-silva",
+  "nome": "Francisco Wellington Lima da Silva",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Francisco Wellington Lima da Silva · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-francisco-de-assis-da-silva-nascimento",
+  "nome": "Francisco de Assis da Silva Nascimento",
+  "cargo": "Supervisor de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Francisco de Assis da Silva Nascimento · Supervisor de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-gabriel-dos-santos-silva",
+  "nome": "Gabriel dos Santos Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Concretagem | Estacas",
+  "rotulo": "Gabriel dos Santos Silva · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-gelkson-meireles-da-silva",
+  "nome": "Gelkson Meireles da Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Administração",
+  "alocacao": "Frotas",
+  "rotulo": "Gelkson Meireles da Silva · Líder de Equipe · Administração"
+ },
+ {
+  "id": "lid-gelson-jose-reichert",
+  "nome": "Gelson Jose Reichert",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "Execução de Cercas",
+  "rotulo": "Gelson Jose Reichert · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-george-rodrigues-de-sena",
+  "nome": "George Rodrigues de Sena",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "George Rodrigues de Sena · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-gilberto-damasceno-sousa",
+  "nome": "Gilberto Damasceno Sousa",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Alojamento",
+  "rotulo": "Gilberto Damasceno Sousa · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-gleidson-gabriel-de-oliveira-vasconcelos",
+  "nome": "Gleidson Gabriel de Oliveira Vasconcelos",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Supressão Vegetal | Semi-Mecanizada",
+  "rotulo": "Gleidson Gabriel de Oliveira Vasconcelos · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-gustavo-francisco-dos-santos",
+  "nome": "Gustavo Francisco dos Santos",
+  "cargo": "Encarregado de Logística",
+  "setor": "Logística",
+  "alocacao": "Distribuição de Estacas",
+  "rotulo": "Gustavo Francisco dos Santos · Encarregado de Logística · Logística"
+ },
+ {
+  "id": "lid-gustavo-xavier-da-silva",
+  "nome": "Gustavo Xavier da Silva",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Lançamento | Cabos BTCA",
+  "rotulo": "Gustavo Xavier da Silva · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-hiorlando-cicero-brito-araujo",
+  "nome": "Hiorlando Cicero Brito Araujo",
+  "cargo": "Engenheiro Civil",
+  "setor": "Civil",
+  "alocacao": "Civil",
+  "rotulo": "Hiorlando Cicero Brito Araujo · Engenheiro Civil · Civil"
+ },
+ {
+  "id": "lid-isaac-gabriel-peixoto-borges-de-oliveira",
+  "nome": "Isaac Gabriel Peixoto Borges de Oliveira",
+  "cargo": "Engenheiro de Planejamento",
+  "setor": "Sala Técnica",
+  "alocacao": "Planejamento",
+  "rotulo": "Isaac Gabriel Peixoto Borges de Oliveira · Engenheiro de Planejamento · Sala Técnica"
+ },
+ {
+  "id": "lid-ismael-de-sousa-rodrigues",
+  "nome": "Ismael de Sousa Rodrigues",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Ismael de Sousa Rodrigues · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-italo-carvalho-feitosa",
+  "nome": "Italo Carvalho Feitosa",
+  "cargo": "Site Manager",
+  "setor": "Gerência",
+  "alocacao": "Site Manager",
+  "rotulo": "Italo Carvalho Feitosa · Site Manager · Gerência"
+ },
+ {
+  "id": "lid-ivanildo-da-silva-ramos",
+  "nome": "Ivanildo da Silva Ramos",
+  "cargo": "Supervisor de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Ivanildo da Silva Ramos · Supervisor de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-jaciel-morais-santos",
+  "nome": "Jaciel Morais Santos",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Jaciel Morais Santos · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-jairo-de-sousa-neves",
+  "nome": "Jairo de Sousa Neves",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Valas e Travessias | Cabos BTCA",
+  "rotulo": "Jairo de Sousa Neves · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-jakson-da-silva-vieira",
+  "nome": "Jakson da Silva Vieira",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Jakson da Silva Vieira · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-janaelson-moreira-da-silva",
+  "nome": "Janaelson Moreira da Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Janaelson Moreira da Silva · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-jedson-de-santana-santos",
+  "nome": "Jedson de Santana Santos",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Jedson de Santana Santos · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-joao-batista-ferreira-lopes",
+  "nome": "Joao Batista Ferreira Lopes",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "Execução de Cercas",
+  "rotulo": "Joao Batista Ferreira Lopes · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-joao-lucas-pereira",
+  "nome": "Joao Lucas Pereira",
+  "cargo": "Especialista em Engenharia",
+  "setor": "Sala Técnica",
+  "alocacao": "Lean",
+  "rotulo": "Joao Lucas Pereira · Especialista em Engenharia · Sala Técnica"
+ },
+ {
+  "id": "lid-joao-maria-santos-da-silva",
+  "nome": "Joao Maria Santos da Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Alojamento",
+  "rotulo": "Joao Maria Santos da Silva · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-joedson-da-silva-falcao",
+  "nome": "Joedson da Silva Falcao",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Escavação dos Postes | RMT Aérea",
+  "rotulo": "Joedson da Silva Falcao · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-jonas-pessoa-da-silva",
+  "nome": "Jonas Pessoa da Silva",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Jonas Pessoa da Silva · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-jonatan-santos-paduan",
+  "nome": "Jonatan Santos Paduan",
+  "cargo": "Supervisor de Obras",
+  "setor": "Civil",
+  "alocacao": "Terraplenagem",
+  "rotulo": "Jonatan Santos Paduan · Supervisor de Obras · Civil"
+ },
+ {
+  "id": "lid-jonathan-junio-moreira-da-silva",
+  "nome": "Jonathan Junio Moreira da Silva",
+  "cargo": "Coordenador de Qualidade",
+  "setor": "Qualidade",
+  "alocacao": "Qualidade",
+  "rotulo": "Jonathan Junio Moreira da Silva · Coordenador de Qualidade · Qualidade"
+ },
+ {
+  "id": "lid-jose-dieckson-freitas-sousa",
+  "nome": "Jose Dieckson Freitas Sousa",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Jose Dieckson Freitas Sousa · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-jose-edileudo-da-silva-carvalho",
+  "nome": "Jose Edileudo da Silva Carvalho",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Canteiros de Obras",
+  "rotulo": "Jose Edileudo da Silva Carvalho · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-jose-felipe-da-silva-neto",
+  "nome": "Jose Felipe da Silva Neto",
+  "cargo": "Supervisor de Segurança do Trabalho",
+  "setor": "Segurança",
+  "alocacao": "Segurança",
+  "rotulo": "Jose Felipe da Silva Neto · Supervisor de Segurança do Trabalho · Segurança"
+ },
+ {
+  "id": "lid-jose-ireno-varjao-oliveira",
+  "nome": "Jose Ireno Varjao Oliveira",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Jose Ireno Varjao Oliveira · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-jose-jarian-camara",
+  "nome": "Jose Jarian Camara",
+  "cargo": "Encarregado de Serviços Gerais",
+  "setor": "Administração",
+  "alocacao": "Prefeitura",
+  "rotulo": "Jose Jarian Camara · Encarregado de Serviços Gerais · Administração"
+ },
+ {
+  "id": "lid-jose-ricardo-felix-da-silva",
+  "nome": "Jose Ricardo Felix da Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Alojamento",
+  "rotulo": "Jose Ricardo Felix da Silva · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-jose-roberto-de-araujo-dias",
+  "nome": "Jose Roberto de Araujo Dias",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Jose Roberto de Araujo Dias · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-jose-willes-de-souza",
+  "nome": "Jose Willes de Souza",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Alojamento",
+  "rotulo": "Jose Willes de Souza · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-josean-maia-de-freitas",
+  "nome": "Josean Maia de Freitas",
+  "cargo": "Líder de Equipe",
+  "setor": "Sala Técnica",
+  "alocacao": "Planejamento e Custo",
+  "rotulo": "Josean Maia de Freitas · Líder de Equipe · Sala Técnica"
+ },
+ {
+  "id": "lid-josenildo-azevedo-de-oliveira",
+  "nome": "Josenildo Azevedo de Oliveira",
+  "cargo": "Supervisor de Obras",
+  "setor": "Civil",
+  "alocacao": "Terraplenagem",
+  "rotulo": "Josenildo Azevedo de Oliveira · Supervisor de Obras · Civil"
+ },
+ {
+  "id": "lid-julio-pereira-de-souza",
+  "nome": "Julio Pereira de Souza",
+  "cargo": "Engenheiro de Produção Mecânica",
+  "setor": "Mecânica",
+  "alocacao": "Mecânica",
+  "rotulo": "Julio Pereira de Souza · Engenheiro de Produção Mecânica · Mecânica"
+ },
+ {
+  "id": "lid-julismar-jose-de-melo",
+  "nome": "Julismar Jose de Melo",
+  "cargo": "Coordenador Administrativo",
+  "setor": "Administração",
+  "alocacao": "Coordenador",
+  "rotulo": "Julismar Jose de Melo · Coordenador Administrativo · Administração"
+ },
+ {
+  "id": "lid-kleyton-danilo-pinheiro-santos-benevides",
+  "nome": "Kleyton Danilo Pinheiro Santos Benevides",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Kleyton Danilo Pinheiro Santos Benevides · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-laercio-amancio-de-lima",
+  "nome": "Laercio Amancio de Lima",
+  "cargo": "Supervisor de Logística",
+  "setor": "Logística",
+  "alocacao": "Apoio Área de Armazenamento",
+  "rotulo": "Laercio Amancio de Lima · Supervisor de Logística · Logística"
+ },
+ {
+  "id": "lid-ledson-fernandes-martins",
+  "nome": "Ledson Fernandes Martins",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Ledson Fernandes Martins · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-leonardo-gomes-pinheiro-marques",
+  "nome": "Leonardo Gomes Pinheiro Marques",
+  "cargo": "Gerente Administrativo Financeiro",
+  "setor": "Gerência",
+  "alocacao": "Administrativo Financeiro",
+  "rotulo": "Leonardo Gomes Pinheiro Marques · Gerente Administrativo Financeiro · Gerência"
+ },
+ {
+  "id": "lid-lucas-emanoel-mendes-oliveira",
+  "nome": "Lucas Emanoel Mendes Oliveira",
+  "cargo": "Líder de Logística",
+  "setor": "Logística",
+  "alocacao": "Recebimento de Materiais Diversos",
+  "rotulo": "Lucas Emanoel Mendes Oliveira · Líder de Logística · Logística"
+ },
+ {
+  "id": "lid-luis-erique-silva-sousa",
+  "nome": "Luis Erique Silva Sousa",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Luis Erique Silva Sousa · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-marcelo-da-silva-cunha",
+  "nome": "Marcelo da Silva Cunha",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Marcelo da Silva Cunha · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-marcilio-cirino-deodoro",
+  "nome": "Marcilio Cirino Deodoro",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Supressão Vegetal | Semi-Mecanizada",
+  "rotulo": "Marcilio Cirino Deodoro · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-marco-antonio-pereira-alves",
+  "nome": "Marco Antonio Pereira Alves",
+  "cargo": "Líder de Logística",
+  "setor": "Logística",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Marco Antonio Pereira Alves · Líder de Logística · Logística"
+ },
+ {
+  "id": "lid-maria-aparecida-ferreira-luz",
+  "nome": "Maria Aparecida Ferreira Luz",
+  "cargo": "Líder de Equipe",
+  "setor": "Administração",
+  "alocacao": "Prefeitura",
+  "rotulo": "Maria Aparecida Ferreira Luz · Líder de Equipe · Administração"
+ },
+ {
+  "id": "lid-marlon-bruno-alves-pereira",
+  "nome": "Marlon Bruno Alves Pereira",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Lançamento | Cabos BTCA",
+  "rotulo": "Marlon Bruno Alves Pereira · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-narcelio-lopes-de-lima",
+  "nome": "Narcelio Lopes de Lima",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Narcelio Lopes de Lima · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-noberto-pereira-ferreira",
+  "nome": "Noberto Pereira Ferreira",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Bases dos Eletrocentros",
+  "rotulo": "Noberto Pereira Ferreira · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-odaecio-de-franca",
+  "nome": "Odaecio de Franca",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "Alojamento",
+  "rotulo": "Odaecio de Franca · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-odival-jose-da-silva",
+  "nome": "Odival Jose da Silva",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Alojamento",
+  "rotulo": "Odival Jose da Silva · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-olavo-da-silva-sousa",
+  "nome": "Olavo da Silva Sousa",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Olavo da Silva Sousa · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-oliver-ferreira-dos-santos",
+  "nome": "Oliver Ferreira dos Santos",
+  "cargo": "Engenheiro de Produção",
+  "setor": "Elétrica",
+  "alocacao": "Comissionamento",
+  "rotulo": "Oliver Ferreira dos Santos · Engenheiro de Produção · Elétrica"
+ },
+ {
+  "id": "lid-oscar-mauricio-borborema-porto",
+  "nome": "Oscar Mauricio Borborema Porto",
+  "cargo": "Coordenador de Sala Técnica",
+  "setor": "Sala Técnica",
+  "alocacao": "Coordenador de Sala Tecnica",
+  "rotulo": "Oscar Mauricio Borborema Porto · Coordenador de Sala Técnica · Sala Técnica"
+ },
+ {
+  "id": "lid-ozias-da-conceicao-alves",
+  "nome": "Ozias da Conceicao Alves",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Ozias da Conceicao Alves · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-pablo-roberto-de-lima-oliveira",
+  "nome": "Pablo Roberto de Lima Oliveira",
+  "cargo": "Encarregado de Almoxarifado",
+  "setor": "Almoxarifado",
+  "alocacao": "Almoxarifado",
+  "rotulo": "Pablo Roberto de Lima Oliveira · Encarregado de Almoxarifado · Almoxarifado"
+ },
+ {
+  "id": "lid-paulo-henrique-almeida-melo",
+  "nome": "Paulo Henrique Almeida Melo",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Cravação | Estacas",
+  "rotulo": "Paulo Henrique Almeida Melo · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-rafael-sousa-da-costa",
+  "nome": "Rafael Sousa da Costa",
+  "cargo": "Supervisor de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Supervisão de Campo",
+  "rotulo": "Rafael Sousa da Costa · Supervisor de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-raimundo-nonato-lopes-de-castro",
+  "nome": "Raimundo Nonato Lopes de Castro",
+  "cargo": "Engenheiro Civil",
+  "setor": "Civil",
+  "alocacao": "Coordenador de Sala Tecnica",
+  "rotulo": "Raimundo Nonato Lopes de Castro · Engenheiro Civil · Civil"
+ },
+ {
+  "id": "lid-ralf-fernandes-rocha",
+  "nome": "Ralf Fernandes Rocha",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Ralf Fernandes Rocha · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-raul-teixeira-silva",
+  "nome": "Raul Teixeira Silva",
+  "cargo": "Coordenador de Meio Ambiente",
+  "setor": "Meio Ambiente",
+  "alocacao": "Meio Ambiente",
+  "rotulo": "Raul Teixeira Silva · Coordenador de Meio Ambiente · Meio Ambiente"
+ },
+ {
+  "id": "lid-reginaldo-pereira-da-silva-junior",
+  "nome": "Reginaldo Pereira da Silva Junior",
+  "cargo": "Encarregado de Serviços Gerais",
+  "setor": "Administração",
+  "alocacao": "Prefeitura",
+  "rotulo": "Reginaldo Pereira da Silva Junior · Encarregado de Serviços Gerais · Administração"
+ },
+ {
+  "id": "lid-reinaldo-francisco-de-santana-junior",
+  "nome": "Reinaldo Francisco de Santana Junior",
+  "cargo": "Coordenador de Logística",
+  "setor": "Logística",
+  "alocacao": "Logistica",
+  "rotulo": "Reinaldo Francisco de Santana Junior · Coordenador de Logística · Logística"
+ },
+ {
+  "id": "lid-renato-ferreira-de-sousa",
+  "nome": "Renato Ferreira de Sousa",
+  "cargo": "Encarregado de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "Fundação e Implantação Postes e Cruzetas | RMT Aérea",
+  "rotulo": "Renato Ferreira de Sousa · Encarregado de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-renato-da-silva-oliveira",
+  "nome": "Renato da Silva Oliveira",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Renato da Silva Oliveira · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-robson-pereira-da-silva",
+  "nome": "Robson Pereira da Silva",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Alojamento",
+  "rotulo": "Robson Pereira da Silva · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-roger-dionys-marques-goncalves",
+  "nome": "Roger Dionys Marques Goncalves",
+  "cargo": "Gerente de Produção Civil",
+  "setor": "Gerência",
+  "alocacao": "Produção Civil",
+  "rotulo": "Roger Dionys Marques Goncalves · Gerente de Produção Civil · Gerência"
+ },
+ {
+  "id": "lid-romario-calixto-de-carvalho",
+  "nome": "Romario Calixto de Carvalho",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Romario Calixto de Carvalho · Encarregado de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-roniquel-jose-silva-santos",
+  "nome": "Roniquel Jose Silva Santos",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Roniquel Jose Silva Santos · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-rosivaldo-torres-de-almeida",
+  "nome": "Rosivaldo Torres de Almeida",
+  "cargo": "Líder de Equipe",
+  "setor": "Civil",
+  "alocacao": "Suporte | Inversores",
+  "rotulo": "Rosivaldo Torres de Almeida · Líder de Equipe · Civil"
+ },
+ {
+  "id": "lid-rubens-carvalho-de-lima",
+  "nome": "Rubens Carvalho de Lima",
+  "cargo": "Supervisor de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Supervisão de Campo",
+  "rotulo": "Rubens Carvalho de Lima · Supervisor de Montagem · Mecânica"
+ },
+ {
+  "id": "lid-samuel-narlan-dos-santos-bezerra",
+  "nome": "Samuel Narlan dos Santos Bezerra",
+  "cargo": "Líder de Mecânica",
+  "setor": "Manutenção",
+  "alocacao": "Manutenção",
+  "rotulo": "Samuel Narlan dos Santos Bezerra · Líder de Mecânica · Manutenção"
+ },
+ {
+  "id": "lid-saulo-adilson-de-azevedo-oliveira",
+  "nome": "Saulo Adilson de Azevedo Oliveira",
+  "cargo": "Encarregado de Laboratório",
+  "setor": "Civil",
+  "alocacao": "Usina de Concreto",
+  "rotulo": "Saulo Adilson de Azevedo Oliveira · Encarregado de Laboratório · Civil"
+ },
+ {
+  "id": "lid-simao-ferreira-do-nascimento",
+  "nome": "Simao Ferreira do Nascimento",
+  "cargo": "Supervisor de Obras",
+  "setor": "Civil",
+  "alocacao": "Supervisão de Campo",
+  "rotulo": "Simao Ferreira do Nascimento · Supervisor de Obras · Civil"
+ },
+ {
+  "id": "lid-thuanny-ravelly-benicio-de-assis",
+  "nome": "Thuanny Ravelly Benicio de Assis",
+  "cargo": "Engenheiro Mecânico",
+  "setor": "Manutenção",
+  "alocacao": "Manutenção",
+  "rotulo": "Thuanny Ravelly Benicio de Assis · Engenheiro Mecânico · Manutenção"
+ },
+ {
+  "id": "lid-tulio-cordeiro-bogea",
+  "nome": "Tulio Cordeiro Bogea",
+  "cargo": "Líder de Equipe",
+  "setor": "Administração",
+  "alocacao": "Administração",
+  "rotulo": "Tulio Cordeiro Bogea · Líder de Equipe · Administração"
+ },
+ {
+  "id": "lid-ueliton-santos-de-oliveira",
+  "nome": "Ueliton Santos de Oliveira",
+  "cargo": "Líder de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Ueliton Santos de Oliveira · Líder de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-valdene-joel-da-silva",
+  "nome": "Valdene Joel da Silva",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "Alojamento",
+  "rotulo": "Valdene Joel da Silva · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-vanderson-pereira-de-souza-benevides",
+  "nome": "Vanderson Pereira de Souza Benevides",
+  "cargo": "Encarregado de Logística",
+  "setor": "Logística",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Vanderson Pereira de Souza Benevides · Encarregado de Logística · Logística"
+ },
+ {
+  "id": "lid-vinicius-ferreira-barbosa",
+  "nome": "Vinicius Ferreira Barbosa",
+  "cargo": "Líder de Equipe",
+  "setor": "Mecânica",
+  "alocacao": "SEM APONTAMENTO",
+  "rotulo": "Vinicius Ferreira Barbosa · Líder de Equipe · Mecânica"
+ },
+ {
+  "id": "lid-wesley-victor-figueiredo-ferreira",
+  "nome": "Wesley Victor Figueiredo Ferreira",
+  "cargo": "Encarregado de Logística",
+  "setor": "Logística",
+  "alocacao": "Distribuição de Trackers",
+  "rotulo": "Wesley Victor Figueiredo Ferreira · Encarregado de Logística · Logística"
+ },
+ {
+  "id": "lid-willis-boreato-silva",
+  "nome": "Willis Boreato Silva",
+  "cargo": "Encarregado de Obras",
+  "setor": "Civil",
+  "alocacao": "Execução de Cercas",
+  "rotulo": "Willis Boreato Silva · Encarregado de Obras · Civil"
+ },
+ {
+  "id": "lid-wilton-bezerra-rodrigues",
+  "nome": "Wilton Bezerra Rodrigues",
+  "cargo": "Supervisor de Elétrica",
+  "setor": "Elétrica",
+  "alocacao": "RMT",
+  "rotulo": "Wilton Bezerra Rodrigues · Supervisor de Elétrica · Elétrica"
+ },
+ {
+  "id": "lid-wilton-nascimento-quixabeira",
+  "nome": "Wilton Nascimento Quixabeira",
+  "cargo": "Encarregado de Montagem",
+  "setor": "Mecânica",
+  "alocacao": "Montagem | Módulos",
+  "rotulo": "Wilton Nascimento Quixabeira · Encarregado de Montagem · Mecânica"
+ }
+]
