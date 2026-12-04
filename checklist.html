@@ -208,6 +208,20 @@
   .bi-pop[hidden] { display: none; } .bi-pop input[type=search] { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
   .bi-pop-acts { display: flex; gap: 6px; align-items: center; } .bi-pop-ls { max-height: 320px; overflow: auto; display: grid; }
   .bi-opt { display: flex; gap: 8px; align-items: center; padding: 6px 4px; border-radius: 6px; font-size: 13.5px; cursor: pointer; } .bi-opt:hover { background: var(--surface-2); } .bi-opt input { accent-color: var(--accent); width: 16px; height: 16px; }
+  .bi-av { border-radius: 50%; object-fit: cover; display: inline-grid; place-items: center; font-weight: 700; flex: 0 0 auto; vertical-align: middle; border: 2px solid var(--surface-2); }
+  .bi-av.cinza { filter: grayscale(1); opacity: .55; }
+  .bi-hr > span { display: flex; gap: 8px; align-items: center; }
+  .bi-podio { display: flex; justify-content: center; align-items: flex-end; gap: 14px; padding-top: 4px; }
+  .bi-pd { display: grid; justify-items: center; gap: 3px; width: 120px; text-align: center; } .bi-pd > b { font-size: 13.5px; } .bi-pd > span { font-size: 12px; color: var(--muted); }
+  .bi-pd-av { position: relative; } .bi-pd-av .bi-av { border: 3px solid var(--m); } .bi-pd.um .bi-pd-av::before { content: '👑'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 20px; }
+  .bi-pd-med { position: absolute; bottom: -4px; right: -4px; color: #161826; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 6px; }
+  .bi-pd-deg { width: 100%; border-radius: 8px 8px 0 0; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: var(--muted); margin-top: 6px; }
+  .bi-sem { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; } .bi-sem-i { display: grid; justify-items: center; gap: 3px; text-align: center; } .bi-sem-i b { font-size: 12.5px; color: var(--muted); } .bi-sem-i span { font-size: 11px; color: var(--warn); }
+  .bi-eq { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .bi-eq-c { display: flex; gap: 12px; align-items: center; text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .bi-eq-c:hover { border-color: var(--muted); } .bi-eq-c.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .bi-eq-t { display: grid; gap: 3px; min-width: 0; } .bi-eq-t > div { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); } .bi-eq-t small { font-size: 11px; color: var(--muted); }
+  @media print { .bi-pd-deg, .bi-eq-c { background: #f4f4f4 !important; } .bi-av { border-color: #ddd !important; } }
   .bi-resumo { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
   .bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .bi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; break-inside: avoid; }
@@ -1013,7 +1027,7 @@
     } catch (e) { const bx = document.getElementById('albox'); if (bx) bx.innerHTML = `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; }
   }
   // ---------- BI · gráficos (mesma lógica do Mais › BI do app, com gráficos extras da tela grande) ----------
-  S.bi = { per: '30', setor: 'campo', tecs: [], frente: '', tipo: '' }; const BIc = { key: '', ins: [], ncs: [] };
+  S.bi = { per: '30', setor: 'campo', tecs: [], frente: '', tipo: '' }; const BIc = { key: '', ins: [], ncs: [], fotos: null };
   async function renderBI() {
     const main = document.getElementById('main'), B = S.bi, agora = new Date(), DAYb = 864e5;
     const sod = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }, eod = d => { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; };
@@ -1049,10 +1063,14 @@
         if (ins.error || nc.error) throw (ins.error || nc.error);
         BIc.key = key; BIc.ins = ins.data || []; BIc.ncs = nc.data || [];
       }
+      if (!BIc.fotos) { const fp = await S.sb.from('profiles').select('id,foto,ativo'); BIc.fotos = new Map((fp.data || []).map(p => [p.id, p])); }
       const box = document.getElementById('bibox'); if (!box || S.tab !== 'bi') return;
       const FR = {}; R.frentes.forEach(f => { FR[f.id] = f; }); const PE = new Map(R.people.map(p => [p.id, p]));
       const nomeP = id => { const p = PE.get(id); return p ? (p.nome || p.email || '—') : 'Pessoa removida'; };
       const curto = nm => { const w = String(nm).trim().split(/\s+/); return w.length > 2 ? w[0] + ' ' + w[w.length - 1] : w.join(' '); };
+      const AVC = ['#5cc28a', '#9184d9', '#e3b55a', '#22d3ee', '#ff8a3d', '#e46b6b', '#7fb3ff'];
+      const av = (id, px, cls = '') => { const f = (BIc.fotos.get(id) || {}).foto, nm = nomeP(id), w = String(nm).trim().split(/\s+/), ini = ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(), c = AVC[[...String(id)].reduce((s, ch) => s + ch.charCodeAt(0), 0) % AVC.length];
+        return f ? `<img class="bi-av ${cls}" src="${esc(f)}" alt="" style="width:${px}px;height:${px}px">` : `<span class="bi-av ${cls}" style="width:${px}px;height:${px}px;font-size:${Math.round(px * .38)}px;background:color-mix(in srgb, ${c} 25%, var(--surface-2));color:${c}">${esc(ini)}</span>`; };
       const ehGer = tp => !!tp && grupoDe(tipoDe(tp)) === 'gerencia', setorOk = tp => B.setor === 'todos' || (B.setor === 'ger' ? ehGer(tp) : !ehGer(tp));
       const marDe = fid => { const f = FR[fid]; return !f ? null : f.parent_id ? FR[f.parent_id] || f : f; };
       const frOk = fid => { if (!B.frente) return true; const f = FR[fid]; return !!f && (f.id === B.frente || f.parent_id === B.frente); };
@@ -1062,7 +1080,7 @@
       const fI = BIc.ins.filter(x => setorOk(x.tipo) && frOk(x.frente_id) && tOk(x.autor_id) && (!B.tipo || x.tipo === B.tipo));
       const fN = BIc.ncs.filter(n => setorOk(tipoIns[n.inspecao_id]) && frOk(n.frente_id) && tOk(n.autor_id) && (!B.tipo || tipoIns[n.inspecao_id] === B.tipo));
       // opções dos filtros
-      const tecIds = R.people.filter(p => (B.setor === 'ger' ? ['engenheiro', 'gestor'].includes(p.papel) : p.papel === 'tecnico')).map(p => p.id);
+      const tecIds = R.people.filter(p => (BIc.fotos.get(p.id) || {}).ativo !== false && (B.setor === 'ger' ? ['engenheiro', 'gestor'].includes(p.papel) : p.papel === 'tecnico')).map(p => p.id);
       const tecOpts = [...new Set(tecIds.concat(BIc.ins.map(x => x.autor_id)))].filter(Boolean).map(id => [id, nomeP(id)]).sort((a, b) => a[1].localeCompare(b[1]));
       const mars = R.frentes.filter(f => !f.parent_id), frOpts = []; mars.forEach(m => { frOpts.push([m.id, `${m.nome} (todas)`]); R.frentes.filter(f => f.parent_id === m.id).forEach(f => frOpts.push([f.id, '  ' + f.nome])); });
       const tpOpts = (S.tipos || []).filter(t => (t.ativo !== false || t.id === B.tipo) && setorOk(t.id)).map(t => [t.id, t.nome]).sort((a, b) => a[1].localeCompare(b[1]));
@@ -1070,7 +1088,7 @@
       fill('bifr', frOpts, B.frente);
       { const btn = document.getElementById('bitecb'), pop = document.getElementById('bitecp'); let sel = new Set(tSel), q = '';
         btn.textContent = (!tSel.length ? 'Técnicos: todos' : tSel.length === 1 ? 'Técnico: ' + curto(nomeP(tSel[0])) : `Técnicos: ${tSel.length} selecionados`) + ' ▾'; btn.classList.toggle('on', !!tSel.length);
-        const lista = () => { const w = semAc(q).trim(); pop.querySelector('[data-ls]').innerHTML = tecOpts.filter(([, l]) => !w || semAc(l).includes(w)).map(([k, l]) => `<label class="bi-opt"><input type="checkbox" value="${esc(k)}"${sel.has(k) ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('') || '<p class="hint" style="margin:6px">Ninguém encontrado.</p>';
+        const lista = () => { const w = semAc(q).trim(); pop.querySelector('[data-ls]').innerHTML = tecOpts.filter(([, l]) => !w || semAc(l).includes(w)).map(([k, l]) => `<label class="bi-opt"><input type="checkbox" value="${esc(k)}"${sel.has(k) ? ' checked' : ''}>${av(k, 26)}<span>${esc(l)}</span></label>`).join('') || '<p class="hint" style="margin:6px">Ninguém encontrado.</p>';
           pop.querySelectorAll('[data-ls] input').forEach(c => c.onchange = () => { c.checked ? sel.add(c.value) : sel.delete(c.value); pop.querySelector('[data-n]').textContent = sel.size ? `${sel.size} selecionado${sel.size > 1 ? 's' : ''}` : 'Todos'; }); };
         pop.innerHTML = `<input type="search" data-q placeholder="Pesquisar…"><div class="bi-pop-acts"><button class="ghost" data-all type="button">Marcar todos</button><button class="ghost" data-none type="button">Limpar</button><span data-n class="hint" style="margin:0 0 0 auto">${sel.size ? sel.size + ' selecionado' + (sel.size > 1 ? 's' : '') : 'Todos'}</span></div><div data-ls class="bi-pop-ls"></div><div class="bi-pop-acts"><span style="flex:1"></span><button class="ghost" data-x type="button">Cancelar</button><button class="primary" data-ok type="button">Aplicar</button></div>`;
         lista();
@@ -1090,13 +1108,13 @@
       const rosca = (segs, unid) => { const tot = segs.reduce((s, x) => s + x.v, 0); let acc = 0; const parts = segs.filter(x => x.v).map(x => { const a0 = acc / tot * 100; acc += x.v; return `${x.c} ${a0}% ${acc / tot * 100}%`; });
         return `<div class="bi-rosca"><div class="bi-pie" style="background:${tot ? `conic-gradient(${parts.join(',')})` : 'var(--surface-2)'}"><div><b>${tot.toLocaleString('pt-BR')}</b><span>${unid}</span></div></div>
           <div class="bi-leg">${segs.map(x => `<div><i style="background:${x.c}"></i>${x.l}<b>${x.v.toLocaleString('pt-BR')}</b><span>${pct(x.v, tot)}%</span></div>`).join('')}</div></div>`; };
-      const barrasH = (L, cor, vazio) => { const mx = Math.max(1, ...L.map(x => x.v)); return L.length ? `<div class="bi-hb">${L.map(x => `<div class="bi-hr" title="${esc(x.t || '')}"><span>${esc(x.l)}</span><div><i style="width:${Math.max(x.v ? 2 : 0, 100 * x.v / mx)}%;background:${cor}"></i></div><b>${x.v}</b></div>`).join('')}</div>` : `<p class="hint">${vazio}</p>`; };
+      const barrasH = (L, cor, vazio) => { const mx = Math.max(1, ...L.map(x => x.v)); return L.length ? `<div class="bi-hb">${L.map(x => `<div class="bi-hr" title="${esc(x.t || '')}"><span>${x.id ? av(x.id, 24) : ''}${esc(x.l)}</span><div><i style="width:${Math.max(x.v ? 2 : 0, 100 * x.v / mx)}%;background:${cor}"></i></div><b>${x.v}</b></div>`).join('')}</div>` : `<p class="hint">${vazio}</p>`; };
       const autI = [...new Set((tSel.length ? tSel : tecIds).concat(fI.map(x => x.autor_id)))].filter(Boolean);
-      const porT = autI.map(id => ({ l: curto(nomeP(id)), t: nomeP(id), v: fI.filter(x => x.autor_id === id).length })).sort((a, b) => b.v - a.v || a.l.localeCompare(b.l));
+      const porT = autI.map(id => ({ id, l: curto(nomeP(id)), t: nomeP(id), v: fI.filter(x => x.autor_id === id).length })).sort((a, b) => b.v - a.v || a.l.localeCompare(b.l));
       const autN = [...new Set(fN.map(n => n.autor_id))].filter(Boolean);
-      const ncT = autN.map(id => { const m = fN.filter(n => n.autor_id === id), f = m.filter(fin).length, g = m.filter(agu).length; return { l: curto(nomeP(id)), t: nomeP(id), f, g, p: m.length - f - g }; }).sort((a, b) => b.p - a.p || b.g - a.g || b.f - a.f);
+      const ncT = autN.map(id => { const m = fN.filter(n => n.autor_id === id), f = m.filter(fin).length, g = m.filter(agu).length; return { id, l: curto(nomeP(id)), t: nomeP(id), f, g, p: m.length - f - g }; }).sort((a, b) => b.p - a.p || b.g - a.g || b.f - a.f);
       const mxN = Math.max(1, ...ncT.map(x => x.f + x.g + x.p));
-      const ncTH = ncT.length ? `<div class="bi-hb">${ncT.map(x => `<div class="bi-hr" title="${esc(x.t)}: ${x.f} finalizada(s), ${x.g} aguardando validação, ${x.p} pendente(s)"><span>${esc(x.l)}</span><div>${[[x.f, FIN], [x.g, AGU], [x.p, PEN]].map(([v, c]) => v ? `<i style="width:${100 * v / mxN}%;background:${c}"></i>` : '').join('')}</div><b>${x.f + x.g + x.p}</b></div>`).join('')}</div>` : '<p class="hint">Nenhuma NC no período.</p>';
+      const ncTH = ncT.length ? `<div class="bi-hb">${ncT.map(x => `<div class="bi-hr" title="${esc(x.t)}: ${x.f} finalizada(s), ${x.g} aguardando validação, ${x.p} pendente(s)"><span>${av(x.id, 24)}${esc(x.l)}</span><div>${[[x.f, FIN], [x.g, AGU], [x.p, PEN]].map(([v, c]) => v ? `<i style="width:${100 * v / mxN}%;background:${c}"></i>` : '').join('')}</div><b>${x.f + x.g + x.p}</b></div>`).join('')}</div>` : '<p class="hint">Nenhuma NC no período.</p>';
       // evolução: semanas (ou meses quando o período é longo)
       const dias = Math.round((ate - de) / DAYb) + 1, porMes = dias > 120;
       const ini0 = porMes ? new Date(de.getFullYear(), de.getMonth(), 1) : (() => { const x = sod(de); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; })();
@@ -1118,12 +1136,21 @@
       const limpaP = q => String(q || '').replace(/^.*? · /, '').replace(/\s*\((N-|NR)[^)]*\)\s*/g, ' ').trim();
       const pq = {}; fN.forEach(n => { const k = limpaP(n.pergunta); if (k) pq[k] = (pq[k] || 0) + 1; });
       const pqL = Object.entries(pq).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([l, v]) => ({ l, t: l, v }));
+      const top = porT.filter(x => x.v > 0).slice(0, 3), ordP = [1, 0, 2].filter(k => top[k]), ALT = [96, 70, 50], MED = ['#e3b55a', '#b9bcc8', '#d9895b'];
+      const podio = top.length ? `<div class="bi-podio">${ordP.map(k => `<div class="bi-pd${k === 0 ? ' um' : ''}"><div class="bi-pd-av" style="--m:${MED[k]}">${av(top[k].id, k === 0 ? 84 : 64)}<span class="bi-pd-med" style="background:${MED[k]}">${k + 1}º</span></div><b>${esc(top[k].l)}</b><span>${top[k].v} inspeç${top[k].v === 1 ? 'ão' : 'ões'}</span><div class="bi-pd-deg" style="height:${ALT[k]}px;background:color-mix(in srgb, ${MED[k]} 22%, var(--surface-2));border-top:3px solid ${MED[k]}">${k + 1}º</div></div>`).join('')}</div>` : '<p class="hint">Nenhuma inspeção no período.</p>';
+      const semI = tecIds.filter(id => tOk(id) && !fI.some(x => x.autor_id === id));
+      const ultI = {}; BIc.ins.forEach(x => { if (!ultI[x.autor_id] || x.criado_em > ultI[x.autor_id]) ultI[x.autor_id] = x.criado_em; });
+      const semH = semI.length ? `<div class="bi-sem">${semI.map(id => `<div class="bi-sem-i" title="${esc(nomeP(id))}">${av(id, 46, 'cinza')}<b>${esc(curto(nomeP(id)))}</b><span>${ultI[id] ? 'última: ' + fDc(new Date(ultI[id])) : 'nenhuma no período'}</span></div>`).join('')}</div>` : '<p class="hint" style="color:var(--ok)">✓ Todos os técnicos inspecionaram no período.</p>';
+      const eqL = [...new Set(tecIds.filter(tOk).concat(fI.map(x => x.autor_id)))].filter(Boolean).map(id => { const ii = fI.filter(x => x.autor_id === id), nn = fN.filter(n => n.autor_id === id); return { id, n: ii.length, ok: pct(ii.filter(x => !temNC(x)).length, ii.length), pen: nn.filter(n => !fin(n) && !agu(n)).length, u: ultI[id] }; }).sort((a, b) => b.n - a.n || nomeP(a.id).localeCompare(nomeP(b.id)));
+      const equipe = `<div class="bi-eq">${eqL.map(x => `<button class="bi-eq-c${tSel.length === 1 && tSel[0] === x.id ? ' on' : ''}" data-eq="${esc(x.id)}" title="Clique para ver só ${esc(nomeP(x.id))}">${av(x.id, 52, x.n ? '' : 'cinza')}<div class="bi-eq-t"><b>${esc(curto(nomeP(x.id)))}</b><div><span><b>${x.n}</b> inspeç${x.n === 1 ? 'ão' : 'ões'}</span><span><b style="color:var(--ok)">${x.n ? x.ok + '%' : '—'}</b> sem NC</span><span><b style="color:${x.pen ? 'var(--warn)' : 'inherit'}">${x.pen}</b> NC pend.</span></div><small>${x.u ? 'Última inspeção: ' + fDT(x.u) : 'Sem inspeção no período'}</small></div></button>`).join('')}</div>`;
       const legNC = `<div class="bi-leg bi-leg-h"><div><i style="background:${FIN}"></i>Finalizada</div><div><i style="background:${AGU}"></i>Aguardando validação</div><div><i style="background:${PEN}"></i>Pendente</div></div>`;
       const filtros = [tSel.length ? (tSel.length <= 3 ? 'Técnicos: ' + tSel.map(id => curto(nomeP(id))).join(', ') : `${tSel.length} técnicos`) : '', B.frente && FR[B.frente] ? 'Frente: ' + FR[B.frente].nome : '', B.tipo ? 'Tipo: ' + tipoDe(B.tipo).nome : ''].filter(Boolean).join(' · ');
       box.innerHTML = `<p class="bi-resumo">${esc(R.obra.nome || 'UFV Paraíso')} · ${fDc(de)} a ${fDc(ate)} · ${(SETS.find(s => s[0] === B.setor) || SETS[0])[1]}${filtros ? ' · ' + esc(filtros) : ''}</p>
         <div class="kpis"><div class="kpi"><b>${fI.length.toLocaleString('pt-BR')}</b><span>inspeções</span></div><div class="kpi"><b style="color:var(--ok)">${pct(nOk, fI.length)}%</b><span>inspeções sem NC</span></div>
           <div class="kpi"><b style="color:${nPen ? 'var(--warn)' : 'inherit'}">${nPen}</b><span>NCs pendentes</span></div><div class="kpi"><b>${pct(nFin, fN.length)}%</b><span>NCs finalizadas (${nFin} de ${fN.length})</span></div></div>
         <div class="bi-grid">
+          <div class="bi-card"><h3>🏆 Pódio do período <span class="xs ok">novo</span></h3>${podio}</div>
+          <div class="bi-card"><h3>Sem inspeção no período <span class="xs ok">novo</span></h3>${semH}</div>
           <div class="bi-card"><h3>Inspeções</h3>${rosca([{ v: nOk, c: OK, l: 'Conforme' }, { v: nNc, c: NCc, l: 'Não conforme' }], 'inspeções')}</div>
           <div class="bi-card"><h3>Não conformidades</h3>${rosca([{ v: nFin, c: FIN, l: 'Finalizada' }, { v: nAgu, c: AGU, l: 'Aguardando validação' }, { v: nPen, c: PEN, l: 'Pendente' }], 'NCs')}</div>
           <div class="bi-card bi-wide"><h3>Evolução ${porMes ? 'mensal' : 'semanal'} <span class="xs ok">novo</span></h3>${evol}</div>
@@ -1131,7 +1158,9 @@
           <div class="bi-card"><h3>NCs por ${B.setor === 'ger' ? 'pessoa' : 'técnico'}</h3>${ncTH}${ncT.length ? legNC : ''}</div>
           <div class="bi-card"><h3>NCs por frente <span class="xs ok">novo</span></h3>${frH}${frL.length ? legNC : ''}</div>
           <div class="bi-card"><h3>Perguntas com mais NC <span class="xs ok">novo</span></h3>${barrasH(pqL, PEN, 'Nenhuma NC no período.')}</div>
+          <div class="bi-card bi-wide"><h3>Equipe <span class="xs ok">novo</span><span class="hint noprint" style="margin:0 0 0 auto;font-weight:400">clique num cartão para ver só a pessoa</span></h3>${equipe}</div>
         </div><p class="hint bi-rod">Gerado em ${fDT(agora)} · Vistto Inspeções</p>`;
+      box.querySelectorAll('[data-eq]').forEach(c => c.onclick = () => { const id = c.dataset.eq; setB({ tecs: tSel.length === 1 && tSel[0] === id ? [] : [id] }); window.scrollTo(0, 0); });
       document.getElementById('bicsv').onclick = () => {
         const lin = [['Data', 'Tipo', 'Técnico', 'Frente', 'MAR', 'Conformidade', 'Tem NC', 'NCs', 'NCs pendentes']];
         const ncsDe = {}; fN.forEach(n => { (ncsDe[n.inspecao_id] = ncsDe[n.inspecao_id] || []).push(n); });
