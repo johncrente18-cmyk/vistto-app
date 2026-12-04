@@ -196,6 +196,33 @@
   .hero .vname { font-size: 34px; }
   .hero .sub { color: var(--muted); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
   .hero .hi { font-size: 15px; margin-top: 4px; }
+  .bi-filtros { display: grid; gap: 8px; margin: 0 0 14px; }
+  .bi-chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .bi-chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: var(--muted); }
+  .bi-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); color: var(--text); font-weight: 600; }
+  .bi-chips select, .bi-dt input { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 13px; max-width: 220px; }
+  .bi-dt { font-size: 12px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+  .bi-resumo { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .bi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; break-inside: avoid; }
+  .bi-card h3 { margin: 0 0 12px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .bi-wide { grid-column: 1 / -1; }
+  .bi-rosca { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .bi-pie { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; }
+  .bi-pie > div { width: 96px; height: 96px; border-radius: 50%; background: var(--surface); display: grid; place-content: center; text-align: center; }
+  .bi-pie b { font-size: 24px; line-height: 1; } .bi-pie span { font-size: 11px; color: var(--muted); }
+  .bi-leg { display: grid; gap: 6px; font-size: 13px; } .bi-leg > div { display: flex; gap: 8px; align-items: center; }
+  .bi-leg i { width: 11px; height: 11px; border-radius: 3px; flex: 0 0 auto; } .bi-leg b { margin-left: auto; padding-left: 10px; } .bi-leg span { color: var(--muted); width: 38px; text-align: right; }
+  .bi-leg-h { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; } .bi-leg-h b { margin: 0; }
+  .bi-svg { width: 100%; height: auto; display: block; }
+  .bi-hb { display: grid; gap: 7px; } .bi-hr { display: grid; grid-template-columns: minmax(90px, 38%) minmax(0, 1fr) 34px; gap: 8px; align-items: center; font-size: 12.5px; }
+  .bi-hr > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bi-hr > div { display: flex; height: 12px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .bi-hr i { display: block; height: 100%; } .bi-hr b { text-align: right; }
+  .bi-rod { text-align: right; margin-top: 12px; }
+  @media (max-width: 900px) { .bi-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media print { header, .side, .noprint, #toast { display: none !important; } .shell { display: block; } html, body { background: #fff !important; color: #111 !important; }
+    #main, .wrap { max-width: none !important; padding: 0 !important; } .bi-card, .kpi { background: #fff !important; border-color: #ccc !important; } .bi-pie > div { background: #fff !important; } .bi-hr > div { background: #eee !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .bi-grid { gap: 8px; } }
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
   .xt-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 4px 0 12px; }
   .xt-bar input[type=search] { flex: 1 1 220px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: inherit; }
@@ -353,7 +380,7 @@
   const MOD_NOMES = { base: 'Itens de todas as inspeções', escavacao: 'Escavação', eletrica: 'Eletricidade', icamento: 'Içamento', carga: 'Movimentação de carga' };
   const TIPOS_PADRAO = [{ id: 'caminhada', nome: 'Caminhada de segurança', descricao: 'Ferramentas, EPI, documentação e os riscos da atividade do dia', usa_atividade: true, ordem: 1, ativo: true },
     { id: 'vivencia', nome: 'Área de vivência (Meta 01)', descricao: 'Documentação e estrutura da área de vivência', usa_atividade: false, ordem: 2, ativo: true }];
-  const RESERVADOS = ['tipos', 'atividades', 'pessoas', 'historico', 'arquivo', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos'];
+  const RESERVADOS = ['tipos', 'atividades', 'pessoas', 'historico', 'arquivo', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos', 'bi'];
   const GRUPOS = [['veiculos', 'Inspeções de Veículos-Máquinas-Equipamentos'], ['gerencia', 'Inspeção Gerência'], ['campo', 'Inspeções de Campo TSTs'], ['auditoria', 'Auditorias · Listas de Verificação']];
   const grupoDe = t => t.grupo || (t.id === 'caminhada' || t.id === 'vivencia' ? 'gerencia' : 'campo');
   const tipoDe = id => (S.tipos || []).find(t => t.id === id) || TIPOS_PADRAO.find(t => t.id === id) || { id, nome: id, usa_atividade: false };
@@ -489,7 +516,7 @@
   function render() {
     const tps = [...S.tipos].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
     const navT = t => [t.id, t.nome + (t.ativo === false ? ' (desativado)' : ''), t.id === 'caminhada' ? 'walk' : t.id === 'vivencia' ? 'tent' : 'clip'];
-    const nav = [['', [['inicio', 'Início', 'home']]], ['Relatórios', [['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['sincronizacao', 'Sincronização da equipe', 'wifi'], ['alojamentos', 'Alojamentos', 'home'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
+    const nav = [['', [['inicio', 'Início', 'home']]], ['Relatórios', [['bi', 'BI · Gráficos', 'chart'], ['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['sincronizacao', 'Sincronização da equipe', 'wifi'], ['alojamentos', 'Alojamentos', 'home'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
     const grupos = GRUPOS.slice().reverse().map(([g, l]) => ({ g, nome: l.replace('Inspeções de ', '').replace('Inspeção ', ''), its: tps.filter(t => grupoDe(t) === g).map(navT) })).filter(x => x.its.length);
     if (!S.navAberto) { try { S.navAberto = JSON.parse(localStorage.getItem('vistto_painel_menu')) || {}; } catch (e) { S.navAberto = {}; } }
     grupos.forEach(x => { if (x.its.some(([k]) => k === S.tab)) S.navAberto[x.g] = true; });
@@ -516,9 +543,9 @@
     $app.querySelectorAll('[data-busca]').forEach(inp => inp.oninput = () => { const q = semAc(inp.value).trim(); inp.parentElement.querySelectorAll('.nav').forEach(b => { b.style.display = !q || q.split(/\s+/).every(w => semAc(b.textContent).includes(w)) ? '' : 'none'; }); });
     const mb = document.getElementById('menuBtn'); if (mb) mb.onclick = () => document.body.classList.toggle('menu-aberto');
     setStatus(); arqPill();
-    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos'].includes(S.tab));
+    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos', 'bi'].includes(S.tab));
     if (S.fe && S.fe.id !== S.tab) S.fe = null;
-    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sincronizacao') renderSincronizacao(); else if (S.tab === 'alojamentos') renderAlojamentos(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
+    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sincronizacao') renderSincronizacao(); else if (S.tab === 'alojamentos') renderAlojamentos(); else if (S.tab === 'bi') renderBI(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
   }
 
 
@@ -978,6 +1005,121 @@
         const csv = '\ufeff' + lin.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
         const el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); el.download = `alojamentos-${new Date().toISOString().slice(0, 10)}.csv`; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 4000); };
     } catch (e) { const bx = document.getElementById('albox'); if (bx) bx.innerHTML = `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; }
+  }
+  // ---------- BI · gráficos (mesma lógica do Mais › BI do app, com gráficos extras da tela grande) ----------
+  S.bi = { per: '30', setor: 'campo', tec: '', frente: '', tipo: '' }; const BIc = { key: '', ins: [], ncs: [] };
+  async function renderBI() {
+    const main = document.getElementById('main'), B = S.bi, agora = new Date(), DAYb = 864e5;
+    const sod = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; }, eod = d => { const x = new Date(d); x.setHours(23, 59, 59, 999); return x; };
+    const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, fDc = d => d.toLocaleDateString('pt-BR');
+    let de, ate = eod(agora);
+    if (B.per === 'custom') { de = B.de ? sod(B.de + 'T00:00') : sod(+agora - 29 * DAYb); ate = B.ate ? eod(B.ate + 'T00:00') : eod(agora); if (ate < de) ate = eod(de); }
+    else if (B.per === 'mes') de = new Date(agora.getFullYear(), agora.getMonth(), 1);
+    else if (B.per === 'ano') de = new Date(agora.getFullYear(), 0, 1);
+    else if (B.per === 'tudo') de = new Date(2024, 0, 1);
+    else de = sod(+agora - (+B.per - 1) * DAYb);
+    const PERS = [['7', '7 dias'], ['30', '30 dias'], ['mes', 'Mês'], ['ano', 'Ano'], ['tudo', 'Tudo']], SETS = [['campo', 'Campo e Máquinas'], ['ger', 'Gerência'], ['todos', 'Todos']];
+    main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 4px">📊 BI · Gráficos</h1><p class="hint noprint" style="margin:0 0 12px">Os mesmos números do Mais › BI do app, com gráficos extras para a tela grande. Use os filtros e exporte em PDF para reunião.</p>
+      <div class="bi-filtros noprint">
+        <div class="bi-chips">${PERS.map(([k, l]) => `<button class="bi-chip" data-per="${k}" aria-pressed="${B.per === k}">${l}</button>`).join('')}
+          <label class="bi-dt">de <input type="date" id="bide" value="${isoD(de)}"></label><label class="bi-dt">até <input type="date" id="biate" value="${isoD(ate)}"></label></div>
+        <div class="bi-chips">${SETS.map(([k, l]) => `<button class="bi-chip" data-set="${k}" aria-pressed="${B.setor === k}">${l}</button>`).join('')}
+          <select id="bitec"><option value="">Técnicos: todos</option></select><select id="bifr"><option value="">Frente: todas</option></select><select id="bitp"><option value="">Tipo: todos</option></select>
+          <button class="ghost" id="bilimpa">Limpar</button><span style="flex:1"></span><button class="ghost" id="bicsv">⬇ Excel</button><button class="primary" id="bipdf">⬇ PDF</button></div>
+      </div><div id="bibox"><p class="hint">Carregando…</p></div>`;
+    const setB = p => { Object.assign(S.bi, p); renderBI(); };
+    main.querySelectorAll('[data-per]').forEach(b => b.onclick = () => setB({ per: b.dataset.per }));
+    main.querySelectorAll('[data-set]').forEach(b => b.onclick = () => setB({ setor: b.dataset.set, tipo: '' }));
+    document.getElementById('bide').onchange = e => e.target.value && setB({ per: 'custom', de: e.target.value, ate: isoD(ate) });
+    document.getElementById('biate').onchange = e => e.target.value && setB({ per: 'custom', ate: e.target.value, de: isoD(de) });
+    document.getElementById('bilimpa').onclick = () => { S.bi = { per: '30', setor: B.setor }; renderBI(); };
+    document.getElementById('bipdf').onclick = () => window.print();
+    try {
+      const R = await refHist(), key = +de + '|' + +ate;
+      if (BIc.key !== key) {
+        const a = de.toISOString(), b = ate.toISOString();
+        const [ins, nc] = await Promise.all([tudo(() => S.sb.from('inspecoes').select('id,tipo,autor_id,frente_id,conformidade,respostas,criado_em').gte('criado_em', a).lte('criado_em', b).order('criado_em').order('id')),
+          tudo(() => S.sb.from('ncs').select('id,inspecao_id,frente_id,autor_id,status,pergunta,criado_em').gte('criado_em', a).lte('criado_em', b).order('criado_em').order('id'))]);
+        if (ins.error || nc.error) throw (ins.error || nc.error);
+        BIc.key = key; BIc.ins = ins.data || []; BIc.ncs = nc.data || [];
+      }
+      const box = document.getElementById('bibox'); if (!box || S.tab !== 'bi') return;
+      const FR = {}; R.frentes.forEach(f => { FR[f.id] = f; }); const PE = new Map(R.people.map(p => [p.id, p]));
+      const nomeP = id => { const p = PE.get(id); return p ? (p.nome || p.email || '—') : 'Pessoa removida'; };
+      const curto = nm => { const w = String(nm).trim().split(/\s+/); return w.length > 2 ? w[0] + ' ' + w[w.length - 1] : w.join(' '); };
+      const ehGer = tp => !!tp && grupoDe(tipoDe(tp)) === 'gerencia', setorOk = tp => B.setor === 'todos' || (B.setor === 'ger' ? ehGer(tp) : !ehGer(tp));
+      const marDe = fid => { const f = FR[fid]; return !f ? null : f.parent_id ? FR[f.parent_id] || f : f; };
+      const frOk = fid => { if (!B.frente) return true; const f = FR[fid]; return !!f && (f.id === B.frente || f.parent_id === B.frente); };
+      const tipoIns = {}; BIc.ins.forEach(x => { tipoIns[x.id] = x.tipo; });
+      const temNC = x => Object.values(x.respostas || {}).some(v => v === 'NC' || (v && v.nc)) || (x.conformidade != null && x.conformidade < 100);
+      const tOk = id => !B.tec || id === B.tec;
+      const fI = BIc.ins.filter(x => setorOk(x.tipo) && frOk(x.frente_id) && tOk(x.autor_id) && (!B.tipo || x.tipo === B.tipo));
+      const fN = BIc.ncs.filter(n => setorOk(tipoIns[n.inspecao_id]) && frOk(n.frente_id) && tOk(n.autor_id) && (!B.tipo || tipoIns[n.inspecao_id] === B.tipo));
+      // opções dos filtros
+      const tecIds = R.people.filter(p => (B.setor === 'ger' ? ['engenheiro', 'gestor'].includes(p.papel) : p.papel === 'tecnico')).map(p => p.id);
+      const tecOpts = [...new Set(tecIds.concat(BIc.ins.map(x => x.autor_id)))].filter(Boolean).map(id => [id, nomeP(id)]).sort((a, b) => a[1].localeCompare(b[1]));
+      const mars = R.frentes.filter(f => !f.parent_id), frOpts = []; mars.forEach(m => { frOpts.push([m.id, `${m.nome} (todas)`]); R.frentes.filter(f => f.parent_id === m.id).forEach(f => frOpts.push([f.id, '  ' + f.nome])); });
+      const tpOpts = (S.tipos || []).filter(t => (t.ativo !== false || t.id === B.tipo) && setorOk(t.id)).map(t => [t.id, t.nome]).sort((a, b) => a[1].localeCompare(b[1]));
+      const fill = (id, ops, v) => { const s = document.getElementById(id); s.innerHTML = s.options[0].outerHTML + ops.map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join(''); };
+      fill('bitec', tecOpts, B.tec); fill('bifr', frOpts, B.frente); fill('bitp', tpOpts, B.tipo);
+      document.getElementById('bitec').onchange = e => setB({ tec: e.target.value }); document.getElementById('bifr').onchange = e => setB({ frente: e.target.value }); document.getElementById('bitp').onchange = e => setB({ tipo: e.target.value });
+      // números
+      const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+      const nNc = fI.filter(temNC).length, nOk = fI.length - nNc;
+      const fin = n => n.status === 'encerrada', agu = n => n.status === 'corrigida', nFin = fN.filter(fin).length, nAgu = fN.filter(agu).length, nPen = fN.length - nFin - nAgu;
+      const OK = '#19d3b0', NCc = '#ffad3b', FIN = '#22d3ee', AGU = '#b9bcc8', PEN = '#ff8a3d';
+      const rosca = (segs, unid) => { const tot = segs.reduce((s, x) => s + x.v, 0); let acc = 0; const parts = segs.filter(x => x.v).map(x => { const a0 = acc / tot * 100; acc += x.v; return `${x.c} ${a0}% ${acc / tot * 100}%`; });
+        return `<div class="bi-rosca"><div class="bi-pie" style="background:${tot ? `conic-gradient(${parts.join(',')})` : 'var(--surface-2)'}"><div><b>${tot.toLocaleString('pt-BR')}</b><span>${unid}</span></div></div>
+          <div class="bi-leg">${segs.map(x => `<div><i style="background:${x.c}"></i>${x.l}<b>${x.v.toLocaleString('pt-BR')}</b><span>${pct(x.v, tot)}%</span></div>`).join('')}</div></div>`; };
+      const barrasH = (L, cor, vazio) => { const mx = Math.max(1, ...L.map(x => x.v)); return L.length ? `<div class="bi-hb">${L.map(x => `<div class="bi-hr" title="${esc(x.t || '')}"><span>${esc(x.l)}</span><div><i style="width:${Math.max(x.v ? 2 : 0, 100 * x.v / mx)}%;background:${cor}"></i></div><b>${x.v}</b></div>`).join('')}</div>` : `<p class="hint">${vazio}</p>`; };
+      const autI = [...new Set((B.tec ? [B.tec] : tecIds).concat(fI.map(x => x.autor_id)))].filter(Boolean);
+      const porT = autI.map(id => ({ l: curto(nomeP(id)), t: nomeP(id), v: fI.filter(x => x.autor_id === id).length })).sort((a, b) => b.v - a.v || a.l.localeCompare(b.l));
+      const autN = [...new Set(fN.map(n => n.autor_id))].filter(Boolean);
+      const ncT = autN.map(id => { const m = fN.filter(n => n.autor_id === id), f = m.filter(fin).length, g = m.filter(agu).length; return { l: curto(nomeP(id)), t: nomeP(id), f, g, p: m.length - f - g }; }).sort((a, b) => b.p - a.p || b.g - a.g || b.f - a.f);
+      const mxN = Math.max(1, ...ncT.map(x => x.f + x.g + x.p));
+      const ncTH = ncT.length ? `<div class="bi-hb">${ncT.map(x => `<div class="bi-hr" title="${esc(x.t)}: ${x.f} finalizada(s), ${x.g} aguardando validação, ${x.p} pendente(s)"><span>${esc(x.l)}</span><div>${[[x.f, FIN], [x.g, AGU], [x.p, PEN]].map(([v, c]) => v ? `<i style="width:${100 * v / mxN}%;background:${c}"></i>` : '').join('')}</div><b>${x.f + x.g + x.p}</b></div>`).join('')}</div>` : '<p class="hint">Nenhuma NC no período.</p>';
+      // evolução: semanas (ou meses quando o período é longo)
+      const dias = Math.round((ate - de) / DAYb) + 1, porMes = dias > 120;
+      const ini0 = porMes ? new Date(de.getFullYear(), de.getMonth(), 1) : (() => { const x = sod(de); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; })();
+      const buckets = []; for (let d = new Date(ini0); d <= ate; d = porMes ? new Date(d.getFullYear(), d.getMonth() + 1, 1) : new Date(+d + 7 * DAYb)) buckets.push(new Date(d));
+      const idxB = v => { const t = new Date(v); let k = buckets.length - 1; while (k > 0 && buckets[k] > t) k--; return k; };
+      const sI = buckets.map(() => 0), sN = buckets.map(() => 0); fI.forEach(x => sI[idxB(x.criado_em)]++); fN.forEach(n => sN[idxB(n.criado_em)]++);
+      const rotB = d => porMes ? d.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('. de ', '/').replace('.', '') : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      const W = 1000, Hh = 260, pl = 40, pb = 28, pt = 14, mxE = Math.max(1, ...sI, ...sN), nb = buckets.length;
+      const X = k => pl + (nb === 1 ? (W - pl - 10) / 2 : k * (W - pl - 10) / (nb - 1)), Y = v => pt + (Hh - pt - pb) * (1 - v / mxE);
+      const linha = (S2, c) => `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${S2.map((v, k) => `${X(k).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}"/>${S2.map((v, k) => `<circle cx="${X(k).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.2" fill="${c}"><title>${rotB(buckets[k])}: ${v}</title></circle>`).join('')}`;
+      const passo = Math.ceil(nb / 10), grade = [0, .5, 1].map(f => Math.round(mxE * f));
+      const evol = `<svg viewBox="0 0 ${W} ${Hh}" class="bi-svg" role="img" aria-label="Evolução de inspeções e NCs">${grade.map(g => `<line x1="${pl}" x2="${W - 6}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--line)"/><text x="${pl - 6}" y="${Y(g) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${g}</text>`).join('')}
+        ${buckets.map((d, k) => k % passo ? '' : `<text x="${X(k)}" y="${Hh - 8}" text-anchor="middle" font-size="12" fill="var(--muted)">${rotB(d)}</text>`).join('')}${linha(sI, OK)}${linha(sN, PEN)}</svg>
+        <div class="bi-leg bi-leg-h"><div><i style="background:${OK}"></i>Inspeções</div><div><i style="background:${PEN}"></i>NCs abertas no período</div><div class="hint" style="margin:0">por ${porMes ? 'mês' : 'semana (seg a dom)'}</div></div>`;
+      // NCs por frente (MAR) e perguntas com mais NC
+      const porF = {}; fN.forEach(n => { const m = marDe(n.frente_id), k = m ? m.id : '—'; (porF[k] = porF[k] || { l: m ? m.nome : 'Sem frente', f: 0, g: 0, p: 0 }); porF[k][fin(n) ? 'f' : agu(n) ? 'g' : 'p']++; });
+      const frL = Object.values(porF).map(x => ({ ...x, v: x.f + x.g + x.p })).sort((a, b) => b.v - a.v).slice(0, 12), mxF = Math.max(1, ...frL.map(x => x.v));
+      const frH = frL.length ? `<div class="bi-hb">${frL.map(x => `<div class="bi-hr" title="${esc(x.l)}: ${x.f} finalizada(s), ${x.g} aguardando, ${x.p} pendente(s)"><span>${esc(x.l)}</span><div>${[[x.f, FIN], [x.g, AGU], [x.p, PEN]].map(([v, c]) => v ? `<i style="width:${100 * v / mxF}%;background:${c}"></i>` : '').join('')}</div><b>${x.v}</b></div>`).join('')}</div>` : '<p class="hint">Nenhuma NC no período.</p>';
+      const limpaP = q => String(q || '').replace(/^.*? · /, '').replace(/\s*\((N-|NR)[^)]*\)\s*/g, ' ').trim();
+      const pq = {}; fN.forEach(n => { const k = limpaP(n.pergunta); if (k) pq[k] = (pq[k] || 0) + 1; });
+      const pqL = Object.entries(pq).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([l, v]) => ({ l, t: l, v }));
+      const legNC = `<div class="bi-leg bi-leg-h"><div><i style="background:${FIN}"></i>Finalizada</div><div><i style="background:${AGU}"></i>Aguardando validação</div><div><i style="background:${PEN}"></i>Pendente</div></div>`;
+      const filtros = [B.tec ? 'Técnico: ' + nomeP(B.tec) : '', B.frente && FR[B.frente] ? 'Frente: ' + FR[B.frente].nome : '', B.tipo ? 'Tipo: ' + tipoDe(B.tipo).nome : ''].filter(Boolean).join(' · ');
+      box.innerHTML = `<p class="bi-resumo">${esc(R.obra.nome || 'UFV Paraíso')} · ${fDc(de)} a ${fDc(ate)} · ${(SETS.find(s => s[0] === B.setor) || SETS[0])[1]}${filtros ? ' · ' + esc(filtros) : ''}</p>
+        <div class="kpis"><div class="kpi"><b>${fI.length.toLocaleString('pt-BR')}</b><span>inspeções</span></div><div class="kpi"><b style="color:var(--ok)">${pct(nOk, fI.length)}%</b><span>inspeções sem NC</span></div>
+          <div class="kpi"><b style="color:${nPen ? 'var(--warn)' : 'inherit'}">${nPen}</b><span>NCs pendentes</span></div><div class="kpi"><b>${pct(nFin, fN.length)}%</b><span>NCs finalizadas (${nFin} de ${fN.length})</span></div></div>
+        <div class="bi-grid">
+          <div class="bi-card"><h3>Inspeções</h3>${rosca([{ v: nOk, c: OK, l: 'Conforme' }, { v: nNc, c: NCc, l: 'Não conforme' }], 'inspeções')}</div>
+          <div class="bi-card"><h3>Não conformidades</h3>${rosca([{ v: nFin, c: FIN, l: 'Finalizada' }, { v: nAgu, c: AGU, l: 'Aguardando validação' }, { v: nPen, c: PEN, l: 'Pendente' }], 'NCs')}</div>
+          <div class="bi-card bi-wide"><h3>Evolução ${porMes ? 'mensal' : 'semanal'} <span class="xs ok">novo</span></h3>${evol}</div>
+          <div class="bi-card"><h3>Inspeções por ${B.setor === 'ger' ? 'pessoa' : 'técnico'}</h3>${barrasH(porT, OK, 'Nenhuma inspeção no período.')}</div>
+          <div class="bi-card"><h3>NCs por ${B.setor === 'ger' ? 'pessoa' : 'técnico'}</h3>${ncTH}${ncT.length ? legNC : ''}</div>
+          <div class="bi-card"><h3>NCs por frente <span class="xs ok">novo</span></h3>${frH}${frL.length ? legNC : ''}</div>
+          <div class="bi-card"><h3>Perguntas com mais NC <span class="xs ok">novo</span></h3>${barrasH(pqL, PEN, 'Nenhuma NC no período.')}</div>
+        </div><p class="hint bi-rod">Gerado em ${fDT(agora)} · Vistto Inspeções</p>`;
+      document.getElementById('bicsv').onclick = () => {
+        const lin = [['Data', 'Tipo', 'Técnico', 'Frente', 'MAR', 'Conformidade', 'Tem NC', 'NCs', 'NCs pendentes']];
+        const ncsDe = {}; fN.forEach(n => { (ncsDe[n.inspecao_id] = ncsDe[n.inspecao_id] || []).push(n); });
+        fI.forEach(x => { const m = marDe(x.frente_id), L2 = ncsDe[x.id] || []; lin.push([new Date(x.criado_em).toLocaleString('pt-BR'), tipoDe(x.tipo).nome, nomeP(x.autor_id), FR[x.frente_id] ? FR[x.frente_id].nome : '', m ? m.nome : '', x.conformidade != null ? x.conformidade + '%' : '', temNC(x) ? 'sim' : 'não', L2.length, L2.filter(n => !fin(n) && !agu(n)).length]); });
+        const csv = '﻿' + lin.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+        const el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); el.download = `bi-vistto-${isoD(de)}-a-${isoD(ate)}.csv`; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 4000); };
+    } catch (e) { const bx = document.getElementById('bibox'); if (bx) bx.innerHTML = `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; }
   }
   // ---------- sincronização da equipe (o que cada celular ainda tem guardado) ----------
   const syAparelho = ua => { ua = String(ua || ''); const nav = /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /EdgA?\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox/.test(ua) ? 'Firefox' : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Navegador'; const so = (/Android [\d.]+/.exec(ua) || [])[0] || (/iPhone OS ([\d_]+)/.test(ua) ? 'iPhone ' + /iPhone OS ([\d_]+)/.exec(ua)[1].replace(/_/g, '.') : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'Mac' : ''); return [nav, so].filter(Boolean).join(' · '); };
