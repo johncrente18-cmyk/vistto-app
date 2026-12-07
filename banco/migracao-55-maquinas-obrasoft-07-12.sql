@@ -1,0 +1,19 @@
+-- Vistto · migração 55: atualiza as máquinas com a leitura do ObraSoft de 07/12/2026 18h02 (só leitura no ObraSoft)
+-- 1) corrige a descrição das que mudaram no ObraSoft (mesma placa/chassi/TAG)  2) inclui as máquinas novas. Nenhuma saiu do ObraSoft.
+begin;
+update public.equipamentos set descricao = 'XCMG XE225BR / XUG00225CTPA00179 / EH-06 / 0469', origem = 'ObraSoft · Controle de Vencimentos · Escavadeira Hidráulica 20T CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-xug00225ctpa00179';
+update public.equipamentos set descricao = 'M. BENZ Axor 3131 6x4 / JAW0D15 / CB-07 / 0354', origem = 'ObraSoft · Controle de Vencimentos · Caminhão Basculante CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-jaw0d15';
+update public.equipamentos set descricao = 'MERCEDES BENZ AROCS 3351 / JCG2J46 / CB-10 / 0355', origem = 'ObraSoft · Controle de Vencimentos · Caminhão Basculante CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-jcg2j46';
+update public.equipamentos set descricao = 'MERCEDEZ BENZ AROCS 3351 / JCG2J45 / CB-04 / 0322', origem = 'ObraSoft · Controle de Vencimentos · Caminhão Basculante CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-jcg2j45';
+update public.equipamentos set descricao = 'SCANIA G540 / GDY9A38 / CB-03 / 0344', origem = 'ObraSoft · Controle de Vencimentos · Caminhão Basculante CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-gdy9a38';
+update public.equipamentos set descricao = 'VOLKSWAGEN 31.330 CRC 6X4 / RZQ0D57 / CB-18 / 0481', origem = 'ObraSoft · Controle de Vencimentos · Caminhão Basculante CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-rzq0d57';
+update public.equipamentos set descricao = 'VONDER GGV 7100 / GE-20 / 1122', origem = 'ObraSoft · Controle de Vencimentos · Gerador - CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-gerador-ge-20';
+update public.equipamentos set descricao = 'CHEVROLET S10 / (SKG7J30) / AMB-01 / 0114', origem = 'ObraSoft · Controle de Vencimentos · Ambulância - CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-skg7j30';
+update public.equipamentos set descricao = 'DYNAPAC CA25 / 10000179CPB008021 / RC-03 / 0365', origem = 'ObraSoft · Controle de Vencimentos · Rolo Compactador - CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-10000179cpb008021';
+update public.equipamentos set descricao = 'MENEGOTTI BET 120L / 6909 / 40011643 / 0536', origem = 'ObraSoft · Controle de Vencimentos · Betoneira - CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-40011643';
+update public.equipamentos set descricao = 'MASSEY FERGUSON MF 6713 / 9AGT0010ETC009205 / TP-08 / 0453', origem = 'ObraSoft · Controle de Vencimentos · Trator (Pneu/Esteira) CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-9agt0010etc009205';
+update public.equipamentos set descricao = 'MERCEDEZ BENZ ATEGO 2730 / RMO9C28 / 9BM958174LB201110 / CM-09 / 0276', origem = 'ObraSoft · Controle de Vencimentos · Munck - CSP (lido em 07/12/2026 18h02)', ativo = true where id = 'eq-rmo9c28';
+insert into public.equipamentos (id, tipo, prefixo, modelo, serie, descricao, ativo, origem) values ('eq-tzv3h07', 'vme-carros-leve-e-4x4-csp', 'TZV3H07', 'FIAT ARGO DRIVE 1.0', 'TZV3H07', 'FIAT ARGO DRIVE 1.0 / TZV3H07 / 0299', true, 'ObraSoft · Controle de Vencimentos · Carros Leve e 4x4 - CSP (lido em 07/12/2026 18h02)') on conflict (id) do nothing;
+insert into public.equipamentos (id, tipo, prefixo, modelo, serie, descricao, ativo, origem) values ('eq-rtm3g59', 'vme-onibus-csp', 'ONB-42', 'MBENZ MPOLO VIAGGIO FR', 'RTM3G59', 'MBENZ MPOLO VIAGGIO FR / RTM3G59 / 0217 / ONB-42', true, 'ObraSoft · Controle de Vencimentos · Ônibus - CSP (lido em 07/12/2026 18h02)') on conflict (id) do nothing;
+select (select count(*) from public.equipamentos where ativo) as ativas_agora, (select count(*) from public.equipamentos) as total;
+commit;
