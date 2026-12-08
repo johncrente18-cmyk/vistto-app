@@ -1840,6 +1840,7 @@
             <div>Modelo: <b>${fm ? 'Formulário' : 'Checklist'}</b>${!fm && t.usa_atividade ? ' · <b>soma os riscos da atividade</b>' : ''}</div>
             <div>${fm ? 'Campos' : 'Itens'}: <b>${n ? n : 'em branco'}</b>${e ? ` · Máquinas cadastradas: <b>${e}</b>` : ''}</div>
             ${t.descricao ? `<div>Descrição: <b>${esc(t.descricao)}</b></div>` : ''}
+            ${t.exclusivo ? `<div style="color:var(--warn)">🔒 Exclusivo para: <b>${esc((S.people || []).filter(p => ((p.extras || {}).so_tipos || []).includes(t.id)).map(p => p.nome).join(', ') || 'ninguém ainda (escolha em Gestão de Pessoas › Editar usuário)')}</b></div>` : ''}
           </div></div>`; }).join('')}</div>
       ${pagina.length ? '' : '<p class="hint">Nenhum tipo de inspeção encontrado.</p>'}`;
     const re = () => { renderTipos(); };
@@ -1873,6 +1874,7 @@
         <label class="opt"><input type="radio" name="m_mod" value="formulario" checked><div><b>Formulário completo</b><span>Seções, campos de texto, listas de opções, foto obrigatória na NC, N/A opcional. Nasce como rascunho, oculto no app.</span></div></label>
         <label class="check" id="m_ativ_l" style="display:none"><input type="checkbox" id="m_ativ"> Soma os itens de risco da atividade do dia</label>`
       : fm ? '<div class="hint" style="margin:0">Modelo: <b>Formulário completo</b>.</div>' : `<label class="check"><input type="checkbox" id="m_ativ" ${t && t.usa_atividade ? 'checked' : ''}> Soma os itens de risco da atividade do dia</label>`}
+      <label class="check"><input type="checkbox" id="m_excl" ${t && t.exclusivo ? 'checked' : ''}> Checklist exclusivo: só aparece no app para as pessoas escolhidas em Gestão de Pessoas › Editar usuário</label>
       <div class="acts2">${novo ? '' : `<button class="ghost" id="m_itens">${fm ? 'Ver formulário →' : 'Abrir itens do checklist →'}</button>`}<button class="ghost" id="m_x">Cancelar</button><button class="primary" id="m_ok">${novo ? 'Criar e montar o checklist' : 'Salvar'}</button></div>`,
     (box, fechar) => {
       box.querySelector('#m_x').onclick = fechar;
@@ -1880,17 +1882,17 @@
       if (novo) box.querySelectorAll('[name=m_mod]').forEach(r => r.onchange = () => { box.querySelector('#m_ativ_l').style.display = box.querySelector('[name=m_mod]:checked').value === 'checklist' ? '' : 'none'; });
       box.querySelector('#m_ok').onclick = async () => {
         const nome = box.querySelector('#m_nome').value.trim(); if (!nome) return toast('Preencha o nome.');
-        const desc = box.querySelector('#m_desc').value.trim() || null, grupo = box.querySelector('#m_grupo').value, ua = box.querySelector('#m_ativ');
+        const desc = box.querySelector('#m_desc').value.trim() || null, grupo = box.querySelector('#m_grupo').value, ua = box.querySelector('#m_ativ'), excl = box.querySelector('#m_excl').checked;
         if (novo) {
           if (S.semTabelaTipos) return toast('Rode a migração 04 no Supabase antes de criar tipos novos.');
           let id = slug(nome) || novoId('t'); if (RESERVADOS.includes(id) || S.tipos.some(x => x.id === id)) id += '-' + Date.now().toString(36).slice(-4);
           const form = box.querySelector('[name=m_mod]:checked').value === 'formulario';
-          const row = { id, nome, descricao: desc, usa_atividade: !form && !!(ua && ua.checked), grupo, ordem: S.tipos.length ? Math.max(...S.tipos.map(x => x.ordem || 0)) + 1 : 1, ativo: !form,
+          const row = { id, nome, descricao: desc, usa_atividade: !form && !!(ua && ua.checked), grupo, exclusivo: excl, ordem: S.tipos.length ? Math.max(...S.tipos.map(x => x.ordem || 0)) + 1 : 1, ativo: !form,
             ...(form ? { modo: 'formulario', estrutura: estruturaNova() } : {}) };
           fechar(); S.tipos.push(row); S.tab = id; render(); window.scrollTo(0, 0);
           await run(S.sb.from('tipos_inspecao').insert(row)).then(() => toast(form ? 'Rascunho criado (oculto no app). Monte as perguntas e clique em Publicar.' : 'Tipo criado. Agora adicione os itens do checklist.')).catch(() => { S.tipos = S.tipos.filter(x => x !== row); S.tab = 'tipos'; render(); });
         } else {
-          const patch = { nome, descricao: desc, grupo }; if (ua) patch.usa_atividade = ua.checked;
+          const patch = { nome, descricao: desc, grupo, exclusivo: excl }; if (ua) patch.usa_atividade = ua.checked;
           Object.assign(t, patch); fechar(); render(); await salvarTipo(t, patch); toast('Tipo salvo.');
         }
       };
@@ -1982,7 +1984,7 @@
     document.getElementById('gnovo').onclick = () => { S.form = vazio(); S.done = null; S.ptab = 'cad'; renderPessoas(); };
     box.querySelectorAll('.fcard').forEach(card => { const p = S.people.find(x => x.id === card.dataset.id);
       card.querySelectorAll('[data-ac=ed]').forEach(b => b.onclick = () => {
-        S.form = { ...vazio(), id: p.id, nome: p.nome || '', papel: p.papel, email: p.email || '', telefone: p.telefone || '', usuario: p.usuario || '', matricula: p.matricula || '', foto: p.foto || '', enviar: false };
+        S.form = { ...vazio(), id: p.id, extras: p.extras || {}, so: [...((p.extras || {}).so_tipos || [])], nome: p.nome || '', papel: p.papel, email: p.email || '', telefone: p.telefone || '', usuario: p.usuario || '', matricula: p.matricula || '', foto: p.foto || '', enviar: false };
         S.done = null; S.ptab = 'cad'; renderPessoas(); });
       card.querySelector('[data-ac=on]').onchange = async e => { const v = e.target.checked;
         try { await run(S.sb.from('profiles').update({ ativo: v }).eq('id', p.id)); p.ativo = v; renderBusca(); toast(v ? 'Conta ativada.' : 'Conta desativada: a pessoa some das listas do app.'); } catch (err) { renderBusca(); } };
@@ -2013,6 +2015,8 @@
           ${campo('telefone', 'Telefone *', 'tel', 'required inputmode="tel" placeholder=" "')}
           ${campo('usuario', 'Nome de usuário *', 'text', 'required autocapitalize="none"')}
           ${campo('matricula', 'Matrícula *', 'text', 'required')}
+          ${ed && (S.tipos || []).some(x => x.exclusivo) ? `<div class="fl" style="grid-column:1/-1"><span>Checklist exclusivo</span><div class="hint" style="margin:0 0 6px">Marque para esta pessoa ver <b>só</b> estes checklists no app (Perfil: Técnico). Deixe tudo desmarcado para o acesso normal do perfil.</div>
+            ${(S.tipos || []).filter(x => x.exclusivo).map(x => `<label class="check" style="margin:2px 0"><input type="checkbox" class="f_so" value="${esc(x.id)}" ${(F.so || []).includes(x.id) ? 'checked' : ''}> ${esc(x.nome)}${x.ativo === false ? ' (oculto no app)' : ''}</label>`).join('')}</div>` : ''}
           ${ed ? `<div class="hint" style="grid-column:1/-1;margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="ghost" id="altsenha">🔑 Alterar senha</button><span>Define uma senha nova para esta pessoa. Ela pode ser obrigada a trocar no próximo login.</span></div>` : `
           <label class="fl pw"><span>Senha *</span><input type="password" id="f_senha" value="${esc(F.senha)}" required minlength="6" autocomplete="new-password"><button type="button" class="eye" id="eye" title="Mostrar senha">${ICON.eye}</button></label>
           <label class="fl pw"><span>Confirme a senha *</span><input type="password" id="f_senha2" value="${esc(F.senha2)}" required minlength="6" autocomplete="new-password"></label>`}
@@ -2027,7 +2031,7 @@
         </div>
       </form>`;
     const keep = () => { ['nome', 'email', 'telefone', 'usuario', 'matricula', 'senha', 'senha2'].forEach(k => { const el = document.getElementById('f_' + k); if (el) F[k] = el.value; });
-      F.papel = document.getElementById('f_papel').value; const en = document.getElementById('f_enviar'); if (en) F.enviar = en.checked; };
+      F.papel = document.getElementById('f_papel').value; if (document.querySelector('.f_so')) F.so = [...document.querySelectorAll('.f_so:checked')].map(c => c.value); const en = document.getElementById('f_enviar'); if (en) F.enviar = en.checked; };
     document.getElementById('up').onclick = () => document.getElementById('file').click();
     document.getElementById('file').onchange = async e => { const f = e.target.files[0]; if (!f) return; keep(); try { F.foto = await reduzir(f); } catch (err) { toast('Não foi possível ler a imagem.'); } renderCadastro(); };
     const rm = document.getElementById('rmfoto'); if (rm) rm.onclick = () => { keep(); F.foto = ''; renderCadastro(); };
@@ -2120,6 +2124,7 @@
     if (!ed) { if (F.senha.length < 6) return err('A senha precisa de pelo menos 6 caracteres.'); if (F.senha !== F.senha2) return err('As senhas não conferem.'); }
     const btn = document.getElementById('salvar'); btn.disabled = true; btn.textContent = 'Salvando…';
     const dados = { nome: F.nome, papel: F.papel, telefone: F.telefone, usuario: F.usuario, matricula: F.matricula, foto: F.foto || null };
+    if (ed && F.so) { const ex = { ...(F.extras || {}) }; if (F.so.length) ex.so_tipos = F.so; else delete ex.so_tipos; dados.extras = ex; if (F.so.length && ['usuario', 'lider'].includes(F.papel)) { btn.disabled = false; btn.textContent = 'Salvar alterações'; return err('Para usar checklist exclusivo, escolha o Perfil Técnico.'); } }
     try {
       let id = F.id;
       if (!ed) {
