@@ -1840,6 +1840,7 @@
             <div>Modelo: <b>${fm ? 'Formulário' : 'Checklist'}</b>${!fm && t.usa_atividade ? ' · <b>soma os riscos da atividade</b>' : ''}</div>
             <div>${fm ? 'Campos' : 'Itens'}: <b>${n ? n : 'em branco'}</b>${e ? ` · Máquinas cadastradas: <b>${e}</b>` : ''}</div>
             ${t.descricao ? `<div>Descrição: <b>${esc(t.descricao)}</b></div>` : ''}
+            ${t.foto_obrigatoria ? '<div>📷 <b>Foto obrigatória em todas as perguntas</b> (só câmera)</div>' : ''}
             ${t.exclusivo ? `<div style="color:var(--warn)">🔒 Exclusivo para: <b>${esc((S.people || []).filter(p => ((p.extras || {}).so_tipos || []).includes(t.id)).map(p => p.nome).join(', ') || 'ninguém ainda (escolha em Gestão de Pessoas › Editar usuário)')}</b></div>` : ''}
           </div></div>`; }).join('')}</div>
       ${pagina.length ? '' : '<p class="hint">Nenhum tipo de inspeção encontrado.</p>'}`;
@@ -1874,6 +1875,7 @@
         <label class="opt"><input type="radio" name="m_mod" value="formulario" checked><div><b>Formulário completo</b><span>Seções, campos de texto, listas de opções, foto obrigatória na NC, N/A opcional. Nasce como rascunho, oculto no app.</span></div></label>
         <label class="check" id="m_ativ_l" style="display:none"><input type="checkbox" id="m_ativ"> Soma os itens de risco da atividade do dia</label>`
       : fm ? '<div class="hint" style="margin:0">Modelo: <b>Formulário completo</b>.</div>' : `<label class="check"><input type="checkbox" id="m_ativ" ${t && t.usa_atividade ? 'checked' : ''}> Soma os itens de risco da atividade do dia</label>`}
+      ${fm ? '' : `<label class="check"><input type="checkbox" id="m_fto" ${t && t.foto_obrigatoria ? 'checked' : ''}> Foto obrigatória em todas as perguntas (só pela câmera, sem galeria)</label>`}
       <label class="check"><input type="checkbox" id="m_excl" ${t && t.exclusivo ? 'checked' : ''}> Checklist exclusivo: só aparece no app para as pessoas escolhidas em Gestão de Pessoas › Editar usuário</label>
       <div class="acts2">${novo ? '' : `<button class="ghost" id="m_itens">${fm ? 'Ver formulário →' : 'Abrir itens do checklist →'}</button>`}<button class="ghost" id="m_x">Cancelar</button><button class="primary" id="m_ok">${novo ? 'Criar e montar o checklist' : 'Salvar'}</button></div>`,
     (box, fechar) => {
@@ -1882,17 +1884,17 @@
       if (novo) box.querySelectorAll('[name=m_mod]').forEach(r => r.onchange = () => { box.querySelector('#m_ativ_l').style.display = box.querySelector('[name=m_mod]:checked').value === 'checklist' ? '' : 'none'; });
       box.querySelector('#m_ok').onclick = async () => {
         const nome = box.querySelector('#m_nome').value.trim(); if (!nome) return toast('Preencha o nome.');
-        const desc = box.querySelector('#m_desc').value.trim() || null, grupo = box.querySelector('#m_grupo').value, ua = box.querySelector('#m_ativ'), excl = box.querySelector('#m_excl').checked;
+        const desc = box.querySelector('#m_desc').value.trim() || null, grupo = box.querySelector('#m_grupo').value, ua = box.querySelector('#m_ativ'), excl = box.querySelector('#m_excl').checked, ftoEl = box.querySelector('#m_fto'), fto = !!(ftoEl && ftoEl.checked);
         if (novo) {
           if (S.semTabelaTipos) return toast('Rode a migração 04 no Supabase antes de criar tipos novos.');
           let id = slug(nome) || novoId('t'); if (RESERVADOS.includes(id) || S.tipos.some(x => x.id === id)) id += '-' + Date.now().toString(36).slice(-4);
           const form = box.querySelector('[name=m_mod]:checked').value === 'formulario';
-          const row = { id, nome, descricao: desc, usa_atividade: !form && !!(ua && ua.checked), grupo, exclusivo: excl, ordem: S.tipos.length ? Math.max(...S.tipos.map(x => x.ordem || 0)) + 1 : 1, ativo: !form,
+          const row = { id, nome, descricao: desc, usa_atividade: !form && !!(ua && ua.checked), grupo, exclusivo: excl, foto_obrigatoria: !form && fto, ordem: S.tipos.length ? Math.max(...S.tipos.map(x => x.ordem || 0)) + 1 : 1, ativo: !form,
             ...(form ? { modo: 'formulario', estrutura: estruturaNova() } : {}) };
           fechar(); S.tipos.push(row); S.tab = id; render(); window.scrollTo(0, 0);
           await run(S.sb.from('tipos_inspecao').insert(row)).then(() => toast(form ? 'Rascunho criado (oculto no app). Monte as perguntas e clique em Publicar.' : 'Tipo criado. Agora adicione os itens do checklist.')).catch(() => { S.tipos = S.tipos.filter(x => x !== row); S.tab = 'tipos'; render(); });
         } else {
-          const patch = { nome, descricao: desc, grupo, exclusivo: excl }; if (ua) patch.usa_atividade = ua.checked;
+          const patch = { nome, descricao: desc, grupo, exclusivo: excl }; if (ftoEl) patch.foto_obrigatoria = fto; if (ua) patch.usa_atividade = ua.checked;
           Object.assign(t, patch); fechar(); render(); await salvarTipo(t, patch); toast('Tipo salvo.');
         }
       };
