@@ -1541,7 +1541,7 @@
       rows.push({ q: true, kind, nome: ((f.num || f.id) ? (f.num || f.id) + ' · ' : '') + f.nome, ans: tx || 'Não respondido', com: r && r.c || '', ncObj: n, ids }); }); });
     else { const its = S.itens.filter(i => i.tipo === I.tipo && resp[i.id] != null).sort((a, b) => a.ordem - b.ordem); let sec = null;
       its.forEach(i => { if ((i.secao || 'Itens') !== sec) { sec = i.secao || 'Itens'; rows.push({ sec: true, nome: sec }); } const v = resp[i.id], n = v === 'NC' ? N.find(x => x.item_id === i.id) : null;
-        rows.push({ q: true, kind: v === 'C' ? 'c' : v === 'NC' ? 'nc' : 'na', nome: i.pergunta, ans: '', com: '', ncObj: n, ids: (n ? [...ncIds(n), n.foto_correcao_id].filter(Boolean) : []).concat(v === 'C' ? ((I.fotos_itens || {})[i.id] || []) : []) }); }); }
+        rows.push({ q: true, kind: v === 'C' ? 'c' : v === 'NC' ? 'nc' : 'na', nome: i.pergunta, ans: '', com: '', ncObj: n, ids: (n ? [...ncIds(n), n.foto_correcao_id].filter(Boolean) : []).concat(((I.fotos_itens || {})[i.id] || []).filter(f => !(n && ncIds(n).includes(f)))) }); }); }
     return rows;
   }
   async function arquivarMes(ym) {
