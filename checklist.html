@@ -389,6 +389,46 @@
   .mbox .opt:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
   .mbox .opt input { margin-top: 3px; accent-color: var(--accent); }
   .mbox .opt b { display: block; font-size: 14px; color: var(--text); } .mbox .opt span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- páginas novas: Central de NCs, Máquinas, Relatório, Busca ---------- */
+  .selx { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 13px; max-width: 240px; }
+  .nc-lote { display: none; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 12px; margin: 0 0 10px; border-radius: 12px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); position: sticky; top: 70px; z-index: 3; }
+  .nc-lote.on { display: flex; }
+  .xt input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
+  .mq-docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+  .mq-docs > div { display: grid; gap: 3px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 12.5px; }
+  .mq-docs > div span:not(.xs) { color: var(--muted); } .mq-docs small { color: var(--warn); } .mq-docs .xs { justify-self: start; }
+  .rel-doc .rel-cab { margin: 6px 0 14px; } .rel-h { font-size: 16px; margin: 20px 0 10px; } .rel-ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .gbusca { position: relative; flex: 1 1 360px; max-width: 520px; margin-left: 10px; }
+  .gbusca input { width: 100%; box-sizing: border-box; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; }
+  .gbpop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; max-height: 70vh; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.45); z-index: 40; padding: 6px; }
+  .gbpop[hidden] { display: none; }
+  .gb-sec { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 10px 4px; }
+  .gb-it { display: grid; gap: 2px; width: 100%; text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 10px; }
+  .gb-it:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); } .gb-it span { font-size: 12px; color: var(--muted); }
+  @media (max-width: 760px) { .gbusca { order: 9; flex-basis: 100%; max-width: none; margin: 6px 0 0; } }
+  @media print { .gbusca, .nc-lote, .rel-f { display: none !important; } .xt { min-width: 0 !important; font-size: 11px; } .xt-wrap { overflow: visible !important; } .rel-doc .kpis { grid-template-columns: repeat(4, 1fr); } .rel-doc .xt-wrap { border-color: #ccc; } .rel-doc .xt th { background: #f3f3f3 !important; color: #333 !important; } .rel-doc .xt td { color: #111; border-color: #ddd; } }
+
+  /* ---------- visual Liquid Glass ---------- */
+  html, body { background: #0f1122; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle at 12% 8%, rgba(127,109,242,.38), transparent 42%), radial-gradient(circle at 92% 30%, rgba(25,211,176,.22), transparent 38%), radial-gradient(circle at 35% 95%, rgba(255,138,61,.18), transparent 40%), #0f1122; }
+  header { background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); border-bottom: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 -1px 0 rgba(255,255,255,.04); }
+  .side { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border-right: 1px solid rgba(255,255,255,.12); }
+  .nav[aria-current="page"] { background: linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 3px 0 0 var(--accent), 0 6px 18px rgba(0,0,0,.25); }
+  .kpi, .bi-card, .fcard, .atalho, .mbox, .gbpop, .hero, .xt-wrap {
+    background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.035)) !important; backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(255,255,255,.18) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 10px 30px rgba(0,0,0,.28) !important; }
+  .mbox { background: linear-gradient(135deg, rgba(48,50,78,.92), rgba(30,32,54,.9)) !important; }
+  .gbpop { background: linear-gradient(135deg, rgba(48,50,78,.94), rgba(30,32,54,.94)) !important; }
+  .xt th { background: rgba(30,32,56,.85); backdrop-filter: blur(10px); }
+  .primary { background: linear-gradient(135deg, #a597ff, #7c6be0); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px rgba(124,107,224,.35); color: #fff; }
+  .ghost, .xt-f, .bi-chip, .chip, .pill { background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+  .xt-f[aria-pressed=true], .bi-chip[aria-pressed="true"] { background: linear-gradient(135deg, rgba(165,151,255,.45), rgba(165,151,255,.14)); border-color: rgba(190,180,255,.7); color: #fff; }
+  .gbusca input, .selx, .xt-bar input[type=search] { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .mbg { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  @media print { body::before { display: none; } .kpi, .bi-card, .fcard, .xt-wrap { backdrop-filter: none !important; box-shadow: none !important; background: #fff !important; border-color: #ccc !important; } }
+  @media (prefers-reduced-transparency: reduce) { header, .side, .kpi, .bi-card, .fcard, .atalho, .xt-wrap { backdrop-filter: none !important; background: var(--surface) !important; } }
 </style>
 </head>
 <body>
@@ -490,12 +530,8 @@
 
   async function entrar() {
     $app.innerHTML = '<div class="login"><div class="hint">Carregando…</div></div>';
-    const [p, it, at] = await Promise.all([
-      S.sb.from('profiles').select('papel,nome,foto,email').eq('id', S.user.id).maybeSingle(),
-      tudo(() => S.sb.from('checklist_itens').select('*').order('ordem').order('id')),
-      S.sb.from('atividades').select('*').order('ordem'),
-    ]);
-    if (p.error || it.error || at.error) return fatal('Erro ao ler o banco: ' + esc((p.error || it.error || at.error).message));
+    const p = await S.sb.from('profiles').select('papel,nome,foto,email').eq('id', S.user.id).maybeSingle();
+    if (p.error) return fatal('Erro ao ler o banco: ' + esc(p.error.message));
     S.papel = p.data && p.data.papel; S.eu = p.data || {};
     if (S.papel !== 'admin') {
       return fatal(`A conta <b>${esc(S.user.email)}</b> não é administradora, então não pode alterar o checklist.<br><br>
@@ -503,14 +539,25 @@
         <br><br><button class="ghost" onclick="location.reload()">Tentar de novo</button> <button class="ghost" id="out">Sair</button>`)
         || (document.getElementById('out').onclick = sair);
     }
-    S.itens = it.data; S.ativ = at.data;
-    const tp = await S.sb.from('tipos_inspecao').select('*').order('ordem');
-    if (tp.error) { S.tipos = TIPOS_PADRAO.slice(); S.semTabelaTipos = true; } else S.tipos = tp.data.length ? tp.data : TIPOS_PADRAO.slice();
-    try { const eq = await tudo(() => S.sb.from('equipamentos').select('*').order('prefixo').order('id')); S.equip = eq.error ? [] : eq.data; } catch (e) { S.equip = []; }
+    // carrega o resto em segundo plano: a página inicial aparece na hora com os números
+    S.tipos = S.tipos || []; S.pronto = false;
+    S.carga = Promise.all([
+      tudo(() => S.sb.from('checklist_itens').select('*').order('ordem').order('id')),
+      S.sb.from('atividades').select('*').order('ordem'),
+      S.sb.from('tipos_inspecao').select('*').order('ordem'),
+      tudo(() => S.sb.from('equipamentos').select('*').order('prefixo').order('id')).catch(() => ({ data: [] })),
+      refHist().catch(() => null),
+    ]).then(([it, at, tp, eq]) => {
+      if (it.error || at.error) { fatal('Erro ao ler o banco: ' + esc((it.error || at.error).message)); throw (it.error || at.error); }
+      S.itens = it.data; S.ativ = at.data;
+      if (tp.error) { S.tipos = TIPOS_PADRAO.slice(); S.semTabelaTipos = true; } else S.tipos = tp.data.length ? tp.data : TIPOS_PADRAO.slice();
+      S.equip = eq && !eq.error ? eq.data : [];
+      S.pronto = true;
+    });
     const hm = location.hash.match(/^#insp=([0-9a-f-]{36})$/i);
-    arqIniciar();
-    if (hm) { S.tab = 'historico'; render(); abrirRelatorio(hm[1]); return; }
+    if (hm) { await S.carga; arqIniciar(); S.tab = 'historico'; render(); abrirRelatorio(hm[1]); return; }
     render();
+    S.carga.then(() => { arqIniciar(); if (S.tab === 'inicio') render(); }).catch(() => {});
   }
   async function sair() { await S.sb.auth.signOut(); location.reload(); }
 
@@ -536,7 +583,7 @@
   function render() {
     const tps = [...S.tipos].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
     const navT = t => [t.id, t.nome + (t.ativo === false ? ' (desativado)' : ''), t.id === 'caminhada' ? 'walk' : t.id === 'vivencia' ? 'tent' : 'clip'];
-    const nav = [['', [['inicio', 'Início', 'home']]], ['Relatórios', [['bi', 'BI · Gráficos', 'chart'], ['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['sincronizacao', 'Sincronização da equipe', 'wifi'], ['alojamentos', 'Alojamentos', 'home'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
+    const nav = [['', [['inicio', 'Início', 'home']]], ['Gestão', [['ncs', 'Central de NCs', 'bulb'], ['maquinas', 'Máquinas e veículos', 'clip'], ['relatorio', 'Relatório por pessoa', 'list']]], ['Relatórios', [['bi', 'BI · Gráficos', 'chart'], ['historico', 'Histórico de inspeções', 'chart'], ['extintores', 'Extintores', 'fire'], ['acessorios', 'Acessórios de içamento', 'link'], ['sincronizacao', 'Sincronização da equipe', 'wifi'], ['alojamentos', 'Alojamentos', 'home'], ['arquivo', 'Arquivo mensal (OneDrive)', 'folder']]], ['Configuração', [['tipos', 'Tipos de inspeção', 'list'], ['atividades', 'Atividades e riscos', 'bolt'], ['sugestoes', 'Sugestões da equipe', 'bulb']]], ['Pessoas', [['pessoas', 'Cadastro de pessoas', 'users']]]];
     const grupos = GRUPOS.slice().reverse().map(([g, l]) => ({ g, nome: l.replace('Inspeções de ', '').replace('Inspeção ', ''), its: tps.filter(t => grupoDe(t) === g).map(navT) })).filter(x => x.its.length);
     if (!S.navAberto) { try { S.navAberto = JSON.parse(localStorage.getItem('vistto_painel_menu')) || {}; } catch (e) { S.navAberto = {}; } }
     grupos.forEach(x => { if (x.its.some(([k]) => k === S.tab)) S.navAberto[x.g] = true; });
@@ -546,6 +593,7 @@
         <div class="bar">
           <button class="ghost menu-btn" id="menuBtn" aria-label="Menu">☰ Menu</button>
           <div class="brand" style="display:flex;align-items:center;gap:10px">${logoVistto(34)}<span>Vistto · Painel<small>${esc(S.user.email)}</small></span></div>
+          <div class="gbusca"><input type="search" id="gbusca" placeholder="Buscar placa, prefixo, nome, NC ou nº da inspeção…  ( / )" autocomplete="off"><div class="gbpop" id="gbpop" hidden></div></div>
           <div class="grow"></div>
           <span id="arqPill"></span><span id="st" class="pill ok"></span>
           <button class="ghost" id="sair">Sair</button>
@@ -562,10 +610,11 @@
     $app.querySelectorAll('.grp-h').forEach(h => h.onclick = () => { const g = h.parentElement, k = g.dataset.grp; g.classList.toggle('open'); S.navAberto[k] = g.classList.contains('open'); try { localStorage.setItem('vistto_painel_menu', JSON.stringify(S.navAberto)); } catch (e) {} });
     $app.querySelectorAll('[data-busca]').forEach(inp => inp.oninput = () => { const q = semAc(inp.value).trim(); inp.parentElement.querySelectorAll('.nav').forEach(b => { b.style.display = !q || q.split(/\s+/).every(w => semAc(b.textContent).includes(w)) ? '' : 'none'; }); });
     const mb = document.getElementById('menuBtn'); if (mb) mb.onclick = () => document.body.classList.toggle('menu-aberto');
-    setStatus(); arqPill();
-    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos', 'bi'].includes(S.tab));
+    setStatus(); arqPill(); ligarBusca();
+    document.getElementById('main').classList.toggle('wide', ['tipos', 'pessoas', 'atividades', 'extintores', 'acessorios', 'sugestoes', 'sincronizacao', 'alojamentos', 'bi', 'ncs', 'maquinas', 'relatorio'].includes(S.tab));
     if (S.fe && S.fe.id !== S.tab) S.fe = null;
-    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sincronizacao') renderSincronizacao(); else if (S.tab === 'alojamentos') renderAlojamentos(); else if (S.tab === 'bi') renderBI(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
+    if (!S.pronto && S.tab !== 'inicio') { document.getElementById('main').innerHTML = '<p class="hint" style="margin:22px 0">Carregando…</p>'; S.carga.then(() => render()); return; }
+    if (S.tab === 'inicio') renderInicio(); else if (S.tab === 'ncs') renderNCs(); else if (S.tab === 'maquinas') renderMaquinas(); else if (S.tab === 'relatorio') renderRelatorio(); else if (S.tab === 'atividades') renderAtividades(); else if (S.tab === 'pessoas') renderPessoas(); else if (S.tab === 'tipos') renderTipos(); else if (S.tab === 'historico') renderHistorico(); else if (S.tab === 'extintores') renderExtintores(); else if (S.tab === 'acessorios') renderAcessorios(); else if (S.tab === 'sincronizacao') renderSincronizacao(); else if (S.tab === 'alojamentos') renderAlojamentos(); else if (S.tab === 'bi') renderBI(); else if (S.tab === 'sugestoes') renderSugestoes(); else if (S.tab === 'arquivo') renderArquivo(); else if (ehForm(S.tab)) renderForm(S.tab); else renderItens(S.tab);
   }
 
 
@@ -573,7 +622,7 @@
     const main = document.getElementById('main');
     const nome = String((S.eu && S.eu.nome) || '').trim().split(/\s+/)[0] || '';
     const hora = new Date().getHours(), saud = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
-    const atalhos = [['historico', 'chart', 'Histórico de inspeções', 'Filtrar, ver relatórios e exportar'], ['tipos', 'list', 'Tipos de inspeção', 'Criar, editar e duplicar checklists'], ['atividades', 'bolt', 'Atividades e riscos', 'O que entra na caminhada'], ['pessoas', 'users', 'Cadastro de pessoas', 'Perfis, acessos e liberação']];
+    const atalhos = [['ncs', 'bulb', 'Central de NCs', 'Vencidas, responsáveis e encerramento em lote'], ['maquinas', 'clip', 'Máquinas e veículos', 'Documentos do ObraSoft e Checklist de Aprovação'], ['relatorio', 'list', 'Relatório por pessoa', 'Resumo, inspeções e NCs de um período'], ['historico', 'chart', 'Histórico de inspeções', 'Filtrar, ver relatórios e exportar'], ['tipos', 'list', 'Tipos de inspeção', 'Criar, editar e duplicar checklists'], ['atividades', 'bolt', 'Atividades e riscos', 'O que entra na caminhada'], ['pessoas', 'users', 'Cadastro de pessoas', 'Perfis, acessos e liberação']];
     main.innerHTML = `<section class="hero">${logoVistto(150)}<div class="vname">VISTTO</div><div class="sub">Inspeções de segurança · UFV Paraíso</div><div class="hi">${saud}${nome ? ', ' + esc(nome) : ''}.</div></section>
       <div class="kpis" id="kpis">${['Inspeções nos últimos 7 dias', 'NCs abertas', 'Tipos de inspeção ativos', 'Pessoas aguardando liberação'].map(l => `<div class="kpi"><b>…</b><span>${l}</span></div>`).join('')}</div>
       <div id="syalerta"></div><div class="atalhos">${atalhos.map(([k, ic, t, d]) => `<button class="atalho" data-ir="${k}"><span class="ic">${ICON[ic]}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`;
@@ -582,12 +631,13 @@
       b.firstChild.onclick = () => { S.tab = 'sincronizacao'; render(); }; }).catch(() => {});
     main.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => { S.tab = b.dataset.ir; render(); window.scrollTo(0, 0); });
     const desde = new Date(Date.now() - 7 * 864e5).toISOString();
-    const [i7, nab, esp] = await Promise.all([S.sb.from('inspecoes').select('id', { count: 'exact', head: true }).gte('criado_em', desde), S.sb.from('ncs').select('id', { count: 'exact', head: true }).in('status', ['aberta', 'vista']), S.sb.from('profiles').select('id', { count: 'exact', head: true }).eq('papel', 'usuario')]);
+    const [i7, nab, esp] = S.kpiIni && Date.now() - S.kpiIni.t < 60000 ? S.kpiIni.v : await Promise.all([S.sb.from('inspecoes').select('id', { count: 'exact', head: true }).gte('criado_em', desde), S.sb.from('ncs').select('id', { count: 'exact', head: true }).in('status', ['aberta', 'vista']), S.sb.from('profiles').select('id', { count: 'exact', head: true }).eq('papel', 'usuario')]);
+    S.kpiIni = { t: S.kpiIni && Date.now() - S.kpiIni.t < 60000 ? S.kpiIni.t : Date.now(), v: [i7, nab, esp] };
     const box = document.getElementById('kpis'); if (!box || S.tab !== 'inicio') return;
-    const vals = [i7.count, nab.count, S.tipos.filter(t => t.ativo !== false).length, esp.count];
-    box.querySelectorAll('.kpi b').forEach((b, k) => { b.textContent = vals[k] == null ? '—' : vals[k].toLocaleString('pt-BR'); if (k === 1 && vals[1]) b.style.color = 'var(--bad)'; if (k === 3 && vals[3]) b.style.color = 'var(--warn)'; });
+    const vals = [i7.count, nab.count, S.pronto ? S.tipos.filter(t => t.ativo !== false).length : null, esp.count];
+    box.querySelectorAll('.kpi b').forEach((b, k) => { b.textContent = vals[k] == null ? (k === 2 && !S.pronto ? '…' : '—') : vals[k].toLocaleString('pt-BR'); if (k === 1 && vals[1]) b.style.color = 'var(--bad)'; if (k === 3 && vals[3]) b.style.color = 'var(--warn)'; });
     const kp = box.querySelectorAll('.kpi'); kp[3].style.cursor = 'pointer'; kp[3].onclick = () => { S.tab = 'pessoas'; S.ptab = 'busca'; S.qp = 'usuario'; render(); };
-    kp[1].style.cursor = 'pointer'; kp[1].onclick = () => { S.tab = 'historico'; render(); };
+    kp[1].style.cursor = 'pointer'; kp[1].onclick = () => { S.tab = 'ncs'; S.nc.sit = 'abertas'; render(); };
   }
   function modulosDe(tipo) {
     const ms = new Set(S.itens.filter(i => i.tipo === tipo).map(i => i.modulo || 'base'));
@@ -1026,6 +1076,259 @@
         const el = document.createElement('a'); el.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); el.download = `alojamentos-${new Date().toISOString().slice(0, 10)}.csv`; el.click(); setTimeout(() => URL.revokeObjectURL(el.href), 4000); };
     } catch (e) { const bx = document.getElementById('albox'); if (bx) bx.innerHTML = `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; }
   }
+  // ---------- utilidades comuns das páginas novas ----------
+  const hojeISO = () => isoD(new Date());
+  const csvBaixar = (nome, linhas) => { const csv = '﻿' + linhas.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  const ncAberta = n => n.status === 'aberta' || n.status === 'vista';
+  const ncVencida = n => ncAberta(n) && n.prazo && new Date(n.prazo) < new Date();
+  const NC_ST = { aberta: ['Aberta', 'wa'], vista: ['Vista pelo responsável', 'wa'], corrigida: ['Aguardando validação', 'nt'], encerrada: ['Encerrada', 'ok'] };
+  const ncSt = n => ncVencida(n) ? '<span class="xs bd">Vencida</span>' : `<span class="xs ${(NC_ST[n.status] || ['', 'nt'])[1]}">${esc((NC_ST[n.status] || [n.status])[0])}</span>`;
+  const marNome = (fr, fid) => { const f = fr[fid]; if (!f) return '—'; const m = f.parent_id ? fr[f.parent_id] : null; return m && !f.nome.startsWith(m.nome) ? m.nome + ' · ' + f.nome : f.nome; };
+  const linkInsp = id => `<button class="ghost" data-insp="${esc(id)}" style="padding:4px 10px;font-size:12px">Ver inspeção</button>`;
+  const ligarInsp = box => box.querySelectorAll('[data-insp]').forEach(b => b.onclick = e => { e.stopPropagation(); abrirRelatorio(b.dataset.insp); });
+
+  // ---------- Central de NCs: filtros e ações em lote ----------
+  S.nc = { sit: 'vencidas', resp: '', tipo: '', mar: '', q: '', sel: new Set() }; const NCc = { rows: null, ins: {} };
+  async function carregarNCs(forcar) {
+    if (NCc.rows && !forcar) return;
+    const r = await tudo(() => S.sb.from('ncs').select('*').order('criado_em', { ascending: false }).order('id'));
+    if (r.error) throw r.error; NCc.rows = r.data || [];
+    const ids = [...new Set(NCc.rows.map(n => n.inspecao_id).filter(Boolean))].filter(id => !NCc.ins[id]);
+    for (let k = 0; k < ids.length; k += 100) { const q = await S.sb.from('inspecoes').select('id,tipo,autor_id,frente_id').in('id', ids.slice(k, k + 100)); (q.data || []).forEach(i => { NCc.ins[i.id] = i; }); }
+  }
+  async function renderNCs() {
+    const main = document.getElementById('main'); main.innerHTML = '<h1 style="font-size:22px;margin:22px 0 4px">Central de NCs</h1><p class="hint">Carregando…</p>';
+    try { await Promise.all([carregarNCs(), refHist()]); } catch (e) { main.innerHTML += `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; return; }
+    if (S.tab !== 'ncs') return; desenharNCs();
+  }
+  function desenharNCs() {
+    const main = document.getElementById('main'), F = S.nc, R = H.ref, fr = {}; R.frentes.forEach(f => { fr[f.id] = f; });
+    const L = NCc.rows, tipoNc = n => (NCc.ins[n.inspecao_id] || {}).tipo, marNc = n => { const f = fr[n.frente_id]; return f ? (f.parent_id || f.id) : ''; };
+    const cont = { vencidas: L.filter(ncVencida).length, abertas: L.filter(ncAberta).length, validar: L.filter(n => n.status === 'corrigida').length, encerradas: L.filter(n => n.status === 'encerrada').length, todas: L.length };
+    const sitOk = n => F.sit === 'vencidas' ? ncVencida(n) : F.sit === 'abertas' ? ncAberta(n) : F.sit === 'validar' ? n.status === 'corrigida' : F.sit === 'encerradas' ? n.status === 'encerrada' : true;
+    const q = semAc(F.q).trim();
+    const V = L.filter(n => sitOk(n) && (!F.resp || (F.resp === '__sem' ? !n.responsavel_nome : semAc(n.responsavel_nome).trim() === F.resp)) && (!F.tipo || tipoNc(n) === F.tipo) && (!F.mar || marNc(n) === F.mar)
+      && (!q || q.split(/\s+/).every(w => semAc([n.pergunta, n.descricao, n.equipamento, n.responsavel_nome, tipoDe(tipoNc(n)).nome, marNome(fr, n.frente_id)].join(' ')).includes(w))))
+      .sort((a, b) => F.sit === 'encerradas' ? String(b.encerrado_em || '').localeCompare(String(a.encerrado_em || '')) : String(a.prazo || '9').localeCompare(String(b.prazo || '9')));
+    [...F.sel].forEach(id => { if (!V.some(n => n.id === id)) F.sel.delete(id); });
+    const resps = [...new Map(L.filter(n => n.responsavel_nome).map(n => [semAc(n.responsavel_nome).trim(), n.responsavel_nome])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+    const tipos = [...new Set(L.map(tipoNc).filter(Boolean))].map(t => [t, tipoDe(t).nome]).sort((a, b) => a[1].localeCompare(b[1]));
+    const mars = R.frentes.filter(f => !f.parent_id).map(f => [f.id, f.nome]);
+    const op = (L2, v, todos) => `<option value="">${todos}</option>` + L2.map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    const SIT = [['vencidas', 'Vencidas'], ['abertas', 'Abertas'], ['validar', 'Aguardando validação'], ['encerradas', 'Encerradas'], ['todas', 'Todas']];
+    const ns = F.sel.size;
+    main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 4px">Central de NCs</h1><p class="hint" style="margin:0 0 12px">Filtre as não conformidades e trate várias de uma vez: trocar o responsável, prorrogar o prazo ou encerrar. Toda alteração pede confirmação.</p>
+      <div class="kpis"><div class="kpi"><b style="color:${cont.vencidas ? 'var(--bad)' : 'inherit'}">${cont.vencidas}</b><span>vencidas</span></div><div class="kpi"><b style="color:var(--warn)">${cont.abertas}</b><span>abertas (com as vencidas)</span></div><div class="kpi"><b>${cont.validar}</b><span>aguardando validação</span></div><div class="kpi"><b style="color:var(--ok)">${cont.encerradas}</b><span>encerradas</span></div></div>
+      <div class="xt-bar">${SIT.map(([k, l]) => `<button class="xt-f" data-sit="${k}" aria-pressed="${F.sit === k}">${l} · ${cont[k]}</button>`).join('')}</div>
+      <div class="xt-bar"><input type="search" id="ncq" placeholder="Buscar por pergunta, descrição, máquina, placa…" value="${esc(F.q)}">
+        <select id="ncr" class="selx">${op([['__sem', 'Sem responsável']].concat(resps), F.resp, 'Responsável: todos')}</select>
+        <select id="nct" class="selx">${op(tipos, F.tipo, 'Checklist: todos')}</select>
+        <select id="ncm" class="selx">${op(mars, F.mar, 'Frente: todas')}</select>
+        <button class="ghost" id="nccsv">⬇ Excel</button></div>
+      <div class="nc-lote${ns ? ' on' : ''}" id="nclote"><b>${ns} selecionada${ns === 1 ? '' : 's'}</b><span style="flex:1"></span>
+        <button class="ghost" data-lote="resp">Trocar responsável</button><button class="ghost" data-lote="prazo">Prorrogar prazo</button><button class="primary" data-lote="enc">Encerrar</button><button class="ghost" data-lote="limpa">Limpar seleção</button></div>
+      <div class="xt-wrap"><table class="xt"><thead><tr><th style="width:34px"><input type="checkbox" id="ncall" ${V.length && V.every(n => F.sel.has(n.id)) ? 'checked' : ''} aria-label="Selecionar todas"></th><th>Prazo</th><th>Não conformidade</th><th>Máquina / local</th><th>Checklist</th><th>Responsável</th><th>Situação</th><th></th></tr></thead>
+      <tbody>${V.length ? V.map(n => { const pz = n.prazo ? new Date(n.prazo) : null, ven = ncVencida(n);
+        return `<tr><td><input type="checkbox" data-sel="${esc(n.id)}" ${F.sel.has(n.id) ? 'checked' : ''}></td>
+          <td style="white-space:nowrap;color:${ven ? 'var(--bad)' : 'inherit'}">${pz ? pz.toLocaleDateString('pt-BR') : '—'}${ven ? `<br><small>${Math.max(1, Math.floor((Date.now() - pz) / 864e5))} dia(s) atrasada</small>` : ''}</td>
+          <td style="max-width:340px"><b>${esc(String(n.pergunta || '').replace(/^.*? · /, ''))}</b>${n.descricao ? `<div class="hint" style="margin:2px 0 0">${esc(n.descricao)}</div>` : ''}<div class="hint" style="margin:2px 0 0;font-size:11.5px">Aberta em ${fDT(n.criado_em)} por ${esc(nomeP((NCc.ins[n.inspecao_id] || {}).autor_id || n.autor_id))}</div></td>
+          <td>${esc(n.equipamento || '—')}<div class="hint" style="margin:2px 0 0;font-size:11.5px">${esc(marNome(fr, n.frente_id))}</div></td>
+          <td>${esc(tipoDe(tipoNc(n)).nome || '—')}</td><td>${esc(n.responsavel_nome || '—')}</td><td>${ncSt(n)}${n.status === 'encerrada' && n.nota_encerramento ? `<div class="hint" style="margin:2px 0 0;font-size:11.5px">${esc(n.nota_encerramento)}</div>` : ''}</td>
+          <td>${n.inspecao_id ? linkInsp(n.inspecao_id) : ''}</td></tr>`; }).join('') : `<tr><td colspan="8" class="hint" style="padding:18px">Nenhuma NC com esses filtros.</td></tr>`}</tbody></table></div>`;
+    const set = p => { Object.assign(S.nc, p); desenharNCs(); };
+    main.querySelectorAll('[data-sit]').forEach(b => b.onclick = () => set({ sit: b.dataset.sit }));
+    let tq; document.getElementById('ncq').oninput = e => { clearTimeout(tq); tq = setTimeout(() => { const pos = e.target.selectionStart; set({ q: e.target.value }); const i = document.getElementById('ncq'); i.focus(); i.setSelectionRange(pos, pos); }, 250); };
+    document.getElementById('ncr').onchange = e => set({ resp: e.target.value }); document.getElementById('nct').onchange = e => set({ tipo: e.target.value }); document.getElementById('ncm').onchange = e => set({ mar: e.target.value });
+    main.querySelectorAll('[data-sel]').forEach(c => c.onchange = () => { c.checked ? F.sel.add(c.dataset.sel) : F.sel.delete(c.dataset.sel); desenharNCs(); });
+    document.getElementById('ncall').onchange = e => { V.forEach(n => e.target.checked ? F.sel.add(n.id) : F.sel.delete(n.id)); desenharNCs(); };
+    ligarInsp(main);
+    document.getElementById('nccsv').onclick = () => csvBaixar(`ncs-vistto-${hojeISO()}.csv`, [['Aberta em', 'Prazo', 'Situação', 'Pergunta', 'Descrição', 'Máquina / local', 'Frente', 'Checklist', 'Responsável', 'Aberta por', 'Encerrada em', 'Nota de encerramento']].concat(V.map(n => [fDT(n.criado_em), n.prazo ? new Date(n.prazo).toLocaleDateString('pt-BR') : '', ncVencida(n) ? 'Vencida' : (NC_ST[n.status] || [n.status])[0], n.pergunta, n.descricao, n.equipamento, marNome(fr, n.frente_id), tipoDe(tipoNc(n)).nome, n.responsavel_nome, nomeP((NCc.ins[n.inspecao_id] || {}).autor_id || n.autor_id), n.encerrado_em ? fDT(n.encerrado_em) : '', n.nota_encerramento])));
+    main.querySelectorAll('[data-lote]').forEach(b => b.onclick = () => loteNC(b.dataset.lote, V.filter(n => F.sel.has(n.id))));
+  }
+  function loteNC(acao, sel) {
+    if (acao === 'limpa') { S.nc.sel.clear(); return desenharNCs(); }
+    if (!sel.length) return toast('Selecione pelo menos uma NC.');
+    const n = sel.length, lista = `<div class="hint" style="margin:0;max-height:160px;overflow:auto">${sel.slice(0, 12).map(x => '• ' + esc(String(x.pergunta || '').replace(/^.*? · /, '')) + (x.equipamento ? ' — ' + esc(x.equipamento) : '')).join('<br>')}${n > 12 ? `<br>… e mais ${n - 12}` : ''}</div>`;
+    const gravar = async (patch, msg, fechar) => { try { for (let k = 0; k < sel.length; k += 100) await run(S.sb.from('ncs').update(patch).in('id', sel.slice(k, k + 100).map(x => x.id))); fechar(); toast(msg); S.nc.sel.clear(); await carregarNCs(true); if (S.tab === 'ncs') desenharNCs(); } catch (e) {} };
+    if (acao === 'resp') {
+      const P = (H.ref.people || []).filter(p => p.papel && p.papel !== 'usuario').sort((a, b) => String(a.nome || '').localeCompare(String(b.nome || '')));
+      modal(`<h3>Trocar responsável de ${n} NC${n > 1 ? 's' : ''}</h3>${lista}<label class="lb">Novo responsável<select id="m_r">${P.map(p => `<option value="${esc(p.id)}">${esc(p.nome || p.email)}</option>`).join('')}</select></label>
+        <p class="hint" style="margin:0">O novo responsável passa a ver estas NCs no app. A troca não manda e-mail.</p><div class="acts2"><button class="ghost" data-x>Cancelar</button><button class="primary" data-ok>Confirmar troca</button></div>`, (box, fechar) => {
+        box.querySelector('[data-x]').onclick = fechar;
+        box.querySelector('[data-ok]').onclick = async () => { const p = P.find(x => x.id === box.querySelector('#m_r').value); if (!p) return; const f = await S.sb.from('profiles').select('telefone').eq('id', p.id).maybeSingle();
+          gravar({ responsavel_id: p.id, responsavel_nome: p.nome || p.email, responsavel_telefone: (f.data && f.data.telefone) || null }, `${n} NC${n > 1 ? 's passaram' : ' passou'} para ${p.nome || p.email}.`, fechar); }; });
+    } else if (acao === 'prazo') {
+      const sug = isoD(new Date(Date.now() + 7 * 864e5));
+      modal(`<h3>Prorrogar o prazo de ${n} NC${n > 1 ? 's' : ''}</h3>${lista}<label class="lb">Novo prazo<input type="date" id="m_p" value="${sug}" min="${hojeISO()}"></label>
+        <div class="acts2"><button class="ghost" data-x>Cancelar</button><button class="primary" data-ok>Confirmar novo prazo</button></div>`, (box, fechar) => {
+        box.querySelector('[data-x]').onclick = fechar;
+        box.querySelector('[data-ok]').onclick = () => { const v = box.querySelector('#m_p').value; if (!v) return toast('Escolha a data.'); gravar({ prazo: new Date(v + 'T23:59:00').toISOString() }, `Prazo de ${n} NC${n > 1 ? 's' : ''} alterado para ${new Date(v + 'T12:00').toLocaleDateString('pt-BR')}.`, fechar); }; });
+    } else if (acao === 'enc') {
+      const ja = sel.filter(x => x.status === 'encerrada').length;
+      modal(`<h3>Encerrar ${n} NC${n > 1 ? 's' : ''}</h3>${lista}${ja ? `<p class="hint" style="margin:0;color:var(--warn)">${ja} já ${ja > 1 ? 'estão encerradas' : 'está encerrada'} e só ${ja > 1 ? 'terão' : 'terá'} a nota atualizada.</p>` : ''}
+        <label class="lb">Motivo do encerramento *<textarea id="m_n" rows="3" placeholder="Ex.: Triângulo só é colocado quando o ônibus vai para a rota; condição aceita pela SST."></textarea></label>
+        <p class="hint" style="margin:0">As NCs ficam como encerradas por você, com esta nota. Dá para reabrir pelo app.</p><div class="acts2"><button class="ghost" data-x>Cancelar</button><button class="primary" data-ok>Confirmar encerramento</button></div>`, (box, fechar) => {
+        box.querySelector('[data-x]').onclick = fechar;
+        box.querySelector('[data-ok]').onclick = () => { const v = box.querySelector('#m_n').value.trim(); if (!v) return toast('Escreva o motivo do encerramento.');
+          gravar({ status: 'encerrada', encerrado_em: new Date().toISOString(), encerrado_por: S.user.id, nota_encerramento: v }, `${n} NC${n > 1 ? 's encerradas' : ' encerrada'}.`, fechar); }; });
+    }
+  }
+
+  // ---------- Máquinas: documentos do ObraSoft, Checklist de Aprovação e inspeções do mês ----------
+  S.mq = { f: 'todas', tipo: '', q: '', aberto: '' }; const MQc = { docs: null, ins: null };
+  const caDe = d => (d && (d.docs || []).find(x => /checklist de aprova/i.test(x.n))) || null;
+  const caSit = d => { const c = caDe(d); if (!c) return 'sem'; if (/n[aã]o enviado/i.test(c.resp || '') || !String(c.resp || '').trim()) return 'falta'; if (/reprov/i.test(c.ap || '')) return 'reprovado'; return /aprov/i.test(c.ap || '') ? 'ok' : 'analise'; };
+  const docVenc = d => (d && d.docs || []).filter(x => x.tipo === 'data' && x.venc && !x.na && x.venc < hojeISO());
+  const docRep = d => (d && d.docs || []).filter(x => /reprov/i.test(x.ap || '') && !/checklist de aprova/i.test(x.n));
+  async function renderMaquinas() {
+    const main = document.getElementById('main'); main.innerHTML = '<h1 style="font-size:22px;margin:22px 0 4px">Máquinas e veículos</h1><p class="hint">Carregando…</p>';
+    try {
+      const ini = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+      const [d, i] = await Promise.all([MQc.docs ? { data: MQc.docs } : tudo(() => S.sb.from('equipamento_docs').select('*').order('equipamento_id')), tudo(() => S.sb.from('inspecoes').select('id,equipamento_id,criado_em,conformidade,autor_id').gte('criado_em', ini).not('equipamento_id', 'is', null).order('criado_em').order('id')), refHist()]);
+      if (d.error || i.error) throw (d.error || i.error); MQc.docs = d.data || []; MQc.ins = i.data || [];
+    } catch (e) { main.innerHTML += `<p class="err">Não foi possível carregar: ${esc(e.message || e)}</p>`; return; }
+    if (S.tab === 'maquinas') desenharMaquinas();
+  }
+  function desenharMaquinas() {
+    const main = document.getElementById('main'), F = S.mq, D = {}; MQc.docs.forEach(x => { D[x.equipamento_id] = x; });
+    const ult = {}; MQc.ins.forEach(x => { if (!ult[x.equipamento_id] || x.criado_em > ult[x.equipamento_id].criado_em) ult[x.equipamento_id] = x; });
+    const E = (S.equip || []).filter(e => e.ativo !== false);
+    const st = e => { const d = D[e.id]; return { d, ca: caSit(d), venc: docVenc(d), rep: docRep(d), ins: ult[e.id] }; };
+    const A = E.map(e => ({ e, ...st(e) }));
+    const FL = [['todas', 'Todas', () => true], ['falta', 'Sem Checklist de Aprovação', x => x.ca === 'falta'], ['careprov', 'Checklist de Aprovação reprovado', x => x.ca === 'reprovado'], ['venc', 'Documento vencido', x => x.venc.length], ['rep', 'Documento reprovado', x => x.rep.length], ['semins', 'Sem inspeção no mês', x => !x.ins], ['semdoc', 'Sem dados do ObraSoft', x => !x.d]];
+    const fn = (FL.find(f => f[0] === F.f) || FL[0])[2], q = semAc(F.q).trim();
+    const V = A.filter(x => fn(x) && (!F.tipo || x.e.tipo === F.tipo) && (!q || q.split(/\s+/).every(w => semAc([x.e.prefixo, x.e.modelo, x.e.serie, x.e.descricao, x.e.id, tipoDe(x.e.tipo).nome].join(' ')).includes(w))))
+      .sort((a, b) => tipoDe(a.e.tipo).nome.localeCompare(tipoDe(b.e.tipo).nome) || String(a.e.prefixo || '').localeCompare(String(b.e.prefixo || ''), 'pt-BR', { numeric: true }));
+    const tipos = [...new Set(E.map(e => e.tipo))].map(t => [t, tipoDe(t).nome.replace(/\s*-?\s*CSP$/i, '')]).sort((a, b) => a[1].localeCompare(b[1]));
+    const lido = MQc.docs.reduce((m, x) => x.lido_em > m ? x.lido_em : m, '');
+    const caTag = { falta: '<span class="xs bd">✍ Não enviado</span>', reprovado: '<span class="xs bd">🔁 Reprovado</span>', ok: '<span class="xs ok">Aprovado</span>', analise: '<span class="xs wa">Em análise</span>', sem: '<span class="xs nt">—</span>' };
+    const nm = e => [e.prefixo, e.modelo].filter(Boolean).join(' · ') || e.descricao || e.id;
+    main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 4px">Máquinas e veículos</h1><p class="hint" style="margin:0 0 12px">${E.length} máquinas ativas · documentos do ObraSoft lidos em ${lido ? fDT(lido) : '—'} · inspeções contadas desde o dia 1º deste mês.</p>
+      <div class="kpis"><div class="kpi"><b style="color:var(--bad)">${A.filter(x => x.ca === 'falta').length}</b><span>sem Checklist de Aprovação</span></div><div class="kpi"><b style="color:var(--bad)">${A.filter(x => x.ca === 'reprovado').length}</b><span>Checklist de Aprovação reprovado</span></div><div class="kpi"><b style="color:var(--warn)">${A.filter(x => x.venc.length || x.rep.length).length}</b><span>com documento vencido ou reprovado</span></div><div class="kpi"><b>${A.filter(x => !x.ins).length}</b><span>sem inspeção no mês</span></div></div>
+      <div class="xt-bar">${FL.map(([k, l, f]) => `<button class="xt-f" data-mf="${k}" aria-pressed="${F.f === k}">${l} · ${A.filter(f).length}</button>`).join('')}</div>
+      <div class="xt-bar"><input type="search" id="mqq" placeholder="Buscar por prefixo, placa, chassi, modelo…" value="${esc(F.q)}"><select id="mqt" class="selx"><option value="">Tipo: todos</option>${tipos.map(([k, l]) => `<option value="${esc(k)}"${k === F.tipo ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="ghost" id="mqcsv">⬇ Excel</button></div>
+      <p class="hint" style="margin:0 0 8px">${V.length} máquina${V.length === 1 ? '' : 's'}. Clique numa linha para ver os documentos.</p>
+      <div class="xt-wrap"><table class="xt"><thead><tr><th>Máquina</th><th>Tipo</th><th>Aprovação ObraSoft</th><th>Checklist de Aprovação</th><th>Documentos</th><th>Última inspeção no mês</th></tr></thead><tbody>
+      ${V.slice(0, 600).map(x => { const ab = F.aberto === x.e.id;
+        return `<tr data-x="${esc(x.e.id)}"><td><b>${esc(nm(x.e))}</b><div class="hint" style="margin:2px 0 0;font-size:11.5px">${esc(x.e.serie || x.e.descricao || '')}</div></td><td>${esc(tipoDe(x.e.tipo).nome.replace(/\s*-?\s*CSP$/i, ''))}</td>
+          <td>${x.d ? `<span class="xs ${/aprov/i.test(x.d.aprovacao || '') && !/reprov/i.test(x.d.aprovacao || '') ? 'ok' : /reprov/i.test(x.d.aprovacao || '') ? 'bd' : 'wa'}">${esc(x.d.aprovacao || '—')}</span>` : '<span class="xs nt">Sem dados</span>'}</td><td>${caTag[x.ca]}</td>
+          <td>${x.venc.length ? `<span class="xs bd">${x.venc.length} vencido${x.venc.length > 1 ? 's' : ''}</span> ` : ''}${x.rep.length ? `<span class="xs bd">${x.rep.length} reprovado${x.rep.length > 1 ? 's' : ''}</span>` : ''}${!x.venc.length && !x.rep.length && x.d ? '<span class="xs ok">Em dia</span>' : ''}</td>
+          <td>${x.ins ? `${fDT(x.ins.criado_em)} · ${x.ins.conformidade == null ? '—' : x.ins.conformidade + '%'}` : '<span class="xs nt">Pendente</span>'}</td></tr>
+          ${ab ? `<tr><td colspan="6" style="background:color-mix(in srgb,var(--accent) 6%,transparent)">${x.d ? `<div class="mq-docs">${(x.d.docs || []).map(o => `<div><b>${esc(o.n)}</b><span>${esc(o.resp || '—')}${o.tipo === 'data' && o.venc ? ' · vence ' + new Date(o.venc + 'T12:00').toLocaleDateString('pt-BR') : ''}</span>${o.na ? '<span class="xs nt">Não se aplica</span>' : `<span class="xs ${/reprov/i.test(o.ap || '') ? 'bd' : /aprov/i.test(o.ap || '') ? 'ok' : 'wa'}">${esc(o.ap || '—')}</span>`}${o.obs ? `<small>${esc(o.obs)}</small>` : ''}</div>`).join('')}</div>` : '<p class="hint">Esta máquina não tem dados do ObraSoft.</p>'}
+            ${x.ins ? `<div style="margin-top:8px">${linkInsp(x.ins.id)}</div>` : ''}</td></tr>` : ''}`; }).join('') || '<tr><td colspan="6" class="hint" style="padding:18px">Nenhuma máquina com esses filtros.</td></tr>'}</tbody></table></div>${V.length > 600 ? '<p class="hint">Mostrando as 600 primeiras. Use a busca para achar as outras.</p>' : ''}`;
+    const set = p => { Object.assign(S.mq, p); desenharMaquinas(); };
+    main.querySelectorAll('[data-mf]').forEach(b => b.onclick = () => set({ f: b.dataset.mf }));
+    let tq; document.getElementById('mqq').oninput = e => { clearTimeout(tq); tq = setTimeout(() => { const pos = e.target.selectionStart; set({ q: e.target.value }); const i = document.getElementById('mqq'); i.focus(); i.setSelectionRange(pos, pos); }, 250); };
+    document.getElementById('mqt').onchange = e => set({ tipo: e.target.value });
+    main.querySelectorAll('tr[data-x]').forEach(r => r.onclick = () => set({ aberto: S.mq.aberto === r.dataset.x ? '' : r.dataset.x }));
+    ligarInsp(main);
+    document.getElementById('mqcsv').onclick = () => csvBaixar(`maquinas-vistto-${hojeISO()}.csv`, [['Prefixo', 'Modelo', 'Série / placa', 'Tipo', 'Aprovação ObraSoft', 'Checklist de Aprovação', 'Documentos vencidos', 'Documentos reprovados', 'Última inspeção no mês', 'Conformidade']].concat(V.map(x => [x.e.prefixo, x.e.modelo, x.e.serie, tipoDe(x.e.tipo).nome, x.d ? x.d.aprovacao : 'Sem dados', { falta: 'Não enviado', reprovado: 'Reprovado', ok: 'Aprovado', analise: 'Em análise', sem: '' }[x.ca], x.venc.map(o => o.n).join(', '), x.rep.map(o => o.n).join(', '), x.ins ? fDT(x.ins.criado_em) : 'Pendente', x.ins && x.ins.conformidade != null ? x.ins.conformidade + '%' : ''])));
+  }
+
+  // ---------- Relatório por pessoa ou checklist ----------
+  S.rel = { por: 'pessoa', pessoa: '', tipo: '', de: isoD(new Date(Date.now() - 6 * 864e5)), ate: isoD(new Date()) }; const RLc = { dados: null };
+  async function renderRelatorio() {
+    const main = document.getElementById('main'), Rr = S.rel; let R; try { R = await refHist(); } catch (e) { main.innerHTML = `<p class="err">${esc(e.message || e)}</p>`; return; }
+    const P = R.people.filter(p => p.papel && p.papel !== 'usuario').sort((a, b) => String(a.nome || '').localeCompare(String(b.nome || '')));
+    const T = (S.tipos || []).slice().sort((a, b) => a.nome.localeCompare(b.nome));
+    main.innerHTML = `<h1 class="noprint" style="font-size:22px;margin:22px 0 4px">Relatório de inspeções</h1><p class="hint noprint" style="margin:0 0 12px">Escolha a pessoa ou o checklist e o período. Sai o resumo, as inspeções, as NCs e os pontos de atenção, pronto para PDF.</p>
+      <div class="rel-f noprint"><div class="xt-bar"><button class="xt-f" data-por="pessoa" aria-pressed="${Rr.por === 'pessoa'}">Por pessoa</button><button class="xt-f" data-por="tipo" aria-pressed="${Rr.por === 'tipo'}">Por checklist</button></div>
+        <div class="xt-bar">${Rr.por === 'pessoa' ? `<select id="rlp" class="selx"><option value="">Escolha a pessoa</option>${P.map(p => `<option value="${esc(p.id)}"${p.id === Rr.pessoa ? ' selected' : ''}>${esc(p.nome || p.email)}</option>`).join('')}</select>` : `<select id="rlt" class="selx"><option value="">Escolha o checklist</option>${T.map(t => `<option value="${esc(t.id)}"${t.id === Rr.tipo ? ' selected' : ''}>${esc(t.nome)}</option>`).join('')}</select>`}
+          <label class="bi-dt">de <input type="date" id="rlde" value="${Rr.de}"></label><label class="bi-dt">até <input type="date" id="rlate" value="${Rr.ate}"></label>
+          <button class="primary" id="rlgo">Gerar relatório</button><span style="flex:1"></span><button class="ghost" id="rlcsv" ${RLc.dados ? '' : 'disabled'}>⬇ Excel</button><button class="ghost" id="rlpdf" ${RLc.dados ? '' : 'disabled'}>⬇ PDF</button></div></div>
+      <div id="rlbox">${RLc.dados ? '' : '<p class="hint">Escolha e clique em Gerar relatório.</p>'}</div>`;
+    main.querySelectorAll('[data-por]').forEach(b => b.onclick = () => { Rr.por = b.dataset.por; RLc.dados = null; renderRelatorio(); });
+    const ps = document.getElementById('rlp'), ts = document.getElementById('rlt'); if (ps) ps.onchange = e => { Rr.pessoa = e.target.value; }; if (ts) ts.onchange = e => { Rr.tipo = e.target.value; };
+    document.getElementById('rlde').onchange = e => { Rr.de = e.target.value; }; document.getElementById('rlate').onchange = e => { Rr.ate = e.target.value; };
+    document.getElementById('rlpdf').onclick = () => window.print();
+    document.getElementById('rlgo').onclick = gerarRelatorio;
+    if (RLc.dados) desenharRelatorio();
+  }
+  async function gerarRelatorio() {
+    const Rr = S.rel, box = document.getElementById('rlbox');
+    if (Rr.por === 'pessoa' ? !Rr.pessoa : !Rr.tipo) return toast(Rr.por === 'pessoa' ? 'Escolha a pessoa.' : 'Escolha o checklist.');
+    if (!Rr.de || !Rr.ate || Rr.ate < Rr.de) return toast('Confira o período.');
+    box.innerHTML = '<p class="hint">Gerando…</p>';
+    try {
+      const a = new Date(Rr.de + 'T00:00').toISOString(), b = new Date(Rr.ate + 'T23:59:59.999').toISOString();
+      const ins = await tudo(() => { let q = S.sb.from('inspecoes').select('id,tipo,autor_id,frente_id,equipamento,respostas,conformidade,fotos_itens,lider_nome,observacoes,criado_em').gte('criado_em', a).lte('criado_em', b); q = Rr.por === 'pessoa' ? q.eq('autor_id', Rr.pessoa) : q.eq('tipo', Rr.tipo); return q.order('criado_em').order('id'); });
+      if (ins.error) throw ins.error; const L = ins.data || [], N = [];
+      for (let k = 0; k < L.length; k += 100) { const r = await S.sb.from('ncs').select('*').in('inspecao_id', L.slice(k, k + 100).map(x => x.id)); if (r.error) throw r.error; N.push(...r.data); }
+      RLc.dados = { L, N, por: Rr.por, alvo: Rr.por === 'pessoa' ? Rr.pessoa : Rr.tipo, de: Rr.de, ate: Rr.ate };
+      renderRelatorio();
+    } catch (e) { box.innerHTML = `<p class="err">Não foi possível gerar: ${esc(e.message || e)}</p>`; }
+  }
+  function desenharRelatorio() {
+    const { L, N, por, alvo, de, ate } = RLc.dados, box = document.getElementById('rlbox'), fr = {}; H.ref.frentes.forEach(f => { fr[f.id] = f; });
+    const itemNome = id => { const i = S.itens.find(x => x.id === id); return i ? i.pergunta : id; };
+    const cnt = (x, v) => Object.values(x.respostas || {}).filter(r => r === v || (v === 'NC' && r && r.nc) || (v === 'NA' && r && r.na)).length;
+    const nfot = x => Object.values(x.fotos_itens || {}).reduce((s, l) => s + (l || []).length, 0);
+    const titulo = por === 'pessoa' ? nomeP(alvo) : tipoDe(alvo).nome, d1 = new Date(de + 'T12:00').toLocaleDateString('pt-BR'), d2 = new Date(ate + 'T12:00').toLocaleDateString('pt-BR');
+    const conf = L.filter(x => x.conformidade != null), media = conf.length ? Math.round(conf.reduce((s, x) => s + x.conformidade, 0) / conf.length) : null;
+    const tC = L.reduce((s, x) => s + cnt(x, 'C'), 0), tN = L.reduce((s, x) => s + cnt(x, 'NC'), 0), tA = L.reduce((s, x) => s + cnt(x, 'NA'), 0), tF = L.reduce((s, x) => s + nfot(x), 0);
+    const ab = N.filter(ncAberta), ven = N.filter(ncVencida);
+    const grp = {}; N.forEach(n => { const k = semAc(String(n.pergunta || '').replace(/^.*? · /, '')).trim(); (grp[k] = grp[k] || { p: String(n.pergunta || '').replace(/^.*? · /, ''), n: 0 }).n++; });
+    const rep = Object.values(grp).filter(g => g.n > 1).sort((a, b) => b.n - a.n);
+    const naC = {}; L.forEach(x => Object.entries(x.respostas || {}).forEach(([k, v]) => { if (v === 'NA') naC[k] = (naC[k] || 0) + 1; }));
+    const naL = Object.entries(naC).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const dias = new Set(L.map(x => isoD(new Date(x.criado_em)))).size;
+    const pontos = [ven.length ? `<b>${ven.length} NC${ven.length > 1 ? 's vencidas' : ' vencida'}</b> deste período ainda sem tratamento.` : '', ab.length ? `<b>${ab.length} NC${ab.length > 1 ? 's abertas' : ' aberta'}</b> no total, com prazo até ${new Date(Math.max(...ab.map(n => +new Date(n.prazo || 0)))).toLocaleDateString('pt-BR')}.` : '',
+      ...rep.slice(0, 3).map(g => `<b>${g.n} NCs repetidas</b> no mesmo item: ${esc(g.p)}.`), naL.length ? `Itens mais marcados como N/A: ${naL.map(([k, n]) => `${esc(itemNome(k))} (${n})`).join('; ')}.` : ''].filter(Boolean);
+    box.innerHTML = `<div class="rel-doc"><div class="rel-cab"><div><div class="hint" style="margin:0;text-transform:uppercase;letter-spacing:.08em;font-size:11px">Relatório de inspeções · ${esc(H.ref.obra.nome || 'UFV Paraíso')}</div><h2 style="margin:4px 0 2px">${esc(titulo)}</h2><div class="hint" style="margin:0">${por === 'pessoa' ? 'Inspeções feitas pela pessoa' : 'Inspeções deste checklist'} de ${d1} a ${d2} · gerado em ${fDT(new Date())}</div></div></div>
+      <div class="kpis"><div class="kpi"><b>${L.length}</b><span>inspeções em ${dias} dia${dias === 1 ? '' : 's'}</span></div><div class="kpi"><b style="color:var(--ok)">${media == null ? '—' : media + '%'}</b><span>conformidade média</span></div><div class="kpi"><b style="color:${N.length ? 'var(--warn)' : 'inherit'}">${N.length}</b><span>NCs (${ab.length} aberta${ab.length === 1 ? '' : 's'})</span></div><div class="kpi"><b>${tF}</b><span>fotos das perguntas</span></div></div>
+      <p style="margin:0 0 14px">Respostas: <b>${tC}</b> Conforme, <b>${tN}</b> Não conforme e <b>${tA}</b> N/A.</p>
+      ${pontos.length ? `<h3 class="rel-h">Pontos de atenção</h3><ul class="rel-ul">${pontos.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+      <h3 class="rel-h">Inspeções</h3>${L.length ? `<div class="xt-wrap"><table class="xt"><thead><tr><th>Data</th><th>${por === 'pessoa' ? 'Checklist' : 'Técnico'}</th><th>Máquina / local</th><th>C</th><th>NC</th><th>N/A</th><th>Fotos</th><th>Conformidade</th><th class="noprint"></th></tr></thead><tbody>
+        ${L.map(x => `<tr><td style="white-space:nowrap">${fDT(x.criado_em)}</td><td>${esc(por === 'pessoa' ? tipoDe(x.tipo).nome : nomeP(x.autor_id))}</td><td>${esc(String(x.equipamento || '').replace(/^Outros:\s*/i, '') || marNome(fr, x.frente_id))}</td><td>${cnt(x, 'C')}</td><td>${cnt(x, 'NC')}</td><td>${cnt(x, 'NA')}</td><td>${nfot(x)}</td><td><b style="color:${x.conformidade == null ? 'var(--muted)' : x.conformidade >= 90 ? 'var(--ok)' : x.conformidade >= 75 ? 'var(--warn)' : 'var(--bad)'}">${x.conformidade == null ? '—' : x.conformidade + '%'}</b></td><td class="noprint">${linkInsp(x.id)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nenhuma inspeção no período.</p>'}
+      ${N.length ? `<h3 class="rel-h">Não conformidades</h3><div class="xt-wrap"><table class="xt"><thead><tr><th>Máquina / local</th><th>Item</th><th>Descrição</th><th>Responsável</th><th>Prazo</th><th>Situação</th></tr></thead><tbody>
+        ${N.slice().sort((a, b) => (ncAberta(b) - ncAberta(a)) || String(a.prazo || '').localeCompare(String(b.prazo || ''))).map(n => `<tr><td>${esc(String(n.equipamento || '').replace(/^Outros:\s*/i, '') || marNome(fr, n.frente_id))}</td><td>${esc(String(n.pergunta || '').replace(/^.*? · /, ''))}</td><td>${esc(n.descricao || '—')}</td><td>${esc(n.responsavel_nome || '—')}</td><td style="white-space:nowrap">${n.prazo ? new Date(n.prazo).toLocaleDateString('pt-BR') : '—'}</td><td>${ncSt(n)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+    ligarInsp(box);
+    document.getElementById('rlcsv').onclick = () => csvBaixar(`relatorio-${slug(titulo)}-${de}-a-${ate}.csv`, [['Data', 'Checklist', 'Técnico', 'Máquina / local', 'Conforme', 'Não conforme', 'N/A', 'Fotos', 'Conformidade', 'NCs abertas']].concat(L.map(x => [fDT(x.criado_em), tipoDe(x.tipo).nome, nomeP(x.autor_id), String(x.equipamento || '').replace(/^Outros:\s*/i, '') || marNome(fr, x.frente_id), cnt(x, 'C'), cnt(x, 'NC'), cnt(x, 'NA'), nfot(x), x.conformidade == null ? '' : x.conformidade + '%', N.filter(n => n.inspecao_id === x.id && ncAberta(n)).length])));
+  }
+
+  // ---------- Busca única (topo do Painel) ----------
+  let BUS_t = null, BUS_n = 0;
+  function ligarBusca() {
+    const inp = document.getElementById('gbusca'), pop = document.getElementById('gbpop'); if (!inp) return;
+    const fecha = () => { pop.hidden = true; };
+    inp.oninput = () => { clearTimeout(BUS_t); const q = inp.value.trim(); if (q.length < 2) { pop.hidden = true; return; } BUS_t = setTimeout(() => buscarTudo(q), 300); };
+    inp.onkeydown = e => { if (e.key === 'Escape') { inp.value = ''; fecha(); inp.blur(); } if (e.key === 'Enter') { clearTimeout(BUS_t); if (inp.value.trim().length >= 2) buscarTudo(inp.value.trim()); } };
+    if (S.busOk) return; S.busOk = true;
+    document.addEventListener('mousedown', e => { const p = document.getElementById('gbpop'), i = document.getElementById('gbusca'); if (p && !p.contains(e.target) && e.target !== i) p.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === '/' && !/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); const i = document.getElementById('gbusca'); if (i) i.focus(); } });
+  }
+  async function buscarTudo(q) {
+    const pop = document.getElementById('gbpop'), meu = ++BUS_n; pop.hidden = false; pop.innerHTML = '<p class="hint" style="margin:10px 12px">Buscando…</p>';
+    const R = await refHist(), w = semAc(q).trim().split(/\s+/), bate = s => w.every(x => semAc(s).includes(x)), lim = q.replace(/[,()%*\\]/g, ' ').trim();
+    const reg = q.toUpperCase().replace(/\s/g, '').match(/^(?:VST-?)?(\d{8})-?([0-9A-F]{4})$/);
+    const maq = (S.equip || []).filter(e => e.ativo !== false && bate([e.prefixo, e.modelo, e.serie, e.descricao, e.id].join(' '))).slice(0, 6);
+    const pes = R.people.filter(p => p.papel && p.papel !== 'usuario' && bate([p.nome, p.email].join(' '))).slice(0, 4);
+    let ins = [], ncs = [];
+    try {
+      if (reg) { const d = reg[1], a = new Date(`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}T00:00`), b = new Date(+a + 864e5);
+        const r = await S.sb.from('inspecoes').select('id,tipo,autor_id,equipamento,criado_em,conformidade').gte('criado_em', a.toISOString()).lt('criado_em', b.toISOString()).limit(1000); ins = (r.data || []).filter(x => x.id.replace(/-/g, '').slice(0, 4).toUpperCase() === reg[2]); }
+      else if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(q)) { const r = await S.sb.from('inspecoes').select('id,tipo,autor_id,equipamento,criado_em,conformidade').eq('id', q); ins = r.data || []; }
+      else if (lim.length >= 2) {
+        const pid = pes.map(p => p.id), [r1, r2] = await Promise.all([
+          S.sb.from('inspecoes').select('id,tipo,autor_id,equipamento,criado_em,conformidade').or(`equipamento.ilike.%${lim}%,lider_nome.ilike.%${lim}%${pid.length ? `,autor_id.in.(${pid.join(',')})` : ''}`).order('criado_em', { ascending: false }).limit(8),
+          S.sb.from('ncs').select('id,inspecao_id,pergunta,descricao,equipamento,status,prazo,responsavel_nome').or(`pergunta.ilike.%${lim}%,descricao.ilike.%${lim}%,equipamento.ilike.%${lim}%,responsavel_nome.ilike.%${lim}%`).order('criado_em', { ascending: false }).limit(8)]);
+        ins = r1.data || []; ncs = r2.data || []; }
+    } catch (e) {}
+    if (meu !== BUS_n) return;
+    const sec = (t, h) => h ? `<div class="gb-sec">${t}</div>${h}` : '';
+    const H1 = sec('Inspeções', ins.map(x => `<button class="gb-it" data-gi="${x.id}"><b>${esc(tipoDe(x.tipo).nome)}</b><span>${fDT(x.criado_em)} · ${esc(nomeP(x.autor_id))}${x.equipamento ? ' · ' + esc(String(x.equipamento).replace(/^Outros:\s*/i, '')) : ''}${x.conformidade != null ? ' · ' + x.conformidade + '%' : ''}</span></button>`).join(''))
+      + sec('Não conformidades', ncs.map(n => `<button class="gb-it" data-gn="${esc(n.id)}" data-gq="${esc(n.equipamento || n.pergunta || '')}"><b>${esc(String(n.pergunta || '').replace(/^.*? · /, ''))}</b><span>${esc(n.equipamento || '')} · ${esc(n.responsavel_nome || 'sem responsável')} · ${ncVencida(n) ? 'Vencida' : (NC_ST[n.status] || [n.status])[0]}</span></button>`).join(''))
+      + sec('Máquinas', maq.map(e => `<button class="gb-it" data-gm="${esc(e.prefixo || e.serie || e.id)}"><b>${esc([e.prefixo, e.modelo].filter(Boolean).join(' · ') || e.id)}</b><span>${esc(tipoDe(e.tipo).nome)}${e.serie ? ' · ' + esc(e.serie) : ''}</span></button>`).join(''))
+      + sec('Pessoas', pes.map(p => `<button class="gb-it" data-gp="${esc(p.id)}"><b>${esc(p.nome || p.email)}</b><span>Gerar o relatório das inspeções desta pessoa</span></button>`).join(''));
+    pop.innerHTML = H1 || `<p class="hint" style="margin:10px 12px">Nada encontrado para “${esc(q)}”.</p>`;
+    const vai = (tab, fn) => { pop.hidden = true; document.getElementById('gbusca').value = ''; fn && fn(); S.tab = tab; render(); window.scrollTo(0, 0); };
+    pop.querySelectorAll('[data-gi]').forEach(b => b.onclick = () => { pop.hidden = true; abrirRelatorio(b.dataset.gi); });
+    pop.querySelectorAll('[data-gn]').forEach(b => b.onclick = () => vai('ncs', () => { S.nc.sit = 'todas'; S.nc.q = b.dataset.gq; S.nc.resp = S.nc.tipo = S.nc.mar = ''; }));
+    pop.querySelectorAll('[data-gm]').forEach(b => b.onclick = () => vai('maquinas', () => { S.mq.f = 'todas'; S.mq.tipo = ''; S.mq.q = b.dataset.gm; }));
+    pop.querySelectorAll('[data-gp]').forEach(b => b.onclick = () => vai('relatorio', () => { S.rel.por = 'pessoa'; S.rel.pessoa = b.dataset.gp; RLc.dados = null; }));
+  }
+
   // ---------- BI · gráficos (mesma lógica do Mais › BI do app, com gráficos extras da tela grande) ----------
   S.bi = { per: '30', setor: 'campo', tecs: [], frente: '', tipo: '' }; const BIc = { key: '', ins: [], ncs: [], fotos: null };
   async function renderBI() {
