@@ -63,6 +63,9 @@ def main():
             continue
         cand = [c for p in segs(r)[1:] if len(p) >= 5 for c in porSeg.get(p, [])]
         e = escolhe(cand, ctrl) if cand else None
+        if not e and cand and len(segs(r)) > 1:
+            pl = [c for c in {c['id']: c for c in cand}.values() if segs(r)[1] in segs(c['descricao'] or '')]
+            if len(pl) == 1: e = pl[0]
         if e:
             mapa.append((it, e['id'])); usados.add(e['id'])
             ups.append(f"update public.equipamentos set descricao = {q(r)}, origem = {q(org)}, ativo = true where id = {q(e['id'])};"); mudou.append((ctrl, e['descricao'], r, 'descrição'))
