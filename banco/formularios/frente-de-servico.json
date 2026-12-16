@@ -1,0 +1,757 @@
+{
+ "versao": 1,
+ "origem": {
+  "sistema": "Axyma Forms (adaptado)",
+  "modelo": "CHECK LIST DE FRENTE DE SERVIÇO (CDV)",
+  "versao": 5,
+  "id": "-P1oq08ua-uLXydhQHvx",
+  "lido_em": "2026-12-16"
+ },
+ "itens": [
+  {
+   "id": "1",
+   "nome": "Identificação",
+   "subitens": [
+    {
+     "id": "1.1",
+     "nome": "Local da inspeção (foto geral da frente)",
+     "tipo": "texto",
+     "longo": false,
+     "obrigatorio": true,
+     "permite": {
+      "foto": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga": {
+      "foto": true,
+      "comentario": false
+     }
+    },
+    {
+     "id": "1.2",
+     "nome": "Atividade executada (APRT)",
+     "tipo": "selecao",
+     "opcoes": [
+      "APRT 01 · Terraplenagem",
+      "APRT 02 · Transporte de pessoas",
+      "APRT 03 · Carpintaria",
+      "APRT 04 · Tratamento de formigueiros e cupinzeiros",
+      "APRT 05 · Transporte e distribuição de materiais em campo",
+      "APRT 06 · Cravação de estaca no solo",
+      "APRT 07 · Forma, desforma, escoramento e reparo",
+      "APRT 08 · Supressão vegetal",
+      "APRT 09 · Megagem de cabos",
+      "APRT 10 · Instalações e manutenções elétricas",
+      "APRT 11 · Montagem de tracker",
+      "APRT 12 · Ferragem",
+      "APRT 13 · Escavação, reaterro, regularização e compactação de solo",
+      "APRT 14 · Produção da usina de concreto",
+      "APRT 15 · Instalação de módulos fotovoltaicos",
+      "APRT 16 · Preenchimento de vazio das bases das estacas do tracker, escavação manual e mecanizada com trado",
+      "APRT 17 · Concretagem",
+      "APRT 18 · Carregamento, descarregamento e abastecimento de combustível",
+      "APRT 19 · Almoxarifado",
+      "APRT 20 · Topografia",
+      "APRT 21 · Soldagem",
+      "APRT 22 · Montagem de andaime",
+      "APRT 23 · Movimentação de carga com caminhão munck",
+      "APRT 24 · Mecânica e borracharia",
+      "APRT 25 · Alvenaria",
+      "APRT 26 · Pintura, lixamento e acabamentos de forros, drywall, estruturas metálicas e alvenarias",
+      "APRT 27 · Bombeamento de água, abastecimento de caminhão pipa e umectação de vias",
+      "APRT 28 · Montagem de tenda",
+      "APRT 29 · Cerca perimetral",
+      "APRT 30 · Transporte, coleta, sucção e limpeza de banheiro químico",
+      "APRT 31 · Montagem de sinalização e coleta de resíduos",
+      "APRT 32 · Coleta de efluentes",
+      "APRT 33 · Serviços gerais, limpeza e higienização",
+      "APRT 34 · Roçadeira costal e motosserra",
+      "APRT 35 · Atendimento ambulatorial e emergência",
+      "APRT 36 · Estacas para inversor",
+      "APRT 37 · Manutenção e instalações elétricas do canteiro",
+      "APRT 38 · Instalação e manutenção hidráulica",
+      "APRT 39 · Apoio Toyota Bandeirante e caminhão cabinado",
+      "APRT 40 · Montagem de estrutura metálica",
+      "APRT 41 · Qualidade elétrica",
+      "APRT 42 · Movimentação de carga com guindaste",
+      "APRT 43 · Reboque de máquinas e veículos",
+      "APRT 44 · Qualidade mecânica",
+      "APRT 45 · Implantação de poste e cruzetas RMT",
+      "APRT 46 · Lançamento de cabos RMT",
+      "APRT 47 · Meio-fio, sarjeta e canaleta de concreto com extrusora",
+      "APRT 48 · Desmontagem de bobinas e paletes",
+      "APRT 49 · Montagem de suporte para inversores",
+      "APRT 50 · Laboratório da usina de concreto",
+      "APRT 51 · Teste de eletroluminescência (EL) em módulos",
+      "APRT 52 · Drenagem da caixa separadora de óleo do eletrocentro",
+      "Outra (descrever no comentário)"
+     ],
+     "obrigatorio": true,
+     "permite": {
+      "foto": false,
+      "arquivo": false,
+      "galeria": false,
+      "comentario": true
+     }
+    },
+    {
+     "id": "1.3",
+     "nome": "Encarregado / supervisor responsável",
+     "tipo": "selecao",
+     "opcoes": [
+      "Adailton Jose da Silva · Encarregado de Montagem · Mecânica",
+      "Adao Goncalo de Morais · Líder de Equipe · Civil",
+      "Ailton Martins de Franca · Gerente de Tráfego · Frotas",
+      "Ailton Ribeiro da Silva · Engenheiro Eletricista · Elétrica",
+      "Airton de Araujo Quintino · Encarregado de Montagem · Mecânica",
+      "Alberico Viana Costa · Encarregado de Logística · Logística",
+      "Aldenir Oliveira da Silva · Líder de Equipe · Mecânica",
+      "Aldir Marcelino de Sousa · Encarregado de Montagem · Mecânica",
+      "Alessandro Fonseca de Pinho · Encarregado de Serviços Gerais · Administração",
+      "Alessandro dos Santos · Líder de Equipe · Civil",
+      "Anderson Fabiano da Fonseca · Supervisor de Suprimentos · Suprimentos",
+      "Andre Marcos Dantas dos Santos Silva · Encarregado de Usina de Concreto · Civil",
+      "Andre de Castro Antunes · Engenheiro Civil · Civil",
+      "Antonio Carlos Moraes Aragao · Líder de Equipe · Civil",
+      "Antonio Chaves Felix · Supervisor de Manutenção · Manutenção",
+      "Antonio Jose de Souza Junior · Encarregado de Obras · Civil",
+      "Armstrong Teixeira de Souza · Supervisor de Segurança do Trabalho · Segurança",
+      "Bismael Silva Sa · Líder de Equipe · Mecânica",
+      "Breno Freitas de Souza Gomes · Engenheiro de Projetos Civil · Sala Técnica",
+      "Bruno Anderson de Jesus Sousa · Líder de Elétrica · Elétrica",
+      "Caio Barboza Camelo · Engenheiro de Custos · Sala Técnica",
+      "Carlinhos Freitas da Silva Junior · Líder de Equipe · Mecânica",
+      "Carlos Miranda da Silva Malaquias · Supervisor de Departamento Pessoal · Gente & Gestão",
+      "Cauan Dias Alves · Líder de Equipe · Mecânica",
+      "Charles Henrique Barbosa Araujo · Encarregado de Montagem · Mecânica",
+      "Clenilson Laurentino da Cunha · Supervisor de Obras · Civil",
+      "Cleonice Figueiredo Ferreira · Líder de Logística · Logística",
+      "Cleriston Silva de Sousa · Supervisor de Elétrica · Elétrica",
+      "Creuso Alves Mateus · Líder de Equipe · Civil",
+      "Damiao Henrique da Silva · Encarregado de Obras · Civil",
+      "Daniela da Silva Monteiro · Enfermeira do Trabalho · Saúde",
+      "Diogo Ferreira do Nascimento · Líder de Elétrica · Elétrica",
+      "Diogo Teixeira de Sousa · Encarregado de Montagem · Mecânica",
+      "Djanildo Francisco de Oliveira · Líder de Equipe · Mecânica",
+      "Edson Gonzaga dos Santos · Líder de Elétrica · Elétrica",
+      "Eliel Amancio de Lima · Encarregado de Logística · Logística",
+      "Eliziel Jose da Silva · Líder de Equipe · Mecânica",
+      "Elyestevson Fernandes de Lima · Supervisor de Segurança do Trabalho · Segurança",
+      "Emanoel Camilo Costa Bezerra · Líder de Equipe · Mecânica",
+      "Emerson Medeiros de Lima · Supervisor de Geodésia e Cartografia · Sala Técnica",
+      "Erinaldo Roberto da Silva · Supervisor de Almoxarifado · Almoxarifado",
+      "Fabio Daniel dos Santos Silva · Engenheiro de Planejamento · Sala Técnica",
+      "Fabio Neves Goncalves Santos · Líder de Elétrica · Elétrica",
+      "Felipe Jose Travasso Oliveira · Engenheiro de Segurança do Trabalho · Segurança",
+      "Fernando Braz de Oliveira Barreto · Gerente de Contratos · Gerência",
+      "Fernando de Sa Rodrigues · Líder de Elétrica · Elétrica",
+      "Flaudnei Valbner Santos de Santana · Gerente de Eletromecânica · Gerência",
+      "Flavio Fernandes Ribeiro · Encarregado de Logística · Logística",
+      "Flavio Rodrigues Freire · Encarregado de Elétrica · Elétrica",
+      "Florisvaldo Teixeira de Santana · Encarregado de Comissionamento · Elétrica",
+      "Francielton Pereira da Silva · Encarregado de Obras · Civil",
+      "Francisco Alberto de Oliveira Lima · Encarregado de Obras · Civil",
+      "Francisco Johnatan Soares de Souza · Supervisor de Qualidade · Qualidade",
+      "Francisco Lucas Alves Belarmino · Líder de Equipe · Civil",
+      "Francisco Wellington Lima da Silva · Encarregado de Obras · Civil",
+      "Francisco de Assis da Silva Nascimento · Supervisor de Montagem · Mecânica",
+      "Gabriel dos Santos Silva · Líder de Equipe · Mecânica",
+      "Gelkson Meireles da Silva · Líder de Equipe · Administração",
+      "Gelson Jose Reichert · Encarregado de Obras · Civil",
+      "George Rodrigues de Sena · Encarregado de Obras · Civil",
+      "Gilberto Damasceno Sousa · Líder de Equipe · Civil",
+      "Gleidson Gabriel de Oliveira Vasconcelos · Líder de Equipe · Civil",
+      "Gustavo Francisco dos Santos · Encarregado de Logística · Logística",
+      "Gustavo Xavier da Silva · Líder de Elétrica · Elétrica",
+      "Hiorlando Cicero Brito Araujo · Engenheiro Civil · Civil",
+      "Isaac Gabriel Peixoto Borges de Oliveira · Engenheiro de Planejamento · Sala Técnica",
+      "Ismael de Sousa Rodrigues · Encarregado de Montagem · Mecânica",
+      "Italo Carvalho Feitosa · Site Manager · Gerência",
+      "Ivanildo da Silva Ramos · Supervisor de Montagem · Mecânica",
+      "Jaciel Morais Santos · Líder de Equipe · Civil",
+      "Jairo de Sousa Neves · Encarregado de Elétrica · Elétrica",
+      "Jakson da Silva Vieira · Encarregado de Elétrica · Elétrica",
+      "Janaelson Moreira da Silva · Líder de Equipe · Civil",
+      "Jedson de Santana Santos · Líder de Elétrica · Elétrica",
+      "Joao Batista Ferreira Lopes · Encarregado de Obras · Civil",
+      "Joao Lucas Pereira · Especialista em Engenharia · Sala Técnica",
+      "Joao Maria Santos da Silva · Líder de Equipe · Civil",
+      "Joedson da Silva Falcao · Encarregado de Elétrica · Elétrica",
+      "Jonas Pessoa da Silva · Encarregado de Obras · Civil",
+      "Jonatan Santos Paduan · Supervisor de Obras · Civil",
+      "Jonathan Junio Moreira da Silva · Coordenador de Qualidade · Qualidade",
+      "Jose Dieckson Freitas Sousa · Encarregado de Montagem · Mecânica",
+      "Jose Edileudo da Silva Carvalho · Líder de Equipe · Mecânica",
+      "Jose Felipe da Silva Neto · Supervisor de Segurança do Trabalho · Segurança",
+      "Jose Ireno Varjao Oliveira · Encarregado de Elétrica · Elétrica",
+      "Jose Jarian Camara · Encarregado de Serviços Gerais · Administração",
+      "Jose Ricardo Felix da Silva · Líder de Equipe · Civil",
+      "Jose Roberto de Araujo Dias · Encarregado de Obras · Civil",
+      "Jose Willes de Souza · Líder de Elétrica · Elétrica",
+      "Josean Maia de Freitas · Líder de Equipe · Sala Técnica",
+      "Josenildo Azevedo de Oliveira · Supervisor de Obras · Civil",
+      "Julio Pereira de Souza · Engenheiro de Produção Mecânica · Mecânica",
+      "Julismar Jose de Melo · Coordenador Administrativo · Administração",
+      "Kleyton Danilo Pinheiro Santos Benevides · Líder de Elétrica · Elétrica",
+      "Laercio Amancio de Lima · Supervisor de Logística · Logística",
+      "Ledson Fernandes Martins · Líder de Equipe · Mecânica",
+      "Leonardo Gomes Pinheiro Marques · Gerente Administrativo Financeiro · Gerência",
+      "Lucas Emanoel Mendes Oliveira · Líder de Logística · Logística",
+      "Luis Erique Silva Sousa · Líder de Equipe · Mecânica",
+      "Marcelo da Silva Cunha · Líder de Equipe · Civil",
+      "Marcilio Cirino Deodoro · Líder de Equipe · Civil",
+      "Marco Antonio Pereira Alves · Líder de Logística · Logística",
+      "Maria Aparecida Ferreira Luz · Líder de Equipe · Administração",
+      "Marlon Bruno Alves Pereira · Encarregado de Elétrica · Elétrica",
+      "Narcelio Lopes de Lima · Líder de Equipe · Mecânica",
+      "Noberto Pereira Ferreira · Líder de Equipe · Civil",
+      "Odaecio de Franca · Encarregado de Obras · Civil",
+      "Odival Jose da Silva · Encarregado de Elétrica · Elétrica",
+      "Olavo da Silva Sousa · Encarregado de Montagem · Mecânica",
+      "Oliver Ferreira dos Santos · Engenheiro de Produção · Elétrica",
+      "Oscar Mauricio Borborema Porto · Coordenador de Sala Técnica · Sala Técnica",
+      "Ozias da Conceicao Alves · Encarregado de Elétrica · Elétrica",
+      "Pablo Roberto de Lima Oliveira · Encarregado de Almoxarifado · Almoxarifado",
+      "Paulo Henrique Almeida Melo · Encarregado de Montagem · Mecânica",
+      "Rafael Sousa da Costa · Supervisor de Elétrica · Elétrica",
+      "Raimundo Nonato Lopes de Castro · Engenheiro Civil · Civil",
+      "Ralf Fernandes Rocha · Encarregado de Elétrica · Elétrica",
+      "Raul Teixeira Silva · Coordenador de Meio Ambiente · Meio Ambiente",
+      "Reginaldo Pereira da Silva Junior · Encarregado de Serviços Gerais · Administração",
+      "Reinaldo Francisco de Santana Junior · Coordenador de Logística · Logística",
+      "Renato Ferreira de Sousa · Encarregado de Elétrica · Elétrica",
+      "Renato da Silva Oliveira · Líder de Equipe · Mecânica",
+      "Robson Pereira da Silva · Líder de Equipe · Civil",
+      "Roger Dionys Marques Goncalves · Gerente de Produção Civil · Gerência",
+      "Romario Calixto de Carvalho · Encarregado de Montagem · Mecânica",
+      "Roniquel Jose Silva Santos · Líder de Equipe · Mecânica",
+      "Rosivaldo Torres de Almeida · Líder de Equipe · Civil",
+      "Rubens Carvalho de Lima · Supervisor de Montagem · Mecânica",
+      "Samuel Narlan dos Santos Bezerra · Líder de Mecânica · Manutenção",
+      "Saulo Adilson de Azevedo Oliveira · Encarregado de Laboratório · Civil",
+      "Simao Ferreira do Nascimento · Supervisor de Obras · Civil",
+      "Thuanny Ravelly Benicio de Assis · Engenheiro Mecânico · Manutenção",
+      "Tulio Cordeiro Bogea · Líder de Equipe · Administração",
+      "Ueliton Santos de Oliveira · Líder de Elétrica · Elétrica",
+      "Valdene Joel da Silva · Encarregado de Obras · Civil",
+      "Vanderson Pereira de Souza Benevides · Encarregado de Logística · Logística",
+      "Vinicius Ferreira Barbosa · Líder de Equipe · Mecânica",
+      "Wesley Victor Figueiredo Ferreira · Encarregado de Logística · Logística",
+      "Willis Boreato Silva · Encarregado de Obras · Civil",
+      "Wilton Bezerra Rodrigues · Supervisor de Elétrica · Elétrica",
+      "Wilton Nascimento Quixabeira · Encarregado de Montagem · Mecânica",
+      "Outra pessoa (descrever no comentário)"
+     ],
+     "obrigatorio": true,
+     "permite": {
+      "foto": false,
+      "arquivo": false,
+      "galeria": false,
+      "comentario": true
+     }
+    },
+    {
+     "id": "1.4",
+     "nome": "Nº de trabalhadores na frente",
+     "tipo": "numero",
+     "obrigatorio": true,
+     "permite": {
+      "foto": false,
+      "arquivo": false,
+      "galeria": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "nome": "Isolamento e organização",
+   "subitens": [
+    {
+     "id": "2.1",
+     "nome": "A área de trabalho está devidamente sinalizada e isolada?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.2",
+     "nome": "A área está organizada e limpa (ordem e limpeza)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.3",
+     "nome": "O veículo está em condições adequadas de uso?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "2.4",
+     "nome": "O veículo está estacionado de forma correta (local seguro, de ré e calçado quando necessário)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "nome": "Documentação",
+   "subitens": [
+    {
+     "id": "3.1",
+     "nome": "A equipe está com a documentação aprovada (credencial SSO)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "3.2",
+     "nome": "Há na frente a APRT da atividade selecionada e os documentos (OS, APR e PTW, ou APR + implantação)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "3.3",
+     "nome": "Todos os controles planejados na APR estão sendo executados?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "3.4",
+     "nome": "Atividades especiais (altura, espaço confinado, escavação, içamento, trabalho a quente) têm permissão de trabalho emitida?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "nome": "Riscos e proteção",
+   "subitens": [
+    {
+     "id": "4.1",
+     "nome": "As energias perigosas estão bloqueadas e sinalizadas (LOTO)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "4.2",
+     "nome": "As ferramentas de trabalho estão em boas condições?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "4.3",
+     "nome": "Os EPIs aplicáveis estão sendo usados e em boas condições?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "nome": "Emergência e comunicação",
+   "subitens": [
+    {
+     "id": "5.1",
+     "nome": "Há comunicação da frente com a equipe responsável no site (rádio ou telefone)?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "5.2",
+     "nome": "Atividades críticas têm acompanhamento de TST?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "5.3",
+     "nome": "Atividades críticas têm ambulância disponível?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    },
+    {
+     "id": "5.4",
+     "nome": "A equipe tem kit de primeiros socorros e extintor disponíveis?",
+     "tipo": "avaliacao",
+     "opcoes": [
+      {
+       "rotulo": "CONFORME",
+       "valor": 100
+      },
+      {
+       "rotulo": "NÃO CONFORME",
+       "valor": 0
+      }
+     ],
+     "na": "Não se Aplica",
+     "peso": 1,
+     "permite": {
+      "foto": true,
+      "comentario": true,
+      "arquivo": false,
+      "galeria": true
+     },
+     "obriga_resp": {
+      "c": {},
+      "nc": {
+       "foto": true
+      },
+      "na": {}
+     },
+     "obrigatorio": true
+    }
+   ]
+  }
+ ]
+}
